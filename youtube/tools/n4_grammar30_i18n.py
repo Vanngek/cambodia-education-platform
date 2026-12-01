@@ -14,7 +14,7 @@ COMMON = {
         "quiz": "Chọn từ đúng để điền vào ( ). Bạn có 5 giây!",
         "answer": "Đáp án",
         "pairs_intro": "Cuối cùng, hãy so sánh các mẫu ngữ pháp dễ nhầm lẫn.",
-        "outro": "Cảm ơn các bạn đã xem! Hãy xem lại những mẫu bạn làm sai. Chúc các bạn thi tốt ngày 6/12! Hãy đăng ký kênh và cho mình biết kết quả ở phần bình luận nhé.",
+        "outro": "Cảm ơn các bạn đã xem! Hãy xem lại những mẫu bạn làm sai. Hãy đăng ký kênh và cho mình biết kết quả ở phần bình luận nhé.",
         "pairs": [
             "「〜そうだ」có 2 nghĩa:\nふりそう = nhìn trời thấy có vẻ sắp mưa / ふるそう = nghe nói sẽ mưa",
             "ようにする = tự mình cố gắng làm\nようになる = thay đổi, trở nên có thể làm được",
@@ -29,7 +29,7 @@ COMMON = {
         "quiz": "( ) ထဲမှာ ဘာဝင်မလဲ? ၅ စက္ကန့်အတွင်း ရွေးပါ!",
         "answer": "အဖြေ",
         "pairs_intro": "နောက်ဆုံးအနေနဲ့ မှားလွယ်တဲ့ သဒ္ဒါတွေကို နှိုင်းယှဉ်ကြည့်ရအောင်။",
-        "outro": "ကြည့်ရှုပေးလို့ ကျေးဇူးတင်ပါတယ်! မှားခဲ့တဲ့ သဒ္ဒါတွေကို ပြန်ကြည့်ပါ။ ဒီဇင်ဘာ ၆ ရက် စာမေးပွဲ အောင်မြင်ပါစေ! Channel ကို Subscribe လုပ်ပြီး ရလဒ်ကို Comment မှာ ပြောပြပေးပါ။",
+        "outro": "ကြည့်ရှုပေးလို့ ကျေးဇူးတင်ပါတယ်! မှားခဲ့တဲ့ သဒ္ဒါတွေကို ပြန်ကြည့်ပါ။ Channel ကို Subscribe လုပ်ပြီး ရလဒ်ကို Comment မှာ ပြောပြပေးပါ။",
         "pairs": [
             "「〜そうだ」 အဓိပ္ပာယ် ၂ မျိုး:\nふりそう = ကောင်းကင်ကြည့်ပြီး မိုးရွာတော့မယ့်ပုံ / ふるそう = မိုးရွာမယ်လို့ ကြားတယ်",
             "ようにする = ကိုယ်တိုင် ကြိုးစားလုပ်တာ\nようになる = လုပ်နိုင်လာအောင် ပြောင်းလဲလာတာ",

@@ -214,7 +214,6 @@ def build(out_dir, render=True):
     chapter("おわりに")
     add(centered_slide("おつかれさまでした！", [
         "まちがえた 文法は もう一度 見よう",
-        "12月6日、がんばってください！",
         "チャンネル登録 ＆ 結果を コメントで 教えてね"]), 14, "ding", "outro")
 
     import json
