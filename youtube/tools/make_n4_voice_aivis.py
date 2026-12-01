@@ -55,6 +55,17 @@ def fit(text, style, slot):
     return pcm, speed
 
 
+SPOKEN_FIX = [("〜", ""), ("（", "、"), ("）", ""), ("／", "、"), ("N4", "エヌよん"), ("N3", "エヌさん"),
+              ("ふつう形", "ふつうけい"), ("来月 国に", "来月 くにに")]
+
+
+def spoken(text):
+    """読み上げ用に、記号や読み間違えやすい語を直す（画面・台本の文字はそのまま）。"""
+    for a, b in SPOKEN_FIX:
+        text = text.replace(a, b)
+    return text
+
+
 def place(track, pcm, t):
     i = int(t * SR)
     track[i:i + len(pcm)] += pcm[: max(0, len(track) - i)]
@@ -79,7 +90,7 @@ def main(out_dir, style=None):
     fast = []
     for seg in merged:
         _, text = line_for(seg["tag"])
-        text = text.split("……")[0].strip()
+        text = spoken(text.split("……")[0].strip())
         is_quiz = seg["tag"].startswith("quiz")
         slot = (seg["dur"] - 5 if is_quiz else seg["dur"]) - LEAD - TAIL
         pcm, speed = fit(text, style, slot)
