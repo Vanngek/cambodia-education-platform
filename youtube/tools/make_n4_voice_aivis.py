@@ -1,7 +1,7 @@
 """AivisSpeech でナレーション音声を作り、字幕入り動画に重ねる。
 
 前提: AivisSpeech Engine が http://127.0.0.1:10101 で起動していること。
-Usage: python3 -I youtube/tools/make_n4_voice_aivis.py youtube/output [style_id]
+Usage: python3 -I youtube/tools/make_n4_voice_aivis.py youtube/output [style_id]  （男性: 阿井田 茂 Calm = 1310138977）
 入力: n4_grammar30_vi_my.mp4, timeline.json, sfx.wav
 出力: n4_grammar30_vi_my_voice.mp4, narration.wav
 """
@@ -59,11 +59,28 @@ SPOKEN_FIX = [("〜", ""), ("（", "、"), ("）", ""), ("／", "、"), ("N4", "
               ("ふつう形", "ふつうけい"), ("来月 国に", "来月 くにに")]
 
 
+# スペースを消したあと、ひらがなの区切りをまちがえやすい語を漢字にする
+KANJI_FIX = [("いみは", "意味は"), ("きもち", "気持ち"), ("ちがい", "違い"), ("のんだ", "飲んだ"), ("よそう", "予想"),
+             ("しえきけい", "使役形"), ("うけみけい", "受身形"), ("めいれいけい", "命令形"), ("つよいめいれい", "強い命令")]
+ENGINE_PY = os.environ.get("AIVIS_PY", "/home/user/aivis-project/aivisspeech-engine/.venv/bin/python")
+
+
 def spoken(text):
     """読み上げ用に、記号や読み間違えやすい語を直す（画面・台本の文字はそのまま）。"""
     for a, b in SPOKEN_FIX:
         text = text.replace(a, b)
+    text = text.replace(" ", "").replace("\u3000", "")  # やさしい日本語の分かち書きは形態素解析をまどわせる
+    for a, b in KANJI_FIX:
+        text = text.replace(a, b)
     return text
+
+
+def particles(texts):
+    """助詞の「は」「へ」を「わ」「え」に書きかえる（AivisSpeech の venv の pyopenjtalk を使う）。"""
+    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jp_particles.py")
+    r = subprocess.run([ENGINE_PY, "-I", tool], input=json.dumps(texts, ensure_ascii=False), capture_output=True,
+                       text=True, check=True, cwd="/")
+    return [x["text"] for x in json.loads(r.stdout)]
 
 
 def place(track, pcm, t):
@@ -88,9 +105,8 @@ def main(out_dir, style=None):
     voice = np.zeros(int(SR * (total + 1)), dtype=np.float32)
     count_pcm = [synth(c, style, 1.1) for c in COUNT]
     fast = []
-    for seg in merged:
-        _, text = line_for(seg["tag"])
-        text = spoken(text.split("……")[0].strip())
+    texts = particles([spoken(line_for(seg["tag"])[1].split("……")[0].strip()) for seg in merged])
+    for seg, text in zip(merged, texts):
         is_quiz = seg["tag"].startswith("quiz")
         slot = (seg["dur"] - 5 if is_quiz else seg["dur"]) - LEAD - TAIL
         pcm, speed = fit(text, style, slot)
