@@ -1,8 +1,9 @@
 """スライド1に話している人のビデオ枠と字幕の帯を作り、PPTX と 1920x1080 の MP4 を書き出す。
 
-使い方: python3 -I make_slide_talk.py <入力pptx> <顔ビデオmp4> <字幕srt> <作業フォルダ> <出力名>
+使い方: python3 -I make_slide_talk.py <入力pptx> <顔ビデオmp4> <字幕srt> <作業フォルダ> <出力名> [文字txt]
+文字txt: 4行 = 左上の表示 / 題名1行目 / 題名2行目 / 説明
 """
-import copy, glob, re, subprocess, sys
+import glob, subprocess, sys
 from lxml import etree
 from PIL import Image, ImageDraw
 from pptx import Presentation
@@ -12,6 +13,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 
 src, face, srt, work, name = sys.argv[1:6]
+TEXT = open(sys.argv[6], encoding='utf-8').read().split('\n')[:4] if len(sys.argv) > 6 else None
 FX, FY, FW, FH = 6.3, 0.27, 3.2, 4.27          # 顔の枠（インチ, 3:4）
 BY = 4.75                                        # 字幕の帯の上の位置
 GOLD, BAND = RGBColor(0xF2, 0xB3, 0x3D), RGBColor(0x05, 0x0C, 0x1C)
@@ -35,6 +37,11 @@ def build(with_video, out):
     title, sub = by["Text 0"]
     place(title, 0.6, 1.4, 5.4, 1.6); place(sub, 0.6, 3.12, 5.4, 0.5)
     place(by["tagline pill"][0], 0.6, 3.92, 4.6, 0.42); place(by["Text 5"][0], 0.6, 3.92, 4.6, 0.42)
+    if TEXT:
+        by["series label"][0].text_frame.paragraphs[0].runs[0].text = TEXT[0]
+        for para, v in zip(title.text_frame.paragraphs, TEXT[1:3]):
+            para.runs[0].text = v; para.runs[0].font.size = Pt(34)
+        sub.text_frame.paragraphs[0].runs[0].text = TEXT[3]
     b = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(BY), p.slide_width, p.slide_height - Inches(BY))
     b.name = "字幕の帯"; b.fill.solid(); b.fill.fore_color.rgb = BAND; b.line.fill.background(); b.shadow.inherit = False
     if with_video:
