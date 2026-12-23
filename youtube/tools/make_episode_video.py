@@ -27,7 +27,7 @@ HL = {
  8: [("1、携帯に", c3(0, 1.2, 1.95)), ("2、", c3(1, 1.2, 1.95)), ("3、", c3(2, 1.2, 1.95)), ("これだけ", None), ("まずは、", (.6, 3.4, 4.1, 1.1)), ("もっと使いたい", (5.1, 3.4, 3.35, 1.1))],
  9: [("まず、App Storeを", st4(0)), ("検索の", st4(1)), ("はじめての方は", st4(2)), ("はじめて使うとき", st4(3)), ("もう使っている方も", None)],
  10: [("左にある", st4(0)), ("「写真」を押して", st4(1)), ("写真が入ったら", st4(2)), ("最後に、送る", st4(3)), ("では、どんな", None)],
- 11: [("1つ目", (4.33, 1.08, 1.66, .35)), ("2つ目", (6.03, 1.08, 1.9, .35)), ("不良の写真を入れて", (.95, 1.55, 1.45, .85)), ("写真は、プラ", (2.98, 1.92, 5.4, .7)), ("1、何が", (2.98, 2.64, 5.4, .33)), ("やさしい日本語で、短い", (2.98, 3.0, 5.4, .33)), ("次に、同じ文", (2.98, 3.35, 5.4, .33)), ("「キズ」や", (2.85, 4.2, 5.6, .4)), ("この文は、概要", None)],
+ 11: [("1つ目", (4.33, 1.08, 1.66, .35)), ("2つ目", (6.03, 1.08, 2.3, .35)), ("不良の写真を入れて", (.95, 1.55, 1.45, .85)), ("写真は、プラ", (2.98, 1.92, 5.4, .7)), ("1、何が", (2.98, 2.64, 5.4, .33)), ("やさしい日本語で、短い", (2.98, 3.0, 5.4, .33)), ("次に、同じ文", (2.98, 3.35, 5.4, .33)), ("「キズ」や", (2.85, 4.2, 5.6, .4)), ("この文は、概要", None)],
  12: [("1番、", ln(0)), ("2番、", ln(1)), ("3番、", ln(2)), ("母国語でも", (2.95, 2.68, 5.42, 1.82)), ("番号を指で", None)],
  13: [("写真と、不良の", (.68, 1.25, 2.15, 3.2)), ("1番、", ln(0)), ("2番、", ln(1)), ("3番、", ln(2)), ("やり方は", None)],
  14: [("分かりましたか", (.6, 1.3, 3.6, 2.9)), ("代わりに", (4.5, 1.3, 3.95, 2.9)), ("ちがっていたら", None)],
@@ -63,6 +63,36 @@ def hide(r):   # その時間に、ぼかす場所（名前・アイコン・自
     if r < 158.15: return [(26, 366, 200, 72), (490, 60, 102, 100)]
     if r < 159.1: return [(0, 330, 592, 430), (490, 60, 102, 100)]
     return [(20, 568, 215, 76), (490, 60, 102, 100)]
+
+# 区切りのページ（番号 21〜）。CARD: 番号 → (大きい数字, 見出し, 小さい説明)、ORDER: ビデオの順番
+CARD = {21: None, 29: None, 30: None, 22: ("1", "よくある困りごと", "皆さまの会社にも、ありませんか"), 23: ("2", "不良の例", "どう言えば、伝わる？"), 24: ("3", "Geminiの使い方", "携帯を見ながら、一緒にどうぞ"), 25: ("4", "スタッフへの見せ方", "できあがりの見本を、2つ紹介"), 26: ("★", "今日のまとめ", "ふり返りましょう"), 27: ("今回のテーマ", "Geminiの活用", "通訳がいなくても、|Geminiが手伝ってくれます"), 28: ("今日のポイント", "Geminiの活用", "写真をとって、Geminiに頼む|まずは、無料版でOK")}
+ORDER = [1, 27, 21, 22, 2, 3, 4, 23, 5, 6, 24, 7, 29, 30, 8, 9, 10, 11, 25, 12, 13, 14, 15, 26, 16, 28, 17, 18]
+AG = lambda k: (.6, 1.3 + k * .83, 7.6, .72)
+HL[21] = [("1つ目", AG(0)), ("2つ目", AG(1)), ("3つ目", AG(2)), ("4つ目", AG(3)), ("それでは", None)]
+WHY = [("Googleが作ったAI", "Google翻訳と、同じ会社です"), ("翻訳が得意", "私の経験です"), ("1つのアプリでできる", "写真を見る → 文を作る → 母国語に翻訳")]
+HL[29] = [("Geminiは、Google", AG(0)), ("私の経験では", AG(1)), ("写真を見て", AG(2)), ("翻訳が心配", (.6, 3.9, 7.6, .72))]
+HL[30] = [("ChatGPTでも、", (.6, 1.2, 7.6, 1.0)), ("このビデオでは", (.6, 2.4, 7.6, 1.4)), ("ChatGPTの使い方も", (.6, 4.0, 7.6, .7))]
+def cards():
+    names = [CARD[k][1] for k in (22, 23, 24, 25)]; N, C_ = (0x0D, 0x1B, 0x36), (0x15, 0x2A, 0x50)
+    for k, v in CARD.items():
+        im = Image.new("RGB", (1920, 1080), N); d = ImageDraw.Draw(im); g = GOLD[:3]
+        if k == 29:
+            d.text((115, 125), "なぜ、Geminiなのか", font=F(80), fill=g, anchor="lm")
+            for i, (n, m) in enumerate(WHY): x, y, w, h = [z * K for z in AG(i)]; d.rounded_rectangle((x, y, x + w, y + h), 16, fill=C_); d.ellipse((x + 22, y + 20, x + 120, y + 118), fill=g); d.text((x + 71, y + 67), str(i + 1), font=F(56), fill=N, anchor="mm"); d.text((x + 150, y + h / 2 - 2), n, font=F(52), fill="white", anchor="lm"); u = x + 180 + F(52).getlength(n); d.text((u, y + h / 2), m, font=F(min(38, int(38 * (x + w - 25 - u) / F(38).getlength(m)))), fill=g, anchor="lm")
+            d.text((140, 3.9 * K + 68), "心配なときは、Google翻訳で日本語にもどして確かめる", font=F(46), fill="white", anchor="lm")
+        elif k == 30:
+            d.text((115, 125), "ChatGPTでは、だめ？", font=F(80), fill="white", anchor="lm"); d.rounded_rectangle((.6 * K, 1.2 * K, 8.2 * K, 2.2 * K), 16, fill=C_); d.rounded_rectangle((.6 * K, 2.4 * K, 8.2 * K, 3.8 * K), 16, fill=C_, outline=g, width=5); d.rounded_rectangle((.6 * K, 4.0 * K, 8.2 * K, 4.7 * K), 16, fill=C_)
+            d.text((155, 1.7 * K - 2), "ChatGPTでも、大丈夫です", font=F(64), fill="white", anchor="lm"); d.text((155, 2.82 * K), "このビデオは、Geminiで説明", font=F(64), fill=g, anchor="lm"); d.text((155, 3.42 * K), "Google翻訳やGmailを使う方が、始めやすいから", font=F(44), fill="white", anchor="lm"); d.text((155, 4.35 * K - 2), "ChatGPTは、これからのビデオで紹介したいです", font=F(46), fill="white", anchor="lm")
+        elif v is None:
+            d.text((115, 125), "今日お話しすること", font=F(72), fill="white", anchor="lm")
+            for i, n in enumerate(names): x, y, w, h = [z * K for z in AG(i)]; d.rounded_rectangle((x, y, x + w, y + h), 16, fill=C_); d.ellipse((x + 22, y + 20, x + 120, y + 118), fill=g); d.text((x + 71, y + 67), str(i + 1), font=F(56), fill=N, anchor="mm"); d.text((x + 165, y + h / 2 - 2), n, font=F(60), fill="white", anchor="lm")
+        elif k > 26:
+            d.rounded_rectangle((115, 110, 555, 200), 14, fill=(0xD9, 0x2B, 0x2B)); d.text((335, 153), v[0], font=F(50), fill="white", anchor="mm"); d.text((110, 370), v[1], font=F(190), fill=g, anchor="lm"); d.rectangle((118, 500, 1400, 510), fill="white")
+            for i, l in enumerate(v[2].split("|")): d.text((115, 600 + i * 105), l, font=F(70), fill="white", anchor="lm")
+        else:
+            d.ellipse((150, 230, 490, 570), fill=g); d.text((320, 392), v[0], font=F(210), fill=N, anchor="mm"); d.text((570, 340), v[1], font=F(min(118, int(118 * 1240 / F(118).getlength(v[1])))), fill="white", anchor="lm"); d.rectangle((574, 432, 1000, 440), fill=g); d.text((570, 520), v[2], font=F(56), fill=g, anchor="lm")
+            for i in range(4): on = v[0] == str(i + 1); x = 150 + i * 370; d.rounded_rectangle((x, 760, x + 345, 830), 35, fill=g if on else C_); d.text((x + 172, 793), names[i], font=F(33), fill=N if on else (0xB8, 0xC4, 0xDC), anchor="mm")
+        d.ellipse((1655, 662, 1885, 892), fill=g); im.save(f"{W}/bg-{k:02}.png")
 
 def at(t, phrase, end=False):
     i = clean(t["note"]).find(clean(phrase)); assert i >= 0, phrase
@@ -175,19 +205,19 @@ def make(k):
     if os.path.exists(f"{W}/m{k:02}.mp4"):   # 口が動く顔
         z, fx, fy = (472, 1339, 120) if k == 1 else (216, 1662, 669); m_ = Image.new("L", (z * 4, z * 4)); ImageDraw.Draw(m_).ellipse((0, 0, z * 4 - 1, z * 4 - 1), fill=255); m_.resize((z, z), Image.LANCZOS).save(f"{W}/mask{k}.png")
         ins += ["-i", f"{W}/m{k:02}.mp4", "-loop", 1, "-framerate", FPS, "-i", f"{W}/mask{k}.png"]; fc.append(f"[{m}:v]scale={z}:{z}:flags=lanczos,format=yuva444p[fa];[{m + 1}:v]format=gray[fm];[fa][fm]alphamerge[fg];[{cur}][fg]overlay={fx}:{fy}:eof_action=repeat:shortest=0[fz]"); cur = "fz"; m += 2
-    C = caps(t)
+    C = caps(t); G1 = r"{\c&H3DB3F2&}Gemini{\c&HFFFFFF&}"   # 字幕のGeminiは金色
     with open(f"{W}/c{k}.ass", "w", encoding="utf-8") as f:
         f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: C,Noto Sans CJK JP,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,20,20,20,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
-        for a, b, l in C: f.write(f"Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\an5\\pos(960,{(BY + 1080) // 2})\\fs{min(84, int(84 * 1800 / max(1, F(58).getlength(l))))}}}{l}\n")
-    fc.append(f"[{cur}]ass={W}/c{k}.ass" + (",fade=t=in:st=0:d=0.24:color=0x0D1B36" if k > 1 else "") + ",format=yuv420p[v]")
+        for a, b, l in C: f.write(f"Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\an5\\pos(960,{(BY + 1080) // 2})\\fs{min(84, int(84 * 1800 / max(1, F(58).getlength(l))))}}}{l.replace('Gemini', G1)}\n")
+    fc.append(f"[{cur}]ass={W}/c{k}.ass" + (f",fade=t=in:st=0:d={.5 if k > 20 else .24}:color=0x0D1B36" if k > 1 else "") + ",format=yuv420p[v]")
     run("ffmpeg", "-v", "error", "-y", *ins, "-i", f"{W}/a{k:02}.wav", "-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{m}:a", "-frames:v", n, "-r", FPS, "-c:v", "libx264", "-preset", "veryfast", "-crf", 18, "-threads", 1,
         "-af", "apad", "-shortest", "-c:a", "pcm_s16le", f"{W}/s{k:02}.mov")
     return k, n / FPS, C
 if __name__ == "__main__":
-    login(); run("pdftoppm", "-png", "-scale-to-x", 1920, "-scale-to-y", 1080, PDF, f"{W}/bg")
-    ks = ONLY or sorted(T)
+    cards(); login(); run("pdftoppm", "-png", "-scale-to-x", 1920, "-scale-to-y", 1080, PDF, f"{W}/bg")
+    ks = ONLY or ORDER; assert sorted(ORDER) == sorted(T)
     with Pool(4) as p: R = dict((k, (d, C)) for k, d, C in p.imap_unordered(make, sorted(ks, key=lambda k: -T[k]["dur"]), chunksize=1))
-    ks = sorted(T); R = {k: (round(T[k]["dur"] * FPS) / FPS, caps(T[k])) for k in ks}   # 一部だけ作り直しても、全部をつなぐ
+    ks = ORDER; R = {k: (round(T[k]["dur"] * FPS) / FPS, caps(T[k])) for k in ks}   # 一部だけ作り直しても、全部をつなぐ
     open(f"{W}/all.txt", "w").write("".join(f"file '{W}/s{k:02}.mov'\n" for k in ks))
     run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", f"{W}/all.txt", "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", 48000, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT + ".mp4")
     off = 0; n = 0; g = open(OUT + ".srt", "w", encoding="utf-8"); z = lambda v: f"{int(v // 3600):02}:{int(v % 3600 // 60):02}:{int(v % 60):02},{int(v % 1 * 1000):03}"
