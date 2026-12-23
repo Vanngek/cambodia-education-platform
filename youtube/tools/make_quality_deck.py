@@ -130,7 +130,8 @@ tx = ser.find(qn("c:tx")); at = list(ser).index(tx) + 1
 for k, e in enumerate((f'<c:spPr {C}><a:ln w="28575"><a:solidFill><a:schemeClr val="bg1"/></a:solidFill></a:ln></c:spPr>',
   f'<c:marker {C}><c:symbol val="circle"/><c:size val="8"/><c:spPr><a:solidFill><a:schemeClr val="bg1"/></a:solidFill></c:spPr></c:marker>',
   f'<c:dLbls {C}><c:numFmt formatCode="0%" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr><c:txPr><a:bodyPr/><a:p><a:pPr><a:defRPr sz="1200" b="1"><a:solidFill><a:schemeClr val="bg1"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="ja-JP"/></a:p></c:txPr><c:dLblPos val="t"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')): ser.insert(at + k, frag(e))
-ln = frag(f'<c:lineChart {C}><c:grouping val="standard"/><c:varyColors val="0"/><c:marker val="1"/></c:lineChart>'); ln.insert(2, ser); ch.plots[1].series[0].smooth = False; [ln.append(copy.deepcopy(e)) for e in bar.findall(qn("c:axId"))]; bar.addnext(ln)
+ln = frag(f'<c:lineChart {C}><c:grouping val="standard"/><c:varyColors val="0"/><c:marker val="1"/></c:lineChart>'); ln.insert(2, ser); [ln.append(copy.deepcopy(e)) for e in bar.findall(qn("c:axId"))]; bar.addnext(ln)
+ch.plots[1].series[0].smooth = False
 for i, n in enumerate(cum):   # 線のラベルは割合で書く
     d = ch.plots[1].series[0].points[i].data_label; d.position = XL_LABEL_POSITION.ABOVE; r = d.text_frame.paragraphs[0].add_run(); r.text = f"{n / tot:.0%}"; r.font.size = Pt(13); r.font.bold = True; color(r.font.color, WHITE)
 ch.value_axis.maximum_scale = 25
