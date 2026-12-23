@@ -4,6 +4,7 @@
 作業フォルダに align_episode.py の a01.wav… と times.json があること。
 """
 import json, math, os, re, subprocess, sys
+import cv2, numpy as np
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
 W, PDF, REC, OUT = sys.argv[1:5]; ONLY = [int(k) for k in sys.argv[5].split(",")] if len(sys.argv) > 5 else None
@@ -34,14 +35,34 @@ HL = {
  16: [("1、とる", (.6, 1.2, 7.85, .78)), ("2、頼む", (.6, 2.08, 7.85, .78)), ("3、見せる", (.6, 2.96, 7.85, .78)), ("1つだけ、", (.6, 3.95, 7.85, .55)), ("Geminiに送る", None)],
  17: [("ぜひ、コメント", (.55, 1.1, 5.85, .95)), ("動画にできそう", (.6, 2.2, 5.75, .75)), ("動画にするのが", (.6, 3.05, 5.75, .75)), ("お返事は、時間", (.55, 3.95, 5.7, .62)), ("よろしければ", None)],
 }
-# 録画: [(この言葉から, [(録画の開始, 終わり)], 切り取る上の位置, [ぼかす x,y,w,h], 赤い丸 x,y,w,h か None)]。録画が None なら login.png
-AV, NAME, SHOTS = (498, 78, 80, 72), (30, 372, 190, 62), [(362, 612, 230, 192), (20, 560, 230, 66)]
-REC_ON = {
- 9: [(None, [(58.2, 60.9)], 75, [AV], None), ("検索の", [(63.3, 64.8), (69.4, 72.5)], 75, [], None), ("すると、", [(84.2, 87.4)], 95, [], (8, 582, 352, 104)), ("はじめての方は", [(84.2, 87.4)], 95, [], (450, 602, 128, 68)),
-     ("はじめて使うとき", None, 0, [], None), ("私はもうログイン", [(91.5, 100)], 270, [NAME], None)],
- 10: [(None, [(116, 126.4)], 270, [NAME], None), ("左にある", [(116, 126.4)], 270, [NAME], (36, 740, 70, 70)), ("「写真」を押して", [(128, 132.3)], 400, SHOTS, (30, 622, 166, 172)), ("その場で", [(128, 132.3)], 400, SHOTS, (198, 622, 166, 172)),
-      ("写真が入ったら", [(149, 153)], 270, [NAME], (16, 724, 560, 102)), ("マイクを押して", [(149, 153)], 270, [NAME], (420, 740, 70, 70)), ("話すだけ", [(160, 166)], 632, [(20, 560, 230, 90)], None), ("最後に、送る", [(160, 166)], 632, [(20, 560, 230, 90)], (462, 1150, 72, 72))],
+# 録画のページ。SHOW: (この言葉から, 何秒後, 録画の開始, 終わり, 速さ)＝動かす。終わったら止めて待つ。"login"・"photo" は説明の絵
+SHOW = {
+ 9: [(None, 0, 49.6, 50.8, 1), ("開きます", .1, 50.85, 53.6, 1), ("検索の", .2, 57.2, 59.2, .8), ("検索の", 1.9, 64.2, 64.75, 1), ("検索の", 2.5, 70.2, 72.1, 1.6), ("すると、", -.9, 74.7, 77.6, 1), ("このマーク", -.7, 85.2, 87.2, 1),
+     ("はじめて使うとき", 0, "login", 0, 1), ("私はもうログイン", .1, 86.8, 90.7, .8)],
+ 10: [(None, 0, 124.6, 126.0, 1), ("左にある", 3.3, 126.0, 126.55, 1), ("左にある", 3.95, 127.7, 129, 1), ("不良の写真をえらび", 0, "photo", 0, 1), ("その場で", 0, 129, 131, 1), ("写真が入ったら", 0, 148.2, 151, 1), ("マイクを押して", .7, 157.8, 166.4, 1)],
 }
+# 押す所: (この言葉から, 何秒後, x, y)。CUES: (この言葉から, 赤い枠 x,y,w,h か None, 大きく見せる所 中心x,y,幅 か None, 番号, 見出し, 説明)
+TAP = {9: [("開きます", .1, 93, 602), ("検索の", .85, 500, 1205), ("すると、", -.65, 515, 1137), ("私はもうログイン", 1.05, 514, 636)], 10: [("左にある", 3.7, 71, 775), ("「写真」を押して", .9, 113, 708), ("マイクを押して", 1.0, 455, 775)]}
+CUES = {
+ 9: [(None, None, None, "", "実際の画面で|見てみましょう", "iPhoneの画面です"), ("まず、App Storeを", (42, 552, 102, 102), (93, 610, 230), "1", "App Store|を開く", "この青いマークです"), ("Androidの方は", None, None, "1", "App Store|を開く", "Androidの方は|Google Play"),
+     ("検索の", None, (330, 1180, 520), "2", "「検索」で|Gemini と入れる", "下の虫めがねを押します"), ("Geminiと入れ", None, (300, 200, 600), "2", "「検索」で|Gemini と入れる", "英語で「Gemini」"), ("すると、", None, None, "3", "Google Gemini|が出てくる", ""), ("このマーク", (12, 584, 350, 104), (185, 640, 380), "3", "Google Gemini|が出てくる", "このマークが目印です"),
+     ("はじめての方は", (450, 600, 130, 72), (440, 636, 330), "4", "「入手」を|押す", "入れてある人は|「Open（開く）」です"), ("はじめて使うとき", None, (296, 580, 592), "5", "Googleの|アカウントで入る", "Gmailと同じで|大丈夫です"), ("私はもうログイン", None, None, "✓", "Geminiが|開きました", "この画面が出れば|準備OK"), ("もし分からない", None, None, "?", "分からない|ときは", "コメントで|聞いてください")],
+ 10: [(None, None, None, "", "次に、写真を|入れます", ""), ("左にある", (36, 740, 70, 70), (170, 775, 340), "1", "「＋」を|押す", "左にあります"), ("「写真」を押して", (32, 624, 162, 166), (190, 708, 400), "2", "「写真」を|押す", ""), ("不良の写真をえらび", None, (296, 570, 592), "2", "不良の写真を|えらぶ", ""), ("その場で", (200, 624, 162, 166), (190, 708, 400), "2", "「カメラ」なら|その場でとれる", ""),
+      ("写真が入ったら", (12, 724, 568, 102), (296, 775, 592), "3", "文を書く", "ここに書きます"), ("文字を打つ", (424, 744, 64, 64), (420, 775, 330), "3", "マイクでも|大丈夫", "話すだけで、文になります"), ("話すだけ", None, (296, 1187, 592), "3", "マイクでも|大丈夫", "話すだけで、文になります"), ("最後に、送る", (462, 1148, 76, 76), (440, 1187, 300), "4", "送るボタンを|押す", "青い矢印です"), ("では、どんな", None, None, "→", "どんな文を|書けばいい？", "次のページで|見てみましょう")],
+}
+def hide(r):   # その時間に、ぼかす場所（名前・アイコン・自分の写真）
+    if r < 50.95: return "home"
+    if r < 51.8: return [(300, 0, 292, 400)]
+    if r < 63.5: return [(470, 60, 122, 100)]
+    if r < 87.7: return []
+    if r < 88.3: return [(490, 60, 102, 100)]
+    if r < 90.35: return [(0, 300, 592, 460), (490, 60, 102, 100)]
+    if r < 91.5: return [(20, 320, 215, 120), (490, 60, 102, 100)]
+    if r < 126.6: return [(26, 366, 200, 72), (490, 60, 102, 100)]
+    if r < 146.6: return [(10, 570, 572, 33), (362, 606, 230, 200), (490, 60, 102, 100)]
+    if r < 158.15: return [(26, 366, 200, 72), (490, 60, 102, 100)]
+    if r < 159.1: return [(0, 330, 592, 430), (490, 60, 102, 100)]
+    return [(20, 568, 215, 76), (490, 60, 102, 100)]
 
 def at(t, phrase, end=False):
     i = clean(t["note"]).find(clean(phrase)); assert i >= 0, phrase
@@ -75,25 +96,67 @@ def login():
         d.rounded_rectangle((60, y, 532, y + 80), 14, fill="white", outline=(0x9A, 0xA8, 0xC2), width=3); d.text((85, y + 40), a, font=F(28), fill=(0x5A, 0x66, 0x80), anchor="lm")
     d.rounded_rectangle((180, 440, 412, 515), 37, fill=(0x2F, 0x62, 0xB5)); d.text((296, 477), "次へ", font=F(30), fill="white", anchor="mm")
     d.text((296, 590), "※ 説明のための絵です。本当の画面とはちがいます", font=F(21), fill=(0x5A, 0x66, 0x80), anchor="mm"); im.save(f"{W}/login.png")
-def phone(k, t):   # 録画を切って、話の長さに合わせる
-    segs = REC_ON[k]; s = [0] + [at(t, x[0]) - .1 for x in segs[1:]] + [t["dur"]]; out = []
-    for i, (_, src, cy, blur, rg) in enumerate(segs):
-        n = round(s[i + 1] * FPS) - round(s[i] * FPS); f = f"{W}/p{k}_{i}.mp4"; ph = f"{W}/pr{k}_{i}.png"; enc = ["-frames:v", n, "-r", FPS, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", 16, "-pix_fmt", "yuv420p", f]
-        out.append(f)
-        if src is None: run("ffmpeg", "-v", "error", "-y", "-loop", 1, "-framerate", FPS, "-i", f"{W}/login.png", "-vf", "scale=614:672", *enc); continue
-        L = sum(b - a for a, b in src); sp = max(1, L / (n / FPS)); fc = ""
-        for j, (a, b) in enumerate(src): fc += f"[{j}:v]fps={FPS},setpts=PTS-STARTPTS[s{j}];"
-        fc += "".join(f"[s{j}]" for j in range(len(src))) + f"concat=n={len(src)}:v=1,setpts=PTS/{sp},fps={FPS}[v0];"
-        for j, (x, y, w, h) in enumerate(blur): fc += f"[v{j}]split[m{j}][n{j}];[n{j}]crop={w}:{h}:{x}:{y},gblur=sigma=24:steps=3[o{j}];[m{j}][o{j}]overlay={x}:{y}[v{j + 1}];"
-        fc += f"[v{len(blur)}]crop=592:648:0:{min(cy, 1280 - 648)},scale=614:672:flags=lanczos,tpad=stop_mode=clone:stop_duration=60[z]"; ins = []
-        for a, b in src: ins += ["-ss", a, "-t", b - a, "-i", REC]
-        if rg: ring(((rg[0]) * 614 / 592, (rg[1] - min(cy, 632)) * 672 / 648, rg[2] * 614 / 592, rg[3] * 672 / 648), RED, 7, 30, ph, (614, 672)); ins += ["-i", ph]; fc += f";[z][{len(src)}:v]overlay=0:0[y]"
-        run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[y]" if rg else "[z]", *enc)
-    open(f"{W}/p{k}.txt", "w").write("".join(f"file '{f}'\n" for f in out)); run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", f"{W}/p{k}.txt", "-c", "copy", f"{W}/phone{k}.mp4")
+def rec_frames(k):   # 使うところだけ読む
+    D = {}
+    for _, _, a, b, _ in SHOW[k]:
+        if isinstance(a, str) or (a, b) in D: continue
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a + .08), "-i", REC, "-vf", "fps=25,scale=592:1280", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout
+        F_ = np.frombuffer(r, np.uint8).reshape(-1, 1280, 592, 3).copy(); D[a, b] = F_
+        for n, im in enumerate(F_):
+            h = hide(a + n / 25)
+            if h == "home": b_ = cv2.GaussianBlur(im, (0, 0), 9); b_[540:690, 26:160] = im[540:690, 26:160]; im[70:] = b_[70:]; continue
+            for x_, y_, w_, h_ in h: im[y_:y_ + h_, x_:x_ + w_] = cv2.GaussianBlur(im[y_:y_ + h_, x_:x_ + w_], (0, 0), 26)
+    return D
+def rmask(w, h, r):
+    m = Image.new("L", (w * 2, h * 2)); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255); return np.asarray(m.resize((w, h), Image.LANCZOS), np.float32)[..., None] / 255
+def put(im, q, x, y, m): h, w = q.shape[:2]; r = im[y:y + h, x:x + w]; r[:] = (r * (1 - m) + q * m).astype(np.uint8)
+def demo(k, t, n):   # 携帯の画面（左に説明、中央に携帯、右に大きく）
+    PX, PY, PW, PH, LX, LY, LW, LH = 700, 14, 414, 890, 1175, 60, 680, 560; NAVY = (0x0D, 0x1B, 0x36); bgr = lambda c: tuple(c[:3][::-1])
+    D = rec_frames(k); when = lambda p, d: 0 if p is None else at(t, p) + d
+    lg = Image.new("RGB", (592, 1280), (0xF4, 0xF7, 0xFC)); lg.paste(Image.open(f"{W}/login.png"), (0, 300)); STILL = {"login": np.asarray(lg)[..., ::-1]}
+    if k == 10:
+        run("pdftoppm", "-png", "-r", 576, "-f", 11, "-l", 11, "-singlefile", PDF, f"{W}/big11"); q = Image.open(f"{W}/big11.png").convert("RGB"); u = q.width / 10; q = q.crop([int(v * u) for v in (.97, 1.57, 2.38, 2.38)]).resize((552, 317), Image.LANCZOS)
+        ph = Image.new("RGB", (592, 1280), (0xF4, 0xF7, 0xFC)); d = ImageDraw.Draw(ph); d.text((296, 280), "例：不良の写真", font=F(46), fill=NAVY, anchor="mm"); ph.paste(q, (20, 410)); d.rounded_rectangle((16, 406, 576, 731), 12, outline=RED[:3], width=8); d.text((296, 860), "キズのところを、大きくとる", font=F(36), fill=NAVY, anchor="mm"); d.text((296, 1190), "※ 説明のための絵です", font=F(26), fill=(0x5A, 0x66, 0x80), anchor="mm"); STILL["photo"] = np.asarray(ph)[..., ::-1]
+    sh = [(when(p, d), a, b, v) for p, d, a, b, v in SHOW[k]]; assert [s[0] for s in sh] == sorted(s[0] for s in sh), sh
+    cu = [(max(0, when(p, -.15)), *c) for p, *c in CUES[k]]; cu[0] = (0, *cu[0][1:]); tp = [(when(p, d), x_, y_) for p, d, x_, y_ in TAP[k]]; assert [c[0] for c in cu] == sorted(c[0] for c in cu)
+    L = []
+    for (_, _, _, num, h, s), (p, *_) in zip(cu, CUES[k]):   # 左の説明
+        im = Image.new("RGB", (1920, 1080), NAVY); d = ImageDraw.Draw(im); d.rectangle((0, BY, 1920, 1080), fill=DEEP); d.rounded_rectangle((70, 62, 300, 122), 12, fill=(0xD9, 0x2B, 0x2B)); d.text((185, 91), "説明の絵" if p in ("はじめて使うとき", "不良の写真をえらび") else "実際の画面", font=F(34), fill="white", anchor="mm"); y = 235
+        if num: d.ellipse((70, 185, 170, 285), fill=GOLD[:3]); d.text((120, 233), num, font=F(58), fill=NAVY, anchor="mm"); y = 350
+        for l in h.split("|"): d.text((70, y), l, font=F(min(70, int(70 * 590 / F(70).getlength(l)))), fill="white", anchor="lm"); y += 92
+        y += 24
+        for l in filter(None, s.split("|")): d.text((70, y), l, font=F(min(44, int(44 * 590 / F(44).getlength(l)))), fill=GOLD[:3], anchor="lm"); y += 62
+        d.rounded_rectangle((PX - 7, PY - 7, PX + PW + 6, PY + PH + 6), 58, fill=GOLD[:3]); d.ellipse((1655, 662, 1885, 892), fill=GOLD[:3]); L.append(np.asarray(im)[..., ::-1].copy())
+    pm = rmask(PW, PH, 52); lm = rmask(LW, LH, 36); lb = rmask(LW + 14, LH + 14, 42); gold = np.full((LH + 14, LW + 14, 3), bgr(GOLD), np.uint8)
+    o = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", "-threads", "1", "-pix_fmt", "yuv420p", f"{W}/demo{k}.mp4"], stdin=subprocess.PIPE)
+    def screen(i, s):
+        t0, a, b, v = sh[i]; return STILL[a] if isinstance(a, str) else D[a, b][min(len(D[a, b]) - 1, max(0, int((s - t0) * v * 25)))]
+    cam = None
+    for f in range(n):
+        s = f / FPS; i = max(j for j, q in enumerate(sh) if q[0] <= s + 1e-6); c = max(j for j, q in enumerate(cu) if q[0] <= s + 1e-6); scr = screen(i, s)
+        if i and s - sh[i][0] < .28 and sh[i][1] != sh[i - 1][2]: z = (s - sh[i][0]) / .28; scr = cv2.addWeighted(screen(i - 1, s), 1 - z, scr, z, 0)   # つなぎ目はゆっくり替える
+        scr = scr.copy(); c0, box, fo, *_ = cu[c]; e = min(1, (s - c0) / .3)
+        if any(c0 <= q[0] < s - .3 for q in tp): box = fo = None   # 押したあとは、枠を消す
+        if box: x_, y_, w_, h_ = box; g = 6 + int(3 * math.sin(s * 5)); q = scr.copy(); cv2.rectangle(q, (x_ - g, y_ - g), (x_ + w_ + g, y_ + h_ + g), bgr(RED), 9, cv2.LINE_AA); scr = cv2.addWeighted(scr, 1 - e, q, e, 0)
+        for tt, x_, y_ in tp:   # 押したところに丸
+            z = s - tt
+            if -.55 <= z <= .5: q = scr.copy(); r = int(60 - 24 * min(1, (z + .55) / .55)) if z < 0 else int(36 + 90 * z); cv2.circle(q, (x_, y_), r, bgr(RED), -1 if z < .12 else 8, cv2.LINE_AA); scr = cv2.addWeighted(scr, .45, q, .55, 0)
+        im = L[c].copy()
+        if c and s - c0 < .24: im = cv2.addWeighted(L[c - 1], 1 - (s - c0) / .24, im, (s - c0) / .24, 0)
+        put(im, cv2.resize(scr, (PW, PH), interpolation=cv2.INTER_AREA), PX, PY, pm)
+        if fo:
+            cam = np.array(fo, float) if cam is None else cam + (np.array(fo, float) - cam) * .14; w_ = min(592, cam[2]); h_ = w_ * LH / LW; x_ = min(max(0, cam[0] - w_ / 2), 592 - w_); y_ = min(max(0, cam[1] - h_ / 2), 1280 - h_)
+            q = cv2.warpAffine(scr, np.float32([[w_ / LW, 0, x_], [0, w_ / LW, y_]]), (LW, LH), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+            e2 = e if not (c and cu[c - 1][2]) else 1; put(im, gold, LX - 7, LY - 7, lb * e2); put(im, q, LX, LY, lm * e2)
+        else: cam = None
+        o.stdin.write(im.tobytes())
+    o.stdin.close(); assert o.wait() == 0
 def ts(v): return f"{int(v // 3600)}:{int(v % 3600 // 60):02}:{v % 60:05.2f}"
 def make(k):
     t = T[k]; n = round(t["dur"] * FPS); bg = Image.open(f"{W}/bg-{k:02}.png").convert("RGB"); ImageDraw.Draw(bg).rectangle((0, BY, 1920, 1080), fill=DEEP); bg.save(f"{W}/b{k}.png")
-    if k in REC_ON: bg.paste(GOLD[:3], (119, 209, 745, 893)); bg.save(f"{W}/b{k}.png")
+    if k == 1:   # 表紙は、顔を大きく、マークを小さく
+        a = bg.crop((1330, 111, 1819, 600)); m = Image.new("L", a.size); ImageDraw.Draw(m).ellipse((3, 3, 485, 485), fill=255); d = ImageDraw.Draw(bg); d.rectangle((1640, 650, 1900, 905), fill=bg.getpixel((1600, 700)))
+        bg.paste(a.resize((232, 232), Image.LANCZOS), (1654, 661), m.resize((232, 232), Image.LANCZOS)); bg.save(f"{W}/b{k}.png")
     H = HL.get(k, []); s = [max(0, at(t, p) - .12) for p, _ in H] + [t["dur"]]; assert s == sorted(s), (k, s)
     fr = [0] + [round(v * FPS) for v in s[:-1]] + [n]; L = []   # 枠つきの背景を先に絵にしておく（速い）
     for i, r in enumerate([None] + [r for _, r in H]):
@@ -103,13 +166,15 @@ def make(k):
         if fr[i + 1] > fr[i]: L.append(f"file '{W}/f{k}_{i}.png'\nduration {(fr[i + 1] - fr[i]) / FPS}\n")
     open(f"{W}/f{k}.txt", "w").write("".join(L) + L[-1].split("\n")[0] + "\n")
     ins = ["-f", "concat", "-safe", 0, "-i", f"{W}/f{k}.txt"]; fc = [f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=5[c0]"]; cur = "c0"; m = 1
-    if k in REC_ON:
-        phone(k, t); ins += ["-i", f"{W}/phone{k}.mp4"]; fc.append(f"[{cur}][1:v]overlay=125:215[c2]"); cur = "c2"; m = 2
+    if k in SHOW: demo(k, t, n); ins = ["-i", f"{W}/demo{k}.mp4"]; fc = ["[0:v]null[c0]"]
     if k == 17:   # チャンネル登録ボタンを光らせる
         x0, y0, x1, y1 = 1225, 170, 1790, 655; c = bg.crop((x0, y0, x1, y1)); w, h = c.size
         for i in range(FPS):
             z = 1 + .055 * (.5 - .5 * math.cos(2 * math.pi * i / FPS)); q = c.resize((round(w * z), round(h * z)), Image.LANCZOS); a, b = (q.width - w) // 2, (q.height - h) // 2; q.crop((a, b, a + w, b + h)).save(f"{W}/btn{i:02}.png")
         ins += ["-stream_loop", -1, "-framerate", FPS, "-i", f"{W}/btn%02d.png"]; fc.append(f"[{cur}][{m}:v]overlay={x0}:{y0}[bt]"); cur = "bt"; m += 1
+    if os.path.exists(f"{W}/m{k:02}.mp4"):   # 口が動く顔
+        z, fx, fy = (472, 1339, 120) if k == 1 else (216, 1662, 669); m_ = Image.new("L", (z * 4, z * 4)); ImageDraw.Draw(m_).ellipse((0, 0, z * 4 - 1, z * 4 - 1), fill=255); m_.resize((z, z), Image.LANCZOS).save(f"{W}/mask{k}.png")
+        ins += ["-i", f"{W}/m{k:02}.mp4", "-loop", 1, "-framerate", FPS, "-i", f"{W}/mask{k}.png"]; fc.append(f"[{m}:v]scale={z}:{z}:flags=lanczos,format=yuva444p[fa];[{m + 1}:v]format=gray[fm];[fa][fm]alphamerge[fg];[{cur}][fg]overlay={fx}:{fy}:eof_action=repeat:shortest=0[fz]"); cur = "fz"; m += 2
     C = caps(t)
     with open(f"{W}/c{k}.ass", "w", encoding="utf-8") as f:
         f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: C,Noto Sans CJK JP,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,20,20,20,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
