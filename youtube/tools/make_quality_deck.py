@@ -207,13 +207,27 @@ for k, (h, a) in enumerate((("とる", ["不良の写真を、携帯で1枚と�
 box(s, .6, 3.95, 7.85, .55, None, RED); text(s, .8, 3.95, 7.5, .55, [[("注意　", RED, True), ("お客様の名前・図面・人の顔は、写さない", WHITE, True)]], 16)
 
 # 12 おわりに
-s = slide("皆さま、いかがでしたか？", "おわりに", "コメント、お待ちしています",
- "皆さま、いかがでしたでしょうか。皆さまの会社にも、「うまく伝わらなくて困っている」ということが、あるのではないでしょうか。そんなときは、気軽にコメントで教えてください。いただいたコメントをヒントにして、次のビデオを作ります。本業の合間に作っていますので、少しお時間をいただくかもしれませんが、楽しみに待っていただけるとうれしいです。最後まで見ていただき、ありがとうございました。それでは、また次回、お会いしましょう。")
-for k, (h, a) in enumerate((("コメントで", ["会社で困っている", "ことを教える"]), ("それをヒントに", ["次のビデオを", "作ります"]), ("できたら", ["このチャンネルで", "お届けします"]))):
-    x_ = .6 + k * 2.68; box(s, x_, 1.3, 2.4, 1.9, CARD, GOLD); text(s, x_, 1.45, 2.4, .5, h, 19, GOLD, True, A.CENTER); text(s, x_, 2.05, 2.4, .9, a, 18, bold=True, al=A.CENTER)
-    if k < 2: line(s, x_ + 2.42, 2.25, x_ + 2.66, 2.25, arrow=True, w=3)
-text(s, .6, 3.35, 7.8, .5, "本業の合間に作るので、少しお時間をください", 17, SOFT, al=A.CENTER)
-box(s, 3.15, 4.0, 2.7, .5, RED); text(s, 3.15, 4.0, 2.7, .5, "チャンネル登録", 17, bold=True, al=A.CENTER)
+def pulse(s, ids):   # 開いたら自動で、ボタンと星がくり返し大きくなったり小さくなったりする
+    P = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"'; n = [4]; e = ""
+    for k, i in enumerate(ids):
+        a, b_ = n[0] + 1, n[0] + 2; n[0] += 2
+        e += (f'<p:par><p:cTn id="{a}" presetID="6" presetClass="emph" presetSubtype="0" repeatCount="indefinite" autoRev="1" fill="hold" nodeType="withEffect"><p:stCondLst><p:cond delay="{k * 150}"/></p:stCondLst><p:childTnLst>'
+              f'<p:animScale><p:cBhvr><p:cTn id="{b_}" dur="600" fill="hold"/><p:tgtEl><p:spTgt spid="{i}"/></p:tgtEl></p:cBhvr><p:by x="{112000 if k < 1 else 160000}" y="{112000 if k < 1 else 160000}"/></p:animScale></p:childTnLst></p:cTn></p:par>')
+    s._element.append(parse_xml(f'<p:timing {P}><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
+        f'<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst><p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{e}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
+        '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>'))
+s = slide("皆さま、いかがでしたか？", "おわりに", "それでは、また次回お会いしましょう",
+ "さて、皆さま、いかがでしたでしょうか。皆さまの会社では、外国人スタッフとのお仕事で、困っていることや、トラブルはありませんか。もしありましたら、ぜひ、コメントで教えてください。すぐにビデオを作ってお届けすることは、できないかもしれません。ですが、皆さまの困りごとに少しでもお役に立てるように、時間を見つけて、できる限り頑張って、お届けしたいと考えております。よろしければ、チャンネル登録もお願いいたします。最後までご覧いただき、ありがとうございました。それでは、また次回、お会いしましょう。")
+text(s, .65, 1.2, 5.75, 3.4, ["皆さまの会社で、", [("困っていることや、トラブル", GOLD, True), ("はありませんか。", WHITE, False)], "ぜひ、コメントで教えてください。", [(" ", WHITE, False)],
+  "すぐには、お届けできないかもしれませんが、", [("できる限り頑張って、ビデオをお届けします。", GOLD, True)]], 18.5, gap=7)
+b = box(s, 6.75, 1.2, 1.95, 1.95, RED, GOLD, S.OVAL, 5, name="チャンネル登録ボタン")
+q = b.text_frame; q.word_wrap = False; q.vertical_anchor = MSO_ANCHOR.MIDDLE; q.margin_left = q.margin_right = 0
+for n, t_ in enumerate(("チャンネル", "登録")):
+    g = q.paragraphs[0] if n == 0 else q.add_paragraph(); g.alignment = A.CENTER; r = g.add_run(); r.text = t_; r.font.size = Pt(20 if n == 0 else 26); r.font.bold = True; color(r.font.color, WHITE)
+sp = b._element.spPr; old_e = sp.find(qn("a:effectLst")); sp.remove(old_e) if old_e is not None else None
+sp.append(parse_xml('<a:effectLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:glow rad="228600"><a:schemeClr val="accent1"><a:alpha val="55000"/></a:schemeClr></a:glow></a:effectLst>'))
+stars = [box(s, *v, GOLD if k % 2 else WHITE, shape=S.STAR_4_POINT, name="きらきら") for k, v in enumerate(((6.5, 1.1, .42, .42), (8.6, 1.35, .5, .5), (8.45, 2.75, .32, .32), (6.55, 2.85, .4, .4)))]
+pulse(s, [b.shape_id] + [k.shape_id for k in stars])
 
 # 出典
 s = slide("出典・参考にした資料", "出典", "くわしいリンクは、概要欄にあります",
