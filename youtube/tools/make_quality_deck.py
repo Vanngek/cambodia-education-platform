@@ -1,4 +1,4 @@
-"""「外国人スタッフに品質が伝わる」回の PowerPoint を作る。
+"""「通訳がいなくても、不良の話が伝わる」回の PowerPoint を作る。
 使い方: python3 -I make_quality_deck.py <元の第1回pptx> <顔写真png> <出力pptx> <台本txt出力>
 元のデッキのテーマ・レイアウト・ロゴ・アイコンを使う。数字は架空の例。"""
 import copy, io, sys
@@ -79,161 +79,124 @@ def band(s, cap, face=True):
         box(s, 8.62, 3.45, 1.2, 1.2, GOLD, shape=S.OVAL, name="顔の枠")
         fb.seek(0); s.shapes.add_picture(fb, I(8.66), I(3.49), I(1.12), I(1.12)).name = "顔（ビデオでは動く）"
 
+# ---- 絵の部品 ----
+CLOTH, THREAD = RGBColor(0x8A, 0x93, 0xA6), WHITE
+def seam(s, x, y, w, n=9, skip=(), c=THREAD, lw=4.5):
+    st = w / n
+    for k in range(n):
+        if k not in skip: line(s, x + k * st + st * .18, y, x + k * st + st * .82, y, c, lw)
+def cloth(s, x, y, w, h): box(s, x, y, w, h, CLOTH, shape=S.RECTANGLE)
+def mark(s, x, y, w, h): box(s, x, y, w, h, None, RED, S.OVAL, 3.5)
+def phone(s, x, y, w, h, t, size=14):
+    box(s, x, y, w, h, DEEP, GOLD, lw=2.5, r=.18); text(s, x + .1, y + .2, w - .2, h - .4, t, size, bold=True, al=A.CENTER)
+
 # 1 表紙
-s = p.slides.add_slide(p.slide_layouts[1]); note = "こんにちは。SME DX & AIです。今日は、外国人スタッフに、品質の話をきちんと伝える方法をお話しします。使うのは、スマートフォンと、GoogleのAI、Geminiだけです。"
-ph = [h for h in s.placeholders]; ph[0].text = "外国人スタッフに\n「品質」が伝わる"; ph[1].text = "録音 → Gemini → 母国語の1枚 → 確認"
+s = p.slides.add_slide(p.slide_layouts[1]); note = "こんにちは。SME DX & AIです。今日は、通訳がいない会社のためのお話です。携帯1台で、外国人スタッフに、不良のことを分かりやすく伝える方法を紹介します。パソコンは使いません。"
+ph = list(s.placeholders); ph[0].text = "通訳がいなくても\n不良の話が伝わる"; ph[1].text = "携帯1台で、できます"
 for r in [r for g in ph[0].text_frame.paragraphs for r in g.runs]: r.font.size = Pt(38)
 text(s, .6, 1.05, 5.9, .35, "SME DX & AI ｜ 第1回", 14, GOLD, True)
 ICON["logo"].seek(0); s.shapes.add_picture(ICON["logo"], I(7.0), I(.65), I(2.4), I(2.4)); box(s, 6.93, .58, 2.54, 2.54, None, GOLD, S.OVAL)
-box(s, .6, 4.05, 4.6, .42, RED); text(s, .6, 4.05, 4.6, .42, "通訳がいない日でも、できます", 14, bold=True, al=A.CENTER)
-band(s, "使うのは、スマホとGeminiだけ"); notes(s, note); script.append(("表紙", note))
+box(s, .6, 4.05, 4.6, .42, RED); text(s, .6, 4.05, 4.6, .42, "社長と、スタッフ1〜3人の会社へ", 14, bold=True, al=A.CENTER)
+band(s, "パソコンは、使いません"); notes(s, note); script.append(("表紙", note))
 
-# 2 問題
-s = slide("こんなこと、ありませんか", "現場の困りごと", "「はい」は、「分かりました」とは限りません",
- "朝のミーティングで、「キズの不良が出ています。気をつけてください」と話しました。外国人スタッフは「はい、分かりました」と答えます。でも次の日、また同じ不良が出てしまう。こんなこと、ありませんか。まじめに聞いていても、日本語が難しくて、内容が伝わっていないことがあります。")
-for x, h, a, c in ((.6, "朝のミーティング", "「キズの不良が\n出ています。\n気をつけて！」", GOLD), (3.3, "スタッフの返事", "「はい、\n分かりました」", GOLD), (6.0, "次の日", "また、\n同じキズの不良", RED)):
-    box(s, x, 1.3, 2.35, 2.0, CARD, c); text(s, x, 1.42, 2.35, .35, h, 14, SOFT, al=A.CENTER); text(s, x, 1.8, 2.35, 1.4, a.split("\n"), 18, bold=True, al=A.CENTER)
-for x in (3.0, 5.7): line(s, x - .02, 2.3, x + .27, 2.3, arrow=True)
-text(s, .6, 3.65, 7.8, .7, [[("本当の問題は、", WHITE, True), ("「伝わったつもり」", GOLD, True), ("です", WHITE, True)]], 24)
+# 2 困りごと
+s = slide("こんなこと、ありませんか", "困りごと", "「分かりました」なのに、また同じ不良",
+ "「ここ、気をつけてね」と言うと、「はい、分かりました」。でも次の日、また同じ不良。こんなこと、ありませんか。厚生労働省の令和6年の調査では、外国人が働く会社や工場の43.9%が、「言葉が通じにくい」ことに困っています。困りごとの1番です。あなたの会社だけでは、ありません。")
+for y, who, a, c in ((1.25, "社長", "「ここ、気をつけてね」", SOFT), (2.25, "スタッフ", "「はい、分かりました」", GOLD), (3.25, "次の日", "また、同じ不良…", RED)):
+    box(s, .6, y, 4.7, .85, CARD, c); text(s, .75, y, 1.1, .85, who, 14, SOFT); text(s, 1.8, y, 3.4, .85, a, 19, bold=True)
+text(s, 5.6, 1.2, 4.0, .4, "言葉が通じにくくて、困っている", 15, SOFT, al=A.CENTER); text(s, 5.6, 1.6, 4.0, 1.1, "43.9%", 60, GOLD, True, A.CENTER); text(s, 5.6, 2.7, 4.0, .35, "困りごとの1番", 18, bold=True, al=A.CENTER)
+text(s, 5.6, 3.12, 3.0, .5, ["外国人が働く事業所への調査", "（厚生労働省・令和6年）"], 10.5, SOFT)
 
-# 3 なぜ
-s = slide("なぜ、伝わらないのか", "原因は3つ", "本人の努力だけでは、解決できません",
- "伝わらない原因は、大きく3つあります。1つ目は、話し言葉が難しいこと。「治具の当たり、見といて」と言われても、外国人には分かりにくいです。2つ目は、通訳がいつもいるわけではないこと。3つ目は、話しただけで、紙に残っていないこと。あとで見直すことができません。")
-for k, (ic, h, a) in enumerate((("mic", "言葉が難しい", ["「治具の当たり、", "見といて」"]), ("person", "通訳がいない", ["急な不良のとき、", "すぐに呼べない"]), ("manual", "紙に残らない", ["話しただけでは、", "見直せない"]))):
-    x = .6 + k * 2.65; box(s, x, 1.3, 2.45, 2.95); icon(s, ic, x + .85, 1.45, .75); text(s, x, 2.35, 2.45, .5, h, 20, GOLD, True, A.CENTER); text(s, x, 2.95, 2.45, .9, a, 16, al=A.CENTER)
+# 3 小さな会社
+s = slide("小さな会社に、通訳はいない", "なぜ？", "通訳がいても、専門の言葉は難しい",
+ "社長と、外国人スタッフが1人から3人。そんな小さな会社に、通訳はなかなかいません。通訳がいても、うまく伝わらないことがあります。「目飛び」や「縫い代」のような、現場の専門の言葉は、通訳の人も知らないことがあるからです。だから、言葉だけではなく、写真で見せるのが一番早いです。")
+box(s, .6, 1.25, 3.8, 2.0)
+for k, (d, l, c) in enumerate(((.85, "社長", GOLD), (.65, "スタッフ", BLUE), (.65, "スタッフ", BLUE))):
+    x = .95 + k * 1.12; box(s, x + (.9 - d) / 2, 1.5 + (.85 - d) / 2, d * .5, d * .5, c, shape=S.OVAL).left = I(x + .45 - d * .25); box(s, x + .45 - d / 2, 1.5 + (.85 - d) / 2 + d * .55, d, d * .5, c, r=.2); text(s, x - .1, 2.65, 1.1, .4, l, 14, bold=True, al=A.CENTER)
+box(s, 4.65, 1.25, 3.8, 2.0, CARD, RED); text(s, 4.8, 1.35, 3.5, .5, "通訳でも、難しい言葉", 15, SOFT, al=A.CENTER); text(s, 4.8, 1.9, 3.5, 1.2, ["「目飛び」「縫い代」", "「バリ」「治具」"], 22, bold=True, al=A.CENTER)
+text(s, .6, 3.55, 7.8, .8, [[("言葉より、", WHITE, True), ("写真", GOLD, True), ("で見せる", WHITE, True)]], 30)
 
-# 4 全体の流れ
-s = slide("今日のやり方は、4つ", "全体の流れ", "議事録を作るだけで、終わりません",
- "そこで、今日のやり方です。1、数える。どんな不良が多いかをデータで見て、原因を考えます。2、話す。やさしい日本語で説明して、録音します。3、作る。Geminiで議事録にして、母国語の1枚にします。4、確かめる。本当に伝わったか、不良が減ったかを確認します。議事録を作って終わりではありません。品質がよくなるところまでが、目的です。")
-for k, (h, a) in enumerate((("数える", ["多い不良と", "原因を見つける"]), ("話す", ["やさしい日本語で", "話して、録音"]), ("作る", ["Geminiで", "母国語の1枚に"]), ("確かめる", ["伝わったか", "減ったか"]))):
-    x = .6 + k * 2.0; box(s, x, 1.35, 1.75, 2.65, CARD, GOLD if k == 2 else None); box(s, x + .55, 1.5, .65, .65, GOLD, shape=S.OVAL)
-    text(s, x + .55, 1.5, .65, .65, str(k + 1), 24, NAVY, True, A.CENTER); text(s, x, 2.3, 1.75, .5, h, 22, bold=True, al=A.CENTER); text(s, x, 2.9, 1.75, .8, a, 14, SOFT, al=A.CENTER)
-    if k < 3: line(s, x + 1.77, 2.65, x + 1.98, 2.65, arrow=True)
+# 4 一般の製造
+s = slide("よくある不良：ふつうの工場", "例 1", "「気をつけて」では、分からない",
+ "まず、いろいろな工場で、よくある例です。キズ。部品のまちがい。数のまちがい。このとき、「気をつけて」と言っても、何をすればいいか分かりません。「両手で、置いてください」「この写真と、くらべてください」「10個ずつ、数えてください」。することを、1つだけ、はっきり言います。")
+text(s, 2.0, 1.1, 2.4, .35, "伝わらない", 14, SOFT, al=A.CENTER); text(s, 5.0, 1.1, 3.4, .35, "伝わる", 14, GOLD, True, A.CENTER)
+for k, (h, a, c) in enumerate((("キズ", "「気をつけて」", "「両手で、置いてください」"), ("部品ちがい", "「よく見て」", "「写真と、くらべてください」"), ("数ちがい", "「ちゃんと数えて」", "「10個ずつ、数えてください」"))):
+    y = 1.5 + k * 1.02; text(s, .6, y, 1.4, .88, h, 18, bold=True); box(s, 2.05, y, 2.4, .88); text(s, 2.05, y, 2.4, .88, a, 15, SOFT, al=A.CENTER); line(s, 4.52, y + .44, 4.9, y + .44, arrow=True); box(s, 5.0, y, 3.5, .88, CARD, GOLD); text(s, 5.0, y, 3.5, .88, c, 16, bold=True, al=A.CENTER)
 
-# 5 パレート図
-s = slide("① 数える：どの不良が多い？", "パレート図", "全部ではなく、一番多い「キズ」から",
- "まず、数えます。使うのは、QC七つ道具のパレート図です。チェックシートで不良の数を数えて、多い順に並べます。これは架空の例ですが、全部で22件のうち、キズが12件。半分以上がキズです。全部を一度に話すと、伝わりません。だから今日は、一番多いキズの話だけをします。")
-cats, v = ["キズ", "汚れ", "寸法", "その他"], [12, 5, 3, 2]; cd = CategoryChartData(); cd.categories = cats; cd.add_series("件数", v); tot = sum(v); cum = [sum(v[:i + 1]) for i in range(4)]; cd.add_series("累積の件数", cum)
-gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, I(.5), I(1.1), I(5.3), I(3.4), cd); gf.name = "パレート図"; ch = gf.chart
-def style(ch):
-    ch.has_legend = False; ch.has_title = False; ch.font.size = Pt(13); color(ch.font.color, WHITE)
-    ch.value_axis.has_major_gridlines = False; ch.value_axis.visible = False; color(ch.category_axis.format.line.color, SOFT)
-style(ch); ch.value_axis.maximum_scale = tot; ch.value_axis.minimum_scale = 0; ch.plots[0].gap_width = 25
-b = ch.plots[0].series[0]; b.format.fill.solid(); color(b.format.fill.fore_color, BLUE); b.points[0].format.fill.solid(); color(b.points[0].format.fill.fore_color, GOLD)
-b.data_labels.show_value = True; b.data_labels.number_format = '0"件"'; b.data_labels.number_format_is_linked = False; b.data_labels.position = XL_LABEL_POSITION.INSIDE_END; b.data_labels.font.size = Pt(13); b.data_labels.font.bold = True
-color(b.data_labels.font.color, WHITE); b.points[0].data_label.font.size = Pt(16); b.points[0].data_label.font.bold = True; color(b.points[0].data_label.font.color, NAVY); b.points[0].data_label.position = XL_LABEL_POSITION.INSIDE_END
-pa = ch._chartSpace.chart.plotArea; bar = pa.find(qn("c:barChart")); ser = bar.findall(qn("c:ser"))[1]; bar.remove(ser)
-inv = ser.find(qn("c:invertIfNegative")); ser.remove(inv) if inv is not None else None
-C = 'xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
-frag = parse_xml
-tx = ser.find(qn("c:tx")); at = list(ser).index(tx) + 1
-for k, e in enumerate((f'<c:spPr {C}><a:ln w="28575"><a:solidFill><a:schemeClr val="bg1"/></a:solidFill></a:ln></c:spPr>',
-  f'<c:marker {C}><c:symbol val="circle"/><c:size val="8"/><c:spPr><a:solidFill><a:schemeClr val="bg1"/></a:solidFill></c:spPr></c:marker>',
-  f'<c:dLbls {C}><c:numFmt formatCode="0%" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr><c:txPr><a:bodyPr/><a:p><a:pPr><a:defRPr sz="1200" b="1"><a:solidFill><a:schemeClr val="bg1"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="ja-JP"/></a:p></c:txPr><c:dLblPos val="t"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')): ser.insert(at + k, frag(e))
-ln = frag(f'<c:lineChart {C}><c:grouping val="standard"/><c:varyColors val="0"/><c:marker val="1"/></c:lineChart>'); ln.insert(2, ser); [ln.append(copy.deepcopy(e)) for e in bar.findall(qn("c:axId"))]; bar.addnext(ln)
-ch.plots[1].series[0].smooth = False
-for i, n in enumerate(cum):   # 線のラベルは割合で書く
-    d = ch.plots[1].series[0].points[i].data_label; d.position = XL_LABEL_POSITION.ABOVE; r = d.text_frame.paragraphs[0].add_run(); r.text = f"{n / tot:.0%}"; r.font.size = Pt(13); r.font.bold = True; color(r.font.color, WHITE)
-ch.value_axis.maximum_scale = 25
-box(s, 6.0, 1.3, 3.6, 1.9); text(s, 6.2, 1.4, 3.2, 1.7, [[("今週の不良 22件", SOFT, False)], [("キズが ", WHITE, True), ("12件", GOLD, True)], [("半分以上（55%）", WHITE, True)]], 20, gap=4)
-text(s, 6.0, 3.5, 2.5, .8, ["棒＝件数", "線＝累積の割合", "※架空の例です"], 12, SOFT)
+# 5 縫製
+s = slide("よくある不良：シートの縫製", "例 2", "言葉は難しい。写真なら、すぐ分かる",
+ "次は、車のシートなどの、縫製の例です。目飛び。糸の目が、とんでいます。縫い代が足りない。はしに近すぎて、あとでほどけやすくなります。しわ。布が寄っています。どれも、言葉で説明すると難しいです。でも、写真に赤い丸をつけて見せれば、すぐに分かります。それから、針が折れたときは、すぐにミシンを止めて、折れた針を全部さがしてください。製品の中に残ると、とても危ないです。")
+for k, (h, a) in enumerate((("目飛び", "糸の目が、とんでいる"), ("縫い代が足りない", "はしに、近すぎる"), ("しわ", "布が、寄っている"))):
+    x = .6 + k * 2.65; box(s, x, 1.2, 2.45, 2.25); cloth(s, x + .15, 1.35, 2.15, 1.0); text(s, x, 2.45, 2.45, .45, h, 18, GOLD, True, A.CENTER); text(s, x, 2.9, 2.45, .4, a, 14, al=A.CENTER)
+seam(s, .8, 1.85, 2.05, 9, (4, 5)); mark(s, 1.55, 1.6, .75, .5)
+seam(s, 3.45, 2.05, 1.05, 5); [line(s, 4.54 + k * .23, 2.07 + k * .06, 4.69 + k * .23, 2.11 + k * .06, THREAD, 4.5) for k in range(4)]; mark(s, 4.65, 1.95, .95, .5)
+seam(s, 6.1, 1.85, 2.05, 9)
+for k in range(3): line(s, 6.8 + k * .2, 1.5, 6.95 + k * .2, 2.22, RGBColor(0x4A, 0x52, 0x66), 3)
+mark(s, 6.6, 1.42, .95, .88)
+box(s, .6, 3.65, 7.75, .85, CARD, RED); text(s, .8, 3.65, 7.4, .85, [[("針が折れたら　", RED, True), ("ミシンを止める → 針を全部さがす", WHITE, True)]], 18)
 
-# 6 特性要因図
-s = slide("① 数える：なぜキズが出る？", "特性要因図", "「だれが悪い」ではなく、「なぜ」を探す",
- "次に、なぜキズが出るのかを考えます。ここでは、特性要因図、魚の骨の図を使います。人、機械、材料、方法の4つに分けて、原因の候補を出します。大事なのは、だれが悪いかを探すのではなく、なぜ起きたかを探すことです。外国人スタッフにも聞いてみてください。現場で作業している人が、一番よく知っています。今回の例では、部品を置くときに治具に当たっている、ということが分かりました。")
-line(s, .7, 2.75, 6.9, 2.75, WHITE, 4, True); box(s, 7.0, 2.3, 1.45, .9, RED); text(s, 7.0, 2.3, 1.45, .9, "キズ", 26, bold=True, al=A.CENTER)
-for x, y, h, a, hi in ((1.0, 1.15, "人", "置き方を習っていない", 0), (3.9, 1.15, "機械・道具", "治具の角が硬い", 0), (1.0, 3.95, "材料", "表面がやわらかい", 0), (3.9, 3.95, "方法", "置くとき治具に当たる", 1)):
-    up = y < 2; box(s, x, y, 1.5, .42, GOLD if hi else BLUE); text(s, x, y, 1.5, .42, h, 16, NAVY if hi else WHITE, True, A.CENTER)
-    line(s, x + .75, y + .42 if up else y, x + 1.75, 2.75, GOLD if hi else SOFT, 2.5); ty = 1.85 if up else 3.2
-    text(s, x + (1.45 if up else 1.45) + .1, ty, 2.3, .4, a, 14, GOLD if hi else WHITE, bool(hi))
+# 6 3つ
+s = slide("やることは、3つだけ", "やり方", "使うのは、携帯かタブレット1台",
+ "やることは、3つだけです。1、とる。不良の写真を、携帯でとります。2、頼む。GoogleのAI、Geminiに、「この写真を、ベトナム語でも説明して」と頼みます。3、見せる。できた文を見せて、一緒にやってみます。携帯の画面が小さければ、タブレットを1台、作業場所に置くのもいい方法です。")
+for k, (h, a) in enumerate((("とる", ["不良の写真を", "携帯でとる"]), ("頼む", ["Geminiに", "母国語で頼む"]), ("見せる", ["画面を見せて", "一緒にやる"]))):
+    x = .6 + k * 2.68; box(s, x, 1.3, 2.4, 2.75, CARD, GOLD); box(s, x + .8, 1.45, .8, .8, GOLD, shape=S.OVAL); text(s, x + .8, 1.45, .8, .8, str(k + 1), 30, NAVY, True, A.CENTER)
+    text(s, x, 2.35, 2.4, .6, h, 28, bold=True, al=A.CENTER); text(s, x, 3.05, 2.4, .8, a, 16, SOFT, al=A.CENTER)
+    if k < 2: line(s, x + 2.42, 2.65, x + 2.66, 2.65, arrow=True, w=3)
 
-# 7 やさしい日本語
-s = slide("② 話す：やさしい日本語で", "話し方のコツ", "短く・はっきり・一つずつ",
- "原因が分かったら、ミーティングで話します。ここで使うのが、やさしい日本語です。コツは3つ。短く言う。はっきり言う。一つずつ言う。たとえば、「治具の当たり、見といて」は、「部品が、治具に当たっていないか、見てください」と言いかえます。「気をつけて」は、「両手で、ゆっくり置いてください」。何をするのかが、はっきり分かります。やさしい日本語で話すと、AIの文字起こしや翻訳も、まちがいが少なくなりやすいです。")
-text(s, .6, 1.12, 3.5, .35, "いつもの言い方", 14, SOFT, al=A.CENTER); text(s, 4.75, 1.12, 3.65, .35, "やさしい日本語", 14, GOLD, True, A.CENTER)
-for k, (a, c) in enumerate((("治具の当たり、見といて", ["部品が 治具に 当たっていないか、", "見てください"]), ("キズに気をつけて", ["両手で、ゆっくり", "置いてください"]), ("何かあったら報告して", ["キズを 見つけたら、すぐ", "リーダーに 言ってください"]))):
-    y = 1.5 + k * 1.03; box(s, .6, y, 3.5, .9); text(s, .75, y, 3.2, .9, a, 16, SOFT); line(s, 4.17, y + .45, 4.65, y + .45, arrow=True); box(s, 4.75, y, 3.7, .9, CARD, GOLD); text(s, 4.9, y, 3.45, .9, c, 16, bold=True)
+# 7 画面
+s = slide("Geminiに、こう頼む", "実際の画面", "この文を、そのまま送るだけ",
+ "実際の画面で見てみましょう。Geminiを開いて、不良の写真を入れます。そして、この文を送ります。「この写真は、縫製の不良です。目飛びです。外国人スタッフに見せます。やさしい日本語と、ベトナム語で、短い文を3つ、書いてください」。文字を打つのが大変なら、マイクのボタンを押して、話すだけでも大丈夫です。ミーティングの話を録音して、同じように頼むこともできます。")
+box(s, .75, 1.12, 1.85, 3.5, CARD, GOLD, dash=True, r=.2, name="スマホ録画の枠"); text(s, .85, 2.3, 1.65, 1.1, ["ここに", "携帯の", "画面録画"], 14, SOFT, al=A.CENTER)
+box(s, 2.9, 1.2, 5.55, 2.25, DEEP, GOLD); text(s, 3.1, 1.25, 5.2, 2.15, ["この写真は、縫製の不良です。", "目飛びです。", "外国人スタッフに見せます。", [("やさしい日本語とベトナム語で、", GOLD, True)], [("短い文を3つ、書いてください。", GOLD, True)]], 18, gap=3)
+text(s, 2.9, 3.6, 5.55, .95, [[("打つのが大変なら → ", SOFT, False), ("マイクで話すだけ", WHITE, True)], [("ミーティングの録音でも、できます", SOFT, False)]], 15, gap=3)
 
-# 8 録音・文字起こし
-s = slide("② 話す：スマホで録音する", "実際の画面", "録音の前に、「録音します」とひとこと",
- "話すときは、スマートフォンで録音します。始める前に、「あとで翻訳するために、録音します」と、みんなに伝えて、了解をとってください。終わったら、Geminiを開いて、録音のファイルを添付します。そして、「この録音を、文字にしてください」と送ります。これで、話した内容が文字になります。無料で使うなら、録音は10分より短くしておくのがおすすめです。")
-box(s, .75, 1.12, 1.85, 3.5, CARD, GOLD, dash=True, r=.2, name="スマホ録画の枠"); text(s, .85, 2.3, 1.65, 1.1, ["ここに", "スマホの", "画面録画"], 14, SOFT, al=A.CENTER)
-for k, (h, a) in enumerate((("録音する", "机の真ん中に置いて、短く話す"), ("Geminiに録音を添付", "「＋」から音声ファイルを選ぶ"), ("「この録音を、文字にしてください」", "と書いて送る"))):
-    y = 1.2 + k * 1.1; box(s, 3.0, y, 5.45, .95); box(s, 3.15, y + .2, .55, .55, GOLD, shape=S.OVAL); text(s, 3.15, y + .2, .55, .55, str(k + 1), 20, NAVY, True, A.CENTER)
-    text(s, 3.9, y + .08, 4.5, .45, h, 18, bold=True); text(s, 3.9, y + .52, 4.5, .35, a, 13, SOFT)
+# 8 完成
+s = slide("できあがり", "見せる", "番号を、指でさして見せる",
+ "こんな形になります。1番、縫い目がとんでいます。2番、これは不良です。3番、ミシンを止めて、リーダーを呼んでください。母国語でも、同じ番号で書いてあります。番号を指でさせば、通訳がいなくても、同じ話ができます。携帯で見せてもいいですし、コンビニなどで印刷して、ミシンの横にはってもいいです。翻訳は、まちがうこともあります。はる前に、その言葉が分かる人に、一度見てもらってください。")
+box(s, .6, 1.1, 7.9, 3.5, T.ACCENT_5, r=.04, name="見せる紙")
+for y, h, c, sk in ((1.25, "○ よい", RGBColor(0x1E, 0x7A, 0x46), ()), (2.92, "✕ 不良", RED, (3, 4))):
+    text(s, .75, y, 2.0, .35, h, 17, c, True); cloth(s, .75, y + .4, 2.0, 1.05); seam(s, .82, y + .92, 1.86, 8, sk)
+mark(s, 1.42, 3.55, .75, .55)
+L = [("やさしい日本語", None, "ja-JP", ["ぬい目が とんでいます。", "これは 不良です。", "ミシンを 止めて、リーダーを よんでください。"]),
+ ("Tiếng Việt", None, "vi-VN", ["Đường may bị bỏ mũi.", "Đây là hàng lỗi.", "Hãy dừng máy và gọi trưởng nhóm."]),
+ ("ภาษาไทย", "Leelawadee UI", "th-TH", ["ฝีเข็มกระโดด", "นี่คืองานเสีย", "กรุณาหยุดจักร แล้วเรียกหัวหน้า"]),
+ ("မြန်မာ", "Myanmar Text", "my-MM", ["ချုပ်ရိုး ခုန်နေသည်။", "ဒါက ချို့ယွင်းပစ္စည်း ဖြစ်သည်။", "စက်ကို ရပ်ပြီး ခေါင်းဆောင်ကို ခေါ်ပါ။"])]
+def lang(x, y, w, h, k, size, st):
+    n, fo, la, rows = L[k]; box(s, x, y, w, h, WHITE); text(s, x + .12, y + .05, w - .2, .3, n, 13, RED, True, font=fo, lang=la)
+    for i, r in enumerate(rows):
+        yy = y + .38 + i * st; box(s, x + .1, yy + .03, .24, .24, GOLD, shape=S.OVAL); text(s, x + .1, yy + .03, .24, .24, str(i + 1), 11, NAVY, True, A.CENTER); text(s, x + .42, yy, w - .48, .3, r, size, NAVY, k == 0, font=fo, lang=la)
+lang(2.95, 1.2, 5.42, 1.4, 0, 15, .33); lang(2.95, 2.68, 1.76, 1.82, 1, 10, .42); lang(4.78, 2.68, 1.76, 1.82, 2, 10, .42); lang(6.61, 2.68, 1.76, 1.82, 3, 9, .42)
 
-# 9 議事録プロンプト
-def prompt(s, rows, hi):
-    text(s, .6, 1.1, 7.8, .35, "Geminiへのお願いの文（コピーして使えます）", 14, GOLD, True); box(s, .6, 1.5, 7.85, 3.05, DEEP, SOFT, lw=1)
-    text(s, .85, 1.6, 7.4, 2.85, [[(r, GOLD if k in hi else WHITE, k in hi)] for k, r in enumerate(rows)], 16, gap=3)
-s = slide("③ 作る：品質の議事録にする", "Geminiに頼む", "「何が・なぜ・どうする・だれが」でまとめる",
- "文字になったら、続けて、議事録をお願いします。ふつうの議事録ではなく、品質のための形にするのがポイントです。どんな不良が、何件あったか。なぜ起きたか。これからどうするか。だれが、いつまでにするか。この4つでまとめてもらいます。録音にないことは書かないで、分からないことは「要確認」と書いてもらいます。AIが想像で書いてしまうのを、防ぎやすくなります。")
-prompt(s, ["上の文字起こしを、品質の議事録にしてください。", "① どんな不良が、何件あったか", "② なぜ起きたか（原因）", "③ これから、どうするか（対策）", "④ だれが、いつまでにするか", "・録音にないことは、書かないでください", "・分からないことは「要確認」と書いてください"], (1, 2, 3, 4))
+# 9 確認
+s = slide("最後に、やって見せてもらう", "一番大事", "「分かりましたか？」とは、聞かない",
+ "ここが、一番大事です。「分かりましたか」とは、聞かないでください。「はい」と言って、終わってしまいます。代わりに、「やって見せてください」と言います。目の前でできたら、「いいですね」。ちがっていたら、もう一度、写真を見せます。")
+box(s, .6, 1.3, 3.6, 2.9, CARD, RED); text(s, .6, 1.45, 3.6, .7, "✕", 36, RED, True, A.CENTER); text(s, .6, 2.3, 3.6, .7, "「分かりましたか？」", 20, bold=True, al=A.CENTER); text(s, .6, 3.1, 3.6, .7, "→「はい」で終わる", 16, SOFT, al=A.CENTER)
+box(s, 4.5, 1.3, 3.95, 2.9, CARD, GOLD, lw=3); text(s, 4.5, 1.45, 3.95, .7, "○", 36, GOLD, True, A.CENTER); text(s, 4.5, 2.3, 3.95, .7, "「やって見せてください」", 20, GOLD, True, A.CENTER); text(s, 4.5, 3.1, 3.95, .7, "→ できたら「いいですね！」", 16, al=A.CENTER)
 
-# 10 前後
-s = slide("③ 作る：話した内容が、こうなる", "使う前と後", "長い話が、4つに整理されます",
- "左が、話した内容をそのまま文字にしたもの。右が、Geminiがまとめた議事録の例です。不良はキズが12件。原因は、部品を置くときに治具に当たること。対策は、両手でゆっくり置くことと、治具の角にゴムを貼ること。ゴムは、グエンさんが金曜日までに貼る。これなら、何をすればいいのか、すぐに分かります。")
-box(s, .6, 1.2, 3.2, 3.3); text(s, .8, 1.3, 2.8, .35, "文字起こし（そのまま）", 13, SOFT, True)
-text(s, .8, 1.7, 2.8, 2.7, "えーと、今週キズが12件ありました。部品を置くときに、治具に当たっていますね。なので、両手でゆっくり置いてください。あと角にゴムを貼りましょうか。グエンさん、金曜日までにお願いできますか…", 14, SOFT, va=MSO_ANCHOR.TOP)
-line(s, 3.9, 2.85, 4.3, 2.85, arrow=True, w=3); box(s, 4.4, 1.2, 4.05, 3.3, CARD, GOLD)
-text(s, 4.6, 1.3, 3.75, 3.1, [[("不良　", GOLD, True), ("キズ 12件", WHITE, True)], [("原因　", GOLD, True), ("置くとき、治具に当たる", WHITE, True)], [("対策　", GOLD, True), ("① 両手で、ゆっくり置く", WHITE, True)], [("　　　", GOLD, True), ("② 治具の角にゴムを貼る", WHITE, True)], [("担当　", GOLD, True), ("②グエンさん・金曜まで", WHITE, True)]], 16, gap=8)
-text(s, 8.6, 1.2, 1.2, .6, ["※架空の", "例です"], 11, SOFT)
+# 10 数える
+s = slide("不良の数を、数える", "チェックシート", "紙に「正」を書くだけで、できる",
+ "うまくいったかどうかは、数で見ます。難しいことは要りません。紙に、不良の名前を書いて、出たら「正」の字を書くだけです。これは、QC七つ道具の1つ、チェックシートです。一番多い不良から、1つずつ直します。この例では、目飛びです。次の週に数が減っていたら、伝わっています。減っていなかったら、もう一度、写真を見せて話します。数字は、例です。")
+box(s, .6, 1.2, 5.3, 2.9, T.ACCENT_5, r=.04)
+for k, (a, b_, c) in enumerate((("不良", "今週", "次の週"), ("目飛び", "正 正 丅", "下"), ("縫い代", "正", "正"), ("しわ", "下", "丅"))):
+    y = 1.3 + k * .68; hi = k == 1
+    if hi: box(s, .7, y, 5.1, .62, RGBColor(0xFF, 0xE3, 0xA6), r=.04)
+    text(s, .9, y, 1.5, .62, a, 18 if k else 14, NAVY, True); text(s, 2.4, y, 1.9, .62, b_, 20 if k else 14, NAVY, True); text(s, 4.4, y, 1.3, .62, c, 20 if k else 14, NAVY, True)
+    if k: line(s, .8, y - .03, 5.7, y - .03, SOFT, 1)
+text(s, 6.15, 1.3, 3.4, .5, "目飛び", 20, bold=True, al=A.CENTER); text(s, 6.15, 1.8, 3.4, .9, [[("12", WHITE, True), (" → ", SOFT, True), ("3", GOLD, True)]], 48, al=A.CENTER); text(s, 6.15, 2.75, 3.4, .4, "減ったら、伝わっている", 17, bold=True, al=A.CENTER)
+text(s, .6, 4.2, 5, .35, "※数字は例です", 12, SOFT)
 
-# 11 母国語プロンプト
-s = slide("③ 作る：母国語の1枚にする", "Geminiに頼む", "日本語も、いっしょに残すのがコツ",
- "ここからが、今日の一番大事なところです。この議事録を、外国人スタッフのための1枚にします。「A4の紙1枚に、やさしい日本語と、ベトナム語、タイ語、ミャンマー語で書いてください」とお願いします。コツは、日本語もいっしょに残すこと。日本人のリーダーが指をさして説明できますし、スタッフの日本語の勉強にもなります。最後に、「翻訳を、もう一度やさしい日本語に戻してください」と頼むと、意味が変わっていないか、日本人でも確かめられます。")
-prompt(s, ["この議事録を、現場にはる紙（A4・1枚）にしてください。", "・やさしい日本語、ベトナム語、タイ語、ミャンマー語で", "・4つの短い文にする（1文に、することは1つ）", "・番号をつけて、同じ番号は同じ意味にする", "・日本語には、ふりがなをつける", "続けて：", "「翻訳を、もう一度やさしい日本語に戻してください」"], (1, 6))
-
-# 12 完成例
-s = slide("③ 作る：完成した1枚", "印刷してはる", "同じ番号を、指でさして説明できます",
- "完成した1枚の例です。1番、キズが12個ありました。2番、部品を置くとき、治具に当たります。3番、両手で、ゆっくり置いてください。4番、キズを見たら、すぐリーダーに言ってください。4つの言葉が、同じ番号でならんでいます。これを印刷して、ミーティングで配ったり、作業場所にはったりします。通訳がいなくても、番号を指でさせば、同じ内容をみんなで確認できます。")
-L = [("やさしい日本語", None, "ja-JP", ["キズが 12こ ありました。", "部品を おくとき、治具に 当たります。", "両手で、ゆっくり おいてください。", "キズを 見たら、すぐ リーダーに 言ってください。"]),
- ("Tiếng Việt", None, "vi-VN", ["Có 12 sản phẩm bị xước.", "Khi đặt xuống, linh kiện va vào đồ gá.", "Hãy đặt bằng hai tay, thật chậm.", "Nếu thấy vết xước, hãy báo ngay cho trưởng nhóm."]),
- ("ภาษาไทย", "Leelawadee UI", "th-TH", ["พบชิ้นงานเป็นรอย 12 ชิ้น", "ตอนวาง ชิ้นงานไปกระแทกกับจิ๊ก", "กรุณาวางช้า ๆ ด้วยสองมือ", "ถ้าพบรอย ให้แจ้งหัวหน้าทันที"]),
- ("မြန်မာ", "Myanmar Text", "my-MM", ["ခြစ်ရာပါသော ပစ္စည်း 12 ခု ရှိခဲ့သည်။", "ချသည့်အခါ ပစ္စည်းက ဂျစ် (jig) ကို ထိမိသည်။", "လက်နှစ်ဖက်ဖြင့် ဖြည်းဖြည်း ချပါ။", "ခြစ်ရာတွေ့လျှင် ခေါင်းဆောင်ကို ချက်ချင်း ပြောပါ။"])]
-box(s, .6, 1.08, 7.9, 3.6, T.ACCENT_5, r=.04, name="印刷する紙")
-for k, (h, fo, la, rows) in enumerate(L):
-    x, y = .72 + (k % 2) * 3.88, 1.17 + (k // 2) * 1.74; box(s, x, y, 3.78, 1.68, WHITE)
-    text(s, x + .12, y + .05, 3.5, .3, h, 13, RED, True, font=fo, lang=la)
-    for n, r in enumerate(rows):
-        yy = y + .36 + n * .32; box(s, x + .1, yy + .04, .22, .22, GOLD, shape=S.OVAL); text(s, x + .1, yy + .04, .22, .22, str(n + 1), 10, NAVY, True, A.CENTER)
-        text(s, x + .38, yy, 3.37, .31, r, 10 if k in (0, 2) else 9.5, NAVY, k == 0, font=fo, lang=la)
-
-# 13 確認
-s = slide("④ 確かめる：本当に伝わった？", "一番大事", "「分かりましたか？」と聞かない",
- "紙を配ったら、終わり、ではありません。伝わったかどうかを確かめます。このとき、「分かりましたか」と聞かないでください。ほとんどの人が「はい」と答えてしまいます。代わりに、「何をしますか」と聞いて、自分の言葉で言ってもらいます。そして、「やって見せてください」とお願いします。できていたら、「いいですね」とほめる。ちがっていたら、もう一度、紙の番号をさして、いっしょに確認します。")
-box(s, .6, 1.25, 2.9, 3.1, CARD, RED); text(s, .6, 1.4, 2.9, .5, "✕ 聞かない", 18, RED, True, A.CENTER); text(s, .6, 2.1, 2.9, 1.6, ["「分かりましたか？」", "　", "→「はい」で終わる"], 18, al=A.CENTER)
-for k, (h, a) in enumerate((("「何をしますか？」", "自分の言葉で、言ってもらう"), ("「やって見せてください」", "目の前で、やってもらう"), ("「いいですね！」", "ちがうときは、番号をさして もう一度"))):
-    y = 1.25 + k * 1.05; box(s, 3.75, y, 4.7, .95, CARD, GOLD); text(s, 3.95, y + .08, 4.4, .45, h, 19, GOLD, True); text(s, 3.95, y + .52, 4.4, .35, a, 14)
-
-# 14 効果
-s = slide("④ 確かめる：不良は減った？", "グラフ", "減っていなければ、原因をもう一度考える",
- "最後に、不良が減ったかを確かめます。同じチェックシートで、毎週数えて、グラフにします。これも架空の例です。紙をはって、やり方を変えたあとに、数が減っていれば、対策に効果があったと考えられます。もし減っていなければ、原因がちがうのかもしれません。もう一度、魚の骨の図に戻って考えます。グラフは、言葉が分からなくても伝わります。外国人スタッフにも、ぜひ見せてあげてください。")
-cd = CategoryChartData(); cd.categories = ["1週目", "2週目", "3週目", "4週目"]; cd.add_series("キズの件数", (12, 11, 5, 3))
-gf = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, I(.5), I(1.15), I(5.6), I(3.4), cd); gf.name = "キズの件数の折れ線グラフ"; ch = gf.chart; style(ch); ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 15
-b = ch.plots[0].series[0]; b.smooth = False; color(b.format.line.color, GOLD); b.format.line.width = Pt(4); b.marker.size = 12; b.marker.format.fill.solid(); color(b.marker.format.fill.fore_color, GOLD)
-d = b.data_labels; d.show_value = True; d.position = XL_LABEL_POSITION.ABOVE; d.number_format = '0"件"'; d.number_format_is_linked = False; d.font.size = Pt(18); d.font.bold = True; color(d.font.color, WHITE)
-k = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, I(3.3), I(1.25), I(3.3), I(4.15)); color(k.line.color, RED); k.line.width = Pt(2); k.line.dash_style = MSO_LINE.DASH; text(s, 3.4, 1.2, 2.2, .35, "ここで対策した", 14, bold=True)
-box(s, 6.3, 1.35, 3.3, 1.75); text(s, 6.5, 1.42, 2.95, 1.6, [[("減った", GOLD, True), (" → 続ける", WHITE, True)], [("減らない", GOLD, True), (" → 原因を", WHITE, True)], [("　もう一度考える", WHITE, True)]], 18, gap=5)
-text(s, 6.3, 3.3, 2.2, .3, "※架空の例です", 12, SOFT)
-
-# 15 注意
-s = slide("注意してほしいこと", "3つだけ", "翻訳は、必ず人が確認してから使う",
- "注意してほしいことが、3つあります。1つ目、録音する前に、必ずみんなの了解をとること。2つ目、お客様の名前や、図面などの社外秘は、会社のルールを確認してから使うこと。3つ目、AIの翻訳は、まちがうことがあります。はる前に、その言葉が分かる人に、見てもらってください。とくに、安全に関わる内容は、AIだけに任せないでください。")
-for k, (ic, h, a) in enumerate((("person", "了解をとる", ["録音する前に", "全員に伝える"]), ("lock", "社外秘に注意", ["会社のルールを", "先に確認する"]), ("eye", "人が確認する", ["その言葉が分かる", "人に見てもらう"]))):
-    x = .6 + k * 2.65; box(s, x, 1.3, 2.45, 2.95); icon(s, ic, x + .85, 1.45, .75); text(s, x, 2.35, 2.45, .5, h, 20, GOLD, True, A.CENTER); text(s, x, 2.95, 2.45, .9, a, 16, al=A.CENTER)
-
-# 16 まとめ
-s = slide("まとめ", "今日の4つ", "まずは、一番多い不良を1つだけ",
- "今日のまとめです。数える、話す、作る、確かめる。この4つで、外国人スタッフに品質の話が伝わりやすくなります。まずは、一番多い不良を1つだけ選んで、明日のミーティングで試してみてください。Geminiへのお願いの文は、概要欄に貼っておきます。役に立ったと思ったら、チャンネル登録をお願いします。みなさんの現場の困りごとも、ぜひコメントで教えてください。それでは、また次回。")
-for k, (h, a) in enumerate((("数える", "パレート図で、一番多い不良を1つ選ぶ"), ("話す", "やさしい日本語で話して、録音する"), ("作る", "Geminiで議事録 → 母国語の1枚に"), ("確かめる", "やって見せてもらう・グラフで見る"))):
-    y = 1.2 + k * .64; box(s, .6, y, 7.85, .55); box(s, .7, y + .06, .43, .43, GOLD, shape=S.OVAL); text(s, .7, y + .06, .43, .43, str(k + 1), 16, NAVY, True, A.CENTER); text(s, 1.3, y, 1.4, .55, h, 19, GOLD, True); text(s, 2.75, y, 5.6, .55, a, 16)
-box(s, .6, 3.95, 2.5, .5, RED); text(s, .6, 3.95, 2.5, .5, "チャンネル登録", 17, bold=True, al=A.CENTER); text(s, 3.3, 3.95, 5.1, .5, "困りごとを、コメントで教えてください", 15, SOFT)
+# 11 まとめ
+s = slide("まとめ：明日、1つだけやる", "まとめ", "まず、不良の写真を1枚とってみる",
+ "まとめです。1、とる。2、頼む。3、見せる。そして、やって見せてもらう。明日、不良の写真を1枚だけ、とってみてください。1つだけ、注意があります。お客様の名前や図面、人の顔は、写真に入れないでください。会社のルールも、先に確認してください。Geminiに送る文は、概要欄に貼っておきます。役に立ったら、チャンネル登録をお願いします。「うちでは、こんな不良で困っています」というコメントも、待っています。それでは、また次回。")
+for k, (h, a) in enumerate((("とる", "不良の写真を、携帯で1枚"), ("頼む", "Geminiに「やさしい日本語と、母国語で」"), ("見せる", "指でさして、やって見せてもらう"))):
+    y = 1.2 + k * .7; box(s, .6, y, 7.85, .6); box(s, .72, y + .08, .44, .44, GOLD, shape=S.OVAL); text(s, .72, y + .08, .44, .44, str(k + 1), 17, NAVY, True, A.CENTER); text(s, 1.35, y, 1.3, .6, h, 21, GOLD, True); text(s, 2.7, y, 5.6, .6, a, 17)
+box(s, .6, 3.35, 7.85, .5, None, RED); text(s, .8, 3.35, 7.5, .5, [[("注意　", RED, True), ("お客様の名前・図面・人の顔は、写さない", WHITE, True)]], 15)
+box(s, .6, 4.05, 2.4, .48, RED); text(s, .6, 4.05, 2.4, .48, "チャンネル登録", 16, bold=True, al=A.CENTER); text(s, 3.2, 4.05, 5.2, .48, "困っている不良を、コメントで教えてください", 14, SOFT)
 
 ids = p.slides._sldIdLst
 for e in list(ids)[:len(old)]: p.part.drop_rel(e.rId); ids.remove(e)
 for sec in p.element.findall(".//" + qn("p:extLst")): p.element.remove(sec)   # 古いスライドを指すセクション情報
-p.core_properties.title = "外国人スタッフに品質が伝わる（SME DX & AI 第1回）"
+p.core_properties.title = "通訳がいなくても不良の話が伝わる（SME DX & AI 第1回）"
 p.save(OUT)
 open(TXT, "w", encoding="utf-8").write("\n\n".join(f"【{n}】{h}\n{t}" for n, (h, t) in enumerate(script, 1)) + "\n")
 print(len(script), "枚", sum(len(t) for _, t in script), "文字")
