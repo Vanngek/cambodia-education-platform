@@ -217,9 +217,9 @@ def pulse(s, ids):   # 開いたら自動で、ボタンと星がくり返し大
         f'<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst><p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{e}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
         '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>'))
 s = slide("皆さま、いかがでしたか？", "おわりに", "それでは、また次回お会いしましょう",
- "さて、皆さま、いかがでしたでしょうか。皆さまの会社では、外国人スタッフとのお仕事で、困っていることや、トラブルはありませんか。もしありましたら、ぜひ、コメントで教えてください。すぐにビデオを作ってお届けすることは、できないかもしれません。ですが、皆さまの困りごとに少しでもお役に立てるように、時間を見つけて、できる限り頑張って、お届けしたいと考えております。よろしければ、チャンネル登録もお願いいたします。最後までご覧いただき、ありがとうございました。それでは、また次回、お会いしましょう。")
-text(s, .65, 1.2, 5.75, 3.4, ["皆さまの会社で、", [("困っていることや、トラブル", GOLD, True), ("はありませんか。", WHITE, False)], "ぜひ、コメントで教えてください。", [(" ", WHITE, False)],
-  "すぐには、お届けできないかもしれませんが、", [("できる限り頑張って、ビデオをお届けします。", GOLD, True)]], 18.5, gap=7)
+ "皆さま、いかがでしたでしょうか。皆さまの会社で、困っていることや、トラブルはありませんか。ぜひ、コメントで教えてください。いただいたコメントをもとに、次のビデオを作ってまいります。すぐにはお届けできないかもしれませんが、できる限り頑張って、お届けします。よろしければ、チャンネル登録もお願いいたします。それでは、また次回、お会いしましょう。")
+text(s, .65, 1.15, 5.8, 3.5, ["皆さまの会社で、", [("困っていることや、トラブル", GOLD, True), ("はありませんか？", WHITE, False)], "ぜひ、コメントで教えてください。",
+  [("いただいたコメントをもとに、", WHITE, False)], [("次のビデオを作ってまいります。", GOLD, True)], "すぐには、お届けできないかもしれませんが、", "できる限り頑張って、お届けします。"], 18.5, gap=8)
 b = box(s, 6.75, 1.2, 1.95, 1.95, RED, GOLD, S.OVAL, 5, name="チャンネル登録ボタン")
 q = b.text_frame; q.word_wrap = False; q.vertical_anchor = MSO_ANCHOR.MIDDLE; q.margin_left = q.margin_right = 0
 for n, t_ in enumerate(("チャンネル", "登録")):
