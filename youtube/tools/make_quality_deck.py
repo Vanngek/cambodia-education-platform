@@ -1,5 +1,5 @@
 """「通訳がいなくても、不良の話が伝わる」回の PowerPoint を作る。
-使い方: python3 -I make_quality_deck.py <元の第1回pptx> <顔写真png> <出力pptx> <台本txt出力> <録画の静止画1> <録画の静止画2>
+使い方: python3 -I make_quality_deck.py <元の第1回pptx> <顔写真png> <出力pptx> <台本txt出力> <録画の静止画1> <録画の静止画2> <見本の写真フォルダ>
 元のデッキのテーマ・レイアウト・ロゴ・アイコンを使う。数字は架空の例。"""
 import copy, io, sys
 from lxml import etree
@@ -14,7 +14,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN as A
 from pptx.oxml import parse_xml
 from pptx.oxml.ns import qn
 from pptx.util import Inches as I, Pt
-SRC, FACE, OUT, TXT, SHOT1, SHOT2 = sys.argv[1:7]
+SRC, FACE, OUT, TXT, SHOT1, SHOT2, PHOTO = sys.argv[1:8]
 p = Presentation(SRC)
 GOLD, WHITE, CARD, SOFT, RED, BLUE = T.ACCENT_1, T.BACKGROUND_1, T.TEXT_2, T.BACKGROUND_2, RGBColor(0xD7, 0x28, 0x2F), T.ACCENT_3
 NAVY, DEEP = T.TEXT_1, RGBColor(0x05, 0x0D, 0x1E)
@@ -205,22 +205,20 @@ def sheet(title, ribbon, cap, note, draw, jp, vi, th, my):
         text(s, .75, y, 2.0, .35, h, 17, c, True); draw(s, .75, y + .4, ng)
     lang(s, 2.95, 1.2, 5.42, 1.4, ("やさしい日本語", None, "ja-JP", jp), 15, .33, True)
     for k, (row, z) in enumerate(((("Tiếng Việt", None, "vi-VN", vi), 10), (("ภาษาไทย", "Leelawadee UI", "th-TH", th), 10), (("မြန်မာ", "Myanmar Text", "my-MM", my), 9))): lang(s, 2.95 + k * 1.83, 2.68, 1.76, 1.82, row, z, .42)
-def part(s, x, y, ng):
-    box(s, x, y, 2.0, 1.05, CLOTH, shape=S.RECTANGLE); box(s, x + .25, y + .17, 1.5, .7, RGBColor(0x2B, 0x31, 0x3F), r=.15); box(s, x + .4, y + .27, .3, .1, RGBColor(0x5A, 0x63, 0x76), r=.05)
-    if ng:
-        for k in range(2): line(s, x + .95 + k * .1, y + .38, x + 1.3 + k * .1, y + .7, WHITE, 2.5)
-        mark(s, x + .82, y + .27, .75, .55)
-def sew(s, x, y, ng):
-    cloth(s, x, y, 2.0, 1.05); seam(s, x + .07, y + .52, 1.86, 8, (3, 4) if ng else ())
-    if ng: mark(s, x + .67, y + .23, .75, .55)
+def photo(name, ring=None):   # いい物・だめな物の写真（name_ok.png / name_ng.png）
+    def draw(s, x, y, ng):
+        q = s.shapes.add_picture(f"{PHOTO}/{name}_{'ng' if ng else 'ok'}.png", I(x), I(y), I(2.0), I(1.05)); q.name = "だめな物の写真" if ng else "いい物の写真"
+        if ng and ring: mark(s, x + ring[0], y + ring[1], *ring[2:])
+        if ng: text(s, x, y + 1.05, 2.0, .2, "※AIで作った絵です", 8, NAVY)
+    return draw
 sheet("できあがり：成形のキズ", "例 1", "番号を、指でさして見せる",
- "たとえば、こんな形になります。1番、キズがあります。2番、これは不良です。3番、両手で持って、ゆっくり置いてください。母国語でも、同じ番号で書いてあります。番号を指でさせば、通訳がいなくても、同じ話ができます。携帯で見せてもいいですし、印刷して、作業する場所にはってもいいです。", part,
+ "たとえば、こんな形になります。1番、キズがあります。2番、これは不良です。3番、両手で持って、ゆっくり置いてください。母国語でも、同じ番号で書いてあります。番号を指でさせば、通訳がいなくても、同じ話ができます。携帯で見せてもいいですし、印刷して、作業する場所にはってもいいです。", photo("kizu"),
  ["キズが あります。", "これは 不良です。", "両手で 持って、ゆっくり おいてください。"], ["Có vết xước.", "Đây là hàng lỗi.", "Hãy cầm bằng hai tay, đặt xuống từ từ."],
  ["มีรอยขีดข่วน", "นี่คืองานเสีย", "กรุณาถือสองมือ แล้ววางช้า ๆ"], ["ခြစ်ရာ ရှိသည်။", "ဒါက ချို့ယွင်းပစ္စည်း ဖြစ်သည်။", "လက်နှစ်ဖက်ဖြင့် ကိုင်ပြီး ဖြည်းဖြည်း ချပါ။"])
-sheet("できあがり：縫製の目飛び", "例 2", "写真と言葉を変えれば、どの会社でも使える",
- "縫製の会社なら、こうなります。写真と、不良の名前を変えるだけです。1番、縫い目がとんでいます。2番、これは不良です。3番、ミシンを止めて、リーダーを呼んでください。やり方は、まったく同じです。だから、どんな会社でも使えます。ただし、AIの翻訳は、まちがうこともあります。使う前に、その言葉が分かる人に、一度見てもらってください。", sew,
- ["ぬい目が とんでいます。", "これは 不良です。", "ミシンを 止めて、リーダーを よんでください。"], ["Đường may bị bỏ mũi.", "Đây là hàng lỗi.", "Hãy dừng máy và gọi trưởng nhóm."],
- ["ฝีเข็มกระโดด", "นี่คืองานเสีย", "กรุณาหยุดจักร แล้วเรียกหัวหน้า"], ["ချုပ်ရိုး ခုန်နေသည်။", "ဒါက ချို့ယွင်းပစ္စည်း ဖြစ်သည်။", "စက်ကို ရပ်ပြီး ခေါင်းဆောင်ကို ခေါ်ပါ။"])
+sheet("できあがり：縫製のしわ", "例 2", "写真と言葉を変えれば、どの会社でも使える",
+ "縫製の会社なら、こうなります。写真と、不良の名前を変えるだけです。1番、しわがあります。2番、これは不良です。3番、ミシンを止めて、リーダーを呼んでください。やり方は、まったく同じです。だから、どんな会社でも使えます。ただし、AIの翻訳は、まちがうこともあります。使う前に、その言葉が分かる人に、一度見てもらってください。", photo("seat", (.42, .3, .85, .62)),
+ ["しわが あります。", "これは 不良です。", "ミシンを 止めて、リーダーを よんでください。"], ["Có nếp nhăn.", "Đây là hàng lỗi.", "Hãy dừng máy và gọi trưởng nhóm."],
+ ["มีรอยย่น", "นี่คืองานเสีย", "กรุณาหยุดจักร แล้วเรียกหัวหน้า"], ["တွန့်ခေါက်ရာ ရှိသည်။", "ဒါက ချို့ယွင်းပစ္စည်း ဖြစ်သည်။", "စက်ကို ရပ်ပြီး ခေါင်းဆောင်ကို ခေါ်ပါ။"])
 
 # 9 確認
 s = slide("最後に、やって見せてもらう", "一番大事", "「分かりましたか？」とは、聞かない",
