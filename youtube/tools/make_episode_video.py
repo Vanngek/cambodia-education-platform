@@ -46,7 +46,7 @@ TAP = {9: [("開きます", .1, 93, 602), ("検索の", .85, 500, 1205), ("す�
 CUES = {
  9: [(None, None, None, "", "実際の画面で|見てみましょう", "iPhoneの画面です"), ("まず、App Storeを", (42, 552, 102, 102), (93, 610, 230), "1", "App Store|を開く", "この青いマークです"), ("Androidの方は", None, None, "1", "App Store|を開く", "Androidの方は|Google Play"),
      ("検索の", None, (330, 1180, 520), "2", "「検索」で|Gemini と入れる", "下の虫めがねを押します"), ("Geminiと入れ", None, (300, 200, 600), "2", "「検索」で|Gemini と入れる", "英語で「Gemini」"), ("すると、", None, None, "3", "Google Gemini|が出てくる", ""), ("このマーク", (12, 584, 350, 104), (185, 640, 380), "3", "Google Gemini|が出てくる", "このマークが目印です"),
-     ("はじめての方は", (450, 600, 130, 72), (440, 636, 330), "4", "「入手」を|押す", "入れてある人は|「Open（開く）」です"), ("はじめて使うとき", None, (296, 580, 592), "5", "Googleの|アカウントで入る", "Gmailと同じで|大丈夫です"), ("私はもうログイン", None, None, "✓", "Geminiが|開きました", "この画面が出れば|準備OK"), ("もし分からない", None, None, "?", "分からない|ときは", "コメントで|聞いてください")],
+     ("はじめての方は", (450, 600, 130, 72), (440, 636, 330), "4", "「入手」を|押す", "Geminiの、右の|ボタンです"), ("はじめて使うとき", None, (296, 580, 592), "5", "Googleの|アカウントで入る", "Gmailと同じで|大丈夫です"), ("私はもうログイン", None, None, "✓", "Geminiが|開きました", "この画面が出れば|準備OK"), ("もし分からない", None, None, "?", "分からない|ときは", "コメントで|聞いてください")],
  10: [(None, None, None, "", "次に、写真を|入れます", ""), ("左にある", (36, 740, 70, 70), (170, 775, 340), "1", "「＋」を|押す", "左にあります"), ("「写真」を押して", (32, 624, 162, 166), (190, 708, 400), "2", "「写真」を|押す", ""), ("不良の写真をえらび", None, (296, 570, 592), "2", "不良の写真を|えらぶ", ""), ("その場で", (200, 624, 162, 166), (190, 708, 400), "2", "「カメラ」なら|その場でとれる", ""),
       ("写真が入ったら", (12, 724, 568, 102), (296, 775, 592), "3", "文を書く", "ここに書きます"), ("文字を打つ", (424, 744, 64, 64), (420, 775, 330), "3", "マイクでも|大丈夫", "話すだけで、文になります"), ("話すだけ", None, (296, 1187, 592), "3", "マイクでも|大丈夫", "話すだけで、文になります"), ("最後に、送る", (462, 1148, 76, 76), (440, 1187, 300), "4", "送るボタンを|押す", "青い矢印です"), ("では、どんな", None, None, "→", "どんな文を|書けばいい？", "次のページで|見てみましょう")],
 }
@@ -87,7 +87,7 @@ def hide(r):   # その時間に、ぼかす場所（名前・アイコン・自
     return [(20, 568, 215, 76), (490, 60, 102, 100)]
 
 # 区切りのページ（番号 21〜）。CARD: 番号 → (大きい数字, 見出し, 小さい説明)、ORDER: ビデオの順番
-CARD = {21: None, 29: None, 30: None, 22: ("1", "よくある困りごと", "皆さまの会社にも、ありませんか"), 23: ("2", "不良の例", "どう言えば、伝わる？"), 24: ("3", "Geminiの使い方", "携帯を見ながら、一緒にどうぞ"), 25: ("4", "スタッフへの見せ方", "できあがりの見本を、2つ紹介"), 26: ("★", "今日のまとめ", "ふり返りましょう"), 27: ("今回のテーマ", "Geminiの活用", "通訳がいなくても、|Geminiが手伝ってくれます"), 28: ("今日のポイント", "Geminiの活用", "写真をとって、Geminiに頼む|まずは、無料版でOK")}
+CARD = {21: None, 29: None, 30: None, 22: ("1", "よくある困りごと", "皆さまの会社にも、ありませんか"), 23: ("2", "不良の例", "どう言えば、伝わる？"), 24: ("3", "Geminiの使い方", "携帯を見ながら、一緒にどうぞ"), 25: ("4", "実習生への見せ方", "できあがりの見本を、2つ紹介"), 26: ("★", "今日のまとめ", "ふり返りましょう"), 27: ("今回のテーマ", "Geminiの活用", "通訳がいなくても、|Geminiが手伝ってくれます"), 28: ("今日のポイント", "Geminiの活用", "写真をとって、Geminiに頼む|まずは、無料版でOK")}
 ORDER = [1, 27, 21, 22, 2, 3, 4, 23, 5, 6, 24, 7, 29, 30, 8, 9, 10, 11, 31, 32, 33, 34, 35, 25, 12, 13, 14, 15, 26, 16, 28, 17, 18]
 AG = lambda k: (.6, 1.3 + k * .83, 7.6, .72)
 HL[21] = [("1つ目", AG(0)), ("2つ目", AG(1)), ("3つ目", AG(2)), ("4つ目", AG(3)), ("それでは", None)]
@@ -167,12 +167,29 @@ def login():
         d.rounded_rectangle((60, y, 532, y + 80), 14, fill="white", outline=(0x9A, 0xA8, 0xC2), width=3); d.text((85, y + 40), a, font=F(28), fill=(0x5A, 0x66, 0x80), anchor="lm")
     d.rounded_rectangle((180, 440, 412, 515), 37, fill=(0x2F, 0x62, 0xB5)); d.text((296, 477), "次へ", font=F(30), fill="white", anchor="mm")
     d.text((296, 590), "※ 説明のための絵です。本当の画面とはちがいます", font=F(21), fill=(0x5A, 0x66, 0x80), anchor="mm"); im.save(f"{W}/login.png")
+def store():   # App Storeの日本語の画面（作業フォルダの store_ja.jpg と btn_get.jpg）。録画の英語の「Open」と入れかえる
+    a = Image.open(f"{W}/store_ja.jpg").convert("RGB"); g = a.copy(); b = Image.open(f"{W}/btn_get.jpg").convert("RGB").crop((25, 64, 255, 168)); g.paste(b, (1004, 517))
+    z = 592 / a.width; f = lambda q: np.asarray(q.resize((592, round(a.height * z)), Image.LANCZOS))[..., ::-1].copy(); return f(a), f(g), z
+OPEN_AT = (85.4, 608, 662, 470, 562)   # 録画の「Open」ボタン（秒, y, y, x, x）
+def fade(o, n): z = min(1, float(o.std()) / float(n.std()) * 1.15); o[:] = cv2.addWeighted(o, 1 - z, n, z, 0)   # 画面がうすく出てくる間は、同じうすさで重ねる
+def japanese(im):   # 1コマの中の Gemini の行（「入手」）と、ほかの「Open」のボタンを日本語にする
+    a, g, z = store(); v = lambda y: round(y * z); ic = a[v(484):v(652), v(64):v(238)]
+    q = cv2.matchTemplate(im[130:], ic, cv2.TM_CCOEFF_NORMED); _, hi, _, (px, py) = cv2.minMaxLoc(q); top = None
+    if hi > .8: top = py + 130 - (v(484) - v(470)); w = g[v(470):v(745)]; h = min(len(w), 1150 - top); fade(im[top:top + h, 24:568], w[:h, 24:568])
+    B_ = [q[v(521):v(617), v(1008):v(1230)] for q in (a, g)]; p = B_[0]; o = japanese.open; q = cv2.matchTemplate(im[:, 440:], o, cv2.TM_CCOEFF_NORMED)
+    for y in range(q.shape[0]):
+        if q[y].max() > .72 and q[y].max() == q[max(0, y - 25):y + 26].max() and not (top is not None and top - 10 < y < top + 126): p = B_[y > 1000]; X = 440 + int(q[y].argmax()) + o.shape[1] // 2 - p.shape[1] // 2; Y = y + o.shape[0] // 2 - p.shape[0] // 2; fade(im[max(0, Y):Y + len(p), X:X + p.shape[1]], p[max(0, -Y):][:, :592 - X])
+    return im
 def rec_frames(k):   # 使うところだけ読む
     D = {}
+    if k == 9:
+        t_, y0, y1, x0, x1 = OPEN_AT; r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t_), "-i", REC.split(",")[0], "-frames:v", "1", "-vf", "scale=592:1280:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout; japanese.open = np.frombuffer(r, np.uint8).reshape(1280, 592, 3)[y0:y1, x0:x1].copy()
     for _, _, a, b, _ in SHOW[k]:
         if isinstance(a, str) or (a, b) in D: continue
         r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a + .08), "-i", REC.split(",")[k > 30], "-vf", "fps=25,scale=592:1280:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout
         F_ = np.frombuffer(r, np.uint8).reshape(-1, 1280, 592, 3).copy(); D[a, b] = F_
+        if k == 9 and a in (74.7, 85.2):
+            for im in F_: japanese(im)
         for n, im in enumerate(F_):
             h = (hide2 if k > 30 else hide)(a + n / 25)
             if h == "home": b_ = cv2.GaussianBlur(im, (0, 0), 9); b_[540:690, 26:160] = im[540:690, 26:160]; im[70:] = b_[70:]; continue
