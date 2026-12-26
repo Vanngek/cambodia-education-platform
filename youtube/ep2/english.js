@@ -41,7 +41,7 @@ window.EN={
 "コピーボタンを、1回押すだけです": "Just press the copy button once.",
 "ビデオを作るのは、Muse。短くて、本物のようなビデオが得意です": "Muse makes the video. It's good at short, realistic videos.",
 "10秒の場面を3つ。全部で、30秒にまとめます": "Three 10-second scenes, 30 seconds in total.",
-"Museは、Metaが作ったAIです": "Muse is an AI made by Meta.",
+"Museは、Facebookの会社、Metaが作ったAIです": "Muse is an AI made by Meta, the company behind Facebook.",
 "入れ方は、前回のGeminiと、同じです": "You install it the same way as Gemini last time.",
 "今回も、iPhoneでお見せします": "I'll show it on an iPhone again.",
 "Androidの人は、Google Playで、検索してください": "On Android, search on Google Play.",
