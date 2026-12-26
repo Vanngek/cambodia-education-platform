@@ -1,20 +1,23 @@
-"""携帯の録画から、使うところだけを切って、1コマずつの絵にする。使い方: python3 cut_recording.py <録画mp4> <作業フォルダ>
+"""携帯の録画から、使うところだけを切って、1コマずつの絵にする。使い方: python3 cut_recording.py <録画1> <録画2> <作業フォルダ>
 CLIPS: 名前 → [(はじまり秒, おわり秒, 速さ, [(隠す場所 x,y,幅,高さ)...])]"""
 import os, shutil, subprocess, sys
 from multiprocessing.pool import ThreadPool
-V, W = sys.argv[1:3]
-CHAT1, CHAT2, NAME = (0, 50, 296, 282), (0, 50, 296, 166), (8, 304, 46, 24)      # 前のチャット、名前は見せない
+V, V2, W = sys.argv[1:4]     # V=ChatGPTとMuseの録画、V2=Museのサンプルの録画（s で始まる名前）
+TOP = (0, 40, 592, 100); CHAT1, CHAT2, NAME = (0, 50, 296, 282), (0, 50, 296, 166), (8, 304, 46, 24)      # 前のチャット、名前は見せない
 CLIPS = {"c1": [(65, 70, 1, []), (84, 100, 5, []), (104.6, 109, 1, [])],
          "c2": [(113.6, 118.6, 1, []), (119, 129, 3, [])],
          "c3": [(164, 168, 1, []), (173.6, 176, 1, []), (179.8, 184.8, 1, [])],
          "c4": [(195.8, 198, 1, [])],
          "m1": [(223, 225.6, 1, []), (230, 233, 1, []), (284, 285.3, 1, [])],
          "m2": [(301, 303.4, 1, [CHAT1]), (303.6, 304.6, 1, [CHAT2]), (311, 312.3, 1, [CHAT2]), (313, 314.6, 1, [])],
-         "m3": [(314.6, 317, 1, []), (317, 324.4, 4, []), (325.6, 329, 1, [NAME]), (329, 384, 16, [NAME])]}
+         "m3": [(314.6, 317, 1, []), (317, 324.4, 4, []), (325.6, 329, 1, [NAME]), (329, 384, 16, [NAME])],
+         "s1": [(21.5, 24.3, 1, [TOP]), (24.3, 25.3, 1, [])],
+         "s2": [(35.4, 42.4, 1, [])],
+         "s3": [(98.6, 101.8, 1, []), (111, 114.3, 1, []), (114.6, 116.5, 1, []), (122.2, 125, 1, []), (125, 140, 8, [])]}
 def seg(a):
     f, (s, e, v, hide) = a; g = f"[0:v]fps=60,setpts=PTS/{v},fps=25[v0]"
     for i, (x, y, w, h) in enumerate(hide): g += f";[v{i}]split[a{i}][b{i}];[b{i}]crop={w}:{h}:{x}:{y},boxblur=9:3:5:3[c{i}];[a{i}][c{i}]overlay={x}:{y}[v{i + 1}]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(e - s), "-i", V, "-filter_complex", g, "-map", f"[v{len(hide)}]", "-q:v", "2", f + "_%04d.jpg"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-t", str(e - s), "-i", V2 if "/s" in f[len(W) + 4:] else V, "-filter_complex", g, "-map", f"[v{len(hide)}]", "-q:v", "2", f + "_%04d.jpg"], check=True)
 os.makedirs(W + "/seg", exist_ok=True); jobs = [(f"{W}/seg/{k}{i}", s) for k, l in CLIPS.items() for i, s in enumerate(l)]
 for f in os.listdir(W + "/seg"): os.remove(f"{W}/seg/{f}")
 with ThreadPool(4) as p: p.map(seg, jobs)
