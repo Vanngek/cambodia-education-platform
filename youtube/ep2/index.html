@@ -1,14 +1,14 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><body><script src="gsap.js"></script><script src="art.js"></script><script src="clips/list.js"></script><script src="scenes.js"></script><script>
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><body><script src="gsap.js"></script><script src="art.js"></script><script src="clips/list.js"></script><script src="voice.js"></script><script src="scenes.js"></script><script>
 // 文の長さから時間を決める（声ができたら window.TIMES の本当の時間に替える）
-const len=s=>s.replace(/[、。？！「」\s]/g,"").length, SPC=5.6, tl=gsap.timeline({paused:true}); let T=0; const PLAN=[], caps=[], REC=[];
+const LD=window.LD||{}, len=s=>s.replace(/[、。？！「」\s]/g,"").length, SPC=5.6, tl=gsap.timeline({paused:true}); let T=0; const PLAN=[], caps=[], REC=[];
 document.body.insertAdjacentHTML("beforeend",'<div id="wipe2"></div><div id="wipe"></div><div id="cap"><span></span></div><div id="bar"></div>');
 SCENES.forEach((s,k)=>{const d=document.createElement("div");d.className="s "+(s.cls||"");d.id="s-"+s.id;d.innerHTML=s.html;document.body.append(d);
  let x=.35;const V=s.times?[0,...s.times]:s.times2||null; let vx=0; // 声があるところは、本当の時間を使う
- const gap=s.lines.map(l=>+(l.split("|")[1]||0));s.lines=s.lines.map(l=>l.split("|")[0]);const st=s.lines.map((l,i)=>{if(V&&i>=V[0]){const j=i-V[0]+1;if(j==1)vx=x;const a=vx+V[j],z=vx+(V[j+1]??s.end);x=z;caps.push([T+a,T+z-.06,l]);return a}const a=x;x+=len(l)/SPC+.45;caps.push([T+a,T+x-.08+Math.min(gap[i],1),l]);x+=gap[i];return a});const D=Math.round((x+s.hold)*25)/25;
+ const gap=s.lines.map(l=>+(l.split("|")[1]||0));s.lines=s.lines.map(l=>l.split("|")[0]);const st=s.lines.map((l,i)=>{if(V&&i>=V[0]){const j=i-V[0]+1;if(j==1)vx=x;const a=vx+V[j],z=vx+(V[j+1]??s.end);x=z;caps.push([T+a,T+z-.06,l]);return a}const a=x,q=LD[s.id+"/"+i];x+=q?q+.3:len(l)/SPC+.45;caps.push([T+a,T+x-.08+Math.min(gap[i],1),l]);x+=gap[i];return a});const D=Math.round((x+s.hold)*25)/25;
  if(s.clips)for(const [k,v] of Object.entries(s.clips(i=>st[i])))REC.push({k,at:T+v,imgs:[]});const u=gsap.timeline();s.anim(u,i=>st[i]);if(s.html.includes("data-n"))u.from(d.querySelector("[data-n]"),{x:700,duration:.7,ease:"power3.out"},0);if(s.html.includes("data-st"))u.from(d.querySelector("[data-st]"),{y:-200,duration:.4,ease:"back.out(1.6)"},.15);
  tl.set(d,{visibility:"visible"},T);tl.add(u,T);if(k<SCENES.length-1)tl.set(d,{visibility:"hidden"},T+D+.02);
  if(k){["wipe2","wipe"].forEach((w,i)=>{tl.fromTo("#"+w,{left:"-160%"},{left:"130%",duration:.75,ease:"power1.inOut",immediateRender:false},T-.38+i*.07)})}
- PLAN.push({id:s.id,name:s.name,start:T,dur:D,lines:s.lines,voice:V?T+vx:null,clips:s.clips?Object.fromEntries(Object.entries(s.clips(i=>st[i])).map(([k,v])=>[k,T+v])):null});T+=D});
+ PLAN.push({id:s.id,name:s.name,start:T,dur:D,lines:s.lines,at:st.map(a=>T+a),voice:V?T+vx:null,clips:s.clips?Object.fromEntries(Object.entries(s.clips(i=>st[i])).map(([k,v])=>[k,T+v])):null});T+=D});
 tl.set({}, {}, T);const cs=document.querySelector("#cap span");
 // 顔：声のある場面の間、口の動く絵を1コマずつ出す
 const FV=PLAN.filter(p=>p.voice!=null).map((p,i)=>({at:i?p.voice-.5:p.start,end:p.start+p.dur,imgs:[]}));const need=(o,n,p,A,Z)=>{for(let k=0;k<n;k++){const t=o.at+k/25;if(t<A-1||t>Z+1){if(!(k==n-1&&Z>t))continue}const m=new Image();m.src=`${p}/${String(k+1).padStart(4,"0")}.jpg`;o.imgs[k]=m}o.n=n;return Promise.all(o.imgs.filter(Boolean).map(m=>m.decode()))};
