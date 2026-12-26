@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><body><script src="gsap.js"></script><script src="scenes.js"></script><script>
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><body><script src="gsap.js"></script><script src="art.js"></script><script src="scenes.js"></script><script>
 // 文の長さから時間を決める（声ができたら window.TIMES の本当の時間に替える）
 const len=s=>s.replace(/[、。？！「」\s]/g,"").length, SPC=5.6, tl=gsap.timeline({paused:true}); let T=0; const PLAN=[], caps=[];
 document.body.insertAdjacentHTML("beforeend",'<div id="wipe2"></div><div id="wipe"></div><div id="cap"><span></span></div><div id="bar"></div>');
