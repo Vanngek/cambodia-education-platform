@@ -17,7 +17,7 @@ for s in P:
     for i, t in enumerate(s["at"]):
         f = f"{W}/voice/{s['id']}_{i}.wav"
         if os.path.exists(f): put(rd(f), t, f"{s['id']}/{i}")
-put(part(rd(W + "/s2.wav"), 0, 5.85), S["sample"]["clips"]["s2"], "s2"); put(rd(W + "/f2.wav"), S["fix"]["clips"]["f2"], "f2")
+put(part(rd(W + "/k2.wav"), .9, 5.5) * 1.2, S["sample"]["clips"]["s2"] + .5 + .9, "s2")  # 録画の音には人の声が入るので、同じ声のきれいなファイルを使う; put(rd(W + "/f2.wav"), S["fix"]["clips"]["f2"], "f2")
 put(rd(W + "/k2.wav") * 1.2, S["result"]["clips"]["k2"], "k2")
 used.sort()
 for a, b in zip(used, used[1:]):
