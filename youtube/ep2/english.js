@@ -38,7 +38,6 @@ window.EN={
 "同じ文を、3つの言葉にも、翻訳してくれます": "It also translates the text into 3 languages.",
 "もっと、やさしい日本語にしたいときは、声で、頼みます": "Want easier Japanese? Just ask by voice.",
 "「N5レベルの実習生でも、分かるように」": "\"So that even N5-level trainees can understand.\"",
-"全部、1つの文に、まとまっています": "Everything is put together in one text.",
 "コピーボタンを、1回押すだけです": "Just press the copy button once.",
 "ビデオを作るのは、Muse。短くて、本物のようなビデオが得意です": "Muse makes the video. It's good at short, realistic videos.",
 "10秒の場面を3つ。全部で、30秒にまとめます": "Three 10-second scenes, 30 seconds in total.",
@@ -49,8 +48,6 @@ window.EN={
 "App Storeを開いて、「Muse」と、検索します": "Open the App Store and search for \"Muse.\"",
 "「Muse from Meta」の、「入手」を押します": "Tap \"Get\" next to \"Muse from Meta.\"",
 "私は、もう入れてあるので、「開く」になっています": "I already have it, so mine says \"Open.\"",
-"はじめての人は、メールアドレスで、登録できます": "New users can sign up with an email address.",
-"Gmailでも、大丈夫です": "A Gmail address is fine.",
 "登録が分からない人は、コメント欄で、聞いてください": "If you can't sign up, ask in the comments.",
 "コピーした文を、そのまま貼って、送ります": "Paste the copied text as it is, and send it.",
 "まず、1つ目の場面を、作ってくれます": "First, it makes scene 1.",
@@ -100,7 +97,10 @@ window.EN={
 "まず、1つだけ、試してみてください": "Try just one first.",
 "皆さんの会社の困りごとを、コメントで教えてください": "Tell us your company's problem in the comments.",
 "次のビデオで、作ってみるかもしれません": "We might make it in a future video.",
-"チャンネル登録も、よろしくお願いします": "Please subscribe to the channel, too."
+"チャンネル登録も、よろしくお願いします": "Please subscribe to the channel, too.",
+"インストールできたら、アプリを開いて、ログインします": "Once it's installed, open the app and log in.",
+"FacebookかInstagramを使っている人は、そのアカウントで、入れます": "If you use Facebook or Instagram, log in with that account.",
+"はじめての人は、Gmailなどのメールアドレスで、Metaアカウントを作ります": "New users: create a Meta account with an email address, such as Gmail."
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
