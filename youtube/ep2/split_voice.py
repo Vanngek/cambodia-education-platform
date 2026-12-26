@@ -4,7 +4,7 @@ import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
 from multiprocessing import Pool
 W = sys.argv[1]; P = {s["id"]: s for s in json.load(open(W + "/plan.json"))}
-N = [("chatgpt", "チャットジーピーティー"), ("チャットgpt", "チャットジーピーティー"), ("muse", "ミューズ"), ("n5", "エヌファイブ"), ("appstore", "アップストア"), ("iphone", "アイフォーン"), ("アイフォン", "アイフォーン"), ("ai", "エーアイ"), ("usb", "ユーエスビー"), ("一", "1"), ("二", "2"), ("三", "3"), ("四", "4"), ("ひとつ", "1つ"), ("ふたつ", "2つ"), ("みっつ", "3つ"), ("よっつ", "4つ"), ("meta", "メタ")]
+N = [("chatgpt", "チャットジーピーティー"), ("チャットgpt", "チャットジーピーティー"), ("muse", "ミューズ"), ("n5", "エヌファイブ"), ("appstore", "アップストア"), ("iphone", "アイフォーン"), ("アイフォン", "アイフォーン"), ("ai", "エーアイ"), ("usb", "ユーエスビー"), ("一", "1"), ("二", "2"), ("三", "3"), ("四", "4"), ("ひとつ", "1つ"), ("ふたつ", "2つ"), ("みっつ", "3つ"), ("よっつ", "4つ"), ("meta", "メタ"), ("from", "フロム"), ("line", "ライン")]
 def norm(s):
     s = re.sub(r"[\s、。「」？！・,.?!]", "", s).lower()
     for a, b in N: s = s.replace(a, b)
@@ -45,7 +45,7 @@ def job(a):
         got = "".join(w for w, a, b in H if s - .15 <= (a + b) / 2 <= e + .15); r = difflib.SequenceMatcher(None, norm(l), norm(got)).ratio(); print(f"{k}/{i} {e - s:.2f}s {len(norm(l)) / (e - s):.1f}字/秒 {'' if r > .85 else '★ ' + l + ' → ' + got}")
     return o
 if __name__ == "__main__":
-    os.makedirs(W + "/voice", exist_ok=True); A = [(sys.argv[i], sys.argv[i + 1].split(",")) for i in range(2, len(sys.argv), 2)]; o = {}
+    os.makedirs(W + "/voice", exist_ok=True); v = W + "/voice/voice.js"; A = [(sys.argv[i], sys.argv[i + 1].split(",")) for i in range(2, len(sys.argv), 2)]; o = json.loads(open(v).read().split("=", 1)[1]) if os.path.exists(v) else {}   # 前に作った文は残す
     with Pool(2) as p:
         for r in p.map(job, A): o |= r
     open(W + "/voice/voice.js", "w").write("window.LD=" + json.dumps(o)); print(len(o), "文", round(sum(o.values()), 1), "秒")
