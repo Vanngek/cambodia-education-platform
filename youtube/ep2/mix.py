@@ -18,8 +18,7 @@ for s in P:
         f = f"{W}/voice/{s['id']}_{i}.wav"
         if os.path.exists(f): put(rd(f), t, f"{s['id']}/{i}")
 put(part(rd(W + "/s2.wav"), 0, 5.85), S["sample"]["clips"]["s2"], "s2"); put(rd(W + "/f2.wav"), S["fix"]["clips"]["f2"], "f2")
-g = rd(W + "/g2.wav"); t = S["result"]["clips"]["g2"]
-for a, b in [(.7, 5.45), (10.8, 16.2), (20.85, 25)]: put(part(g, a, b) * 1.2, t + a, "g2")  # Museの声だけ残す
+put(rd(W + "/k2.wav") * 1.2, S["result"]["clips"]["k2"], "k2")
 used.sort()
 for a, b in zip(used, used[1:]):
     if b[0] < a[1] - .02: print("重なり", a, b)
