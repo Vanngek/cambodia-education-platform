@@ -13,7 +13,9 @@ body{width:1920px;height:1080px;overflow:hidden;background:var(--k);font-family:
 .card{border-radius:36px;padding:44px 54px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
 .num{font-size:820px;line-height:.8;letter-spacing:-.06em}
 .st{font-size:44px;background:var(--k);color:var(--y);padding:10px 34px;border-radius:14px}
-#cap{position:absolute;left:0;right:0;bottom:46px;text-align:center;z-index:50}
-#cap span{display:inline-block;background:rgba(0,0,0,.82);color:#fff;font-size:54px;padding:12px 40px 16px;border-radius:18px}
+#cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:50}
+#cap span{display:inline-block;background:rgba(0,0,0,.82);color:#fff;font-size:50px;line-height:1.25;padding:8px 38px 12px;border-radius:18px}
+#cap b,#cap i{display:block;font-style:normal}#cap i{font-size:40px;line-height:1.25;font-weight:700;color:#ffe08a}
+#cap.v{left:740px;right:20px}#cap.v b{display:none}   /* Museの声の英語は、ビデオにかからない右下に */
 #wipe,#wipe2{position:absolute;top:-10%;height:120%;width:130%;left:-160%;transform:skewX(-14deg);z-index:40}#wipe{background:var(--o)}#wipe2{background:var(--y)}
 #bar{position:absolute;left:0;top:0;height:10px;background:var(--o);z-index:60;width:0}
