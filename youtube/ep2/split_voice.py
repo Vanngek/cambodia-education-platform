@@ -16,7 +16,7 @@ def hear(f):
     for s in m.transcribe(y, language="ja", word_timestamps=True, condition_on_previous_text=False)[0]: o += [(w.word, w.start, w.end) for w in s.words]
     return o
 def job(a):
-    f, ids = a; lines = [(k, i, l) for k in ids for i, l in enumerate(P[k]["lines"]) if not (k == "end" and i > 2)]
+    f, ids = a; lines = [(k, i, l) for k, _, w in (q.partition(":") for q in ids) for i, l in enumerate(P[k]["lines"]) if not (k == "end" and i > 2) and (not w or str(i) in w.split("+"))]   # "dl:1+2" = その番号の文だけ
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", f + ".48.wav"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f + ".48.wav", "-ar", "16000", f + ".16.wav"], check=True)
     H = hear(f + ".16.wav"); c = []; t = []
