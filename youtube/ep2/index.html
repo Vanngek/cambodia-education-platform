@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><body><script src="gsap.js"></script><script src="scenes.js"></script><script>
+// 文の長さから時間を決める（声ができたら window.TIMES の本当の時間に替える）
+const len=s=>s.replace(/[、。？！「」\s]/g,"").length, SPC=5.6, tl=gsap.timeline({paused:true}); let T=0; const PLAN=[], caps=[];
+document.body.insertAdjacentHTML("beforeend",'<div id="wipe2"></div><div id="wipe"></div><div id="cap"><span></span></div><div id="bar"></div>');
+SCENES.forEach((s,k)=>{const d=document.createElement("div");d.className="s "+(s.cls||"");d.id="s-"+s.id;d.innerHTML=s.html;document.body.append(d);
+ let x=.35;const st=s.lines.map(l=>{const a=x;x+=len(l)/SPC+.45;caps.push([T+a,T+x-.08,l]);return a});const D=Math.round((x+s.hold)*25)/25;
+ const u=gsap.timeline();s.anim(u,i=>st[i]);if(s.html.includes("data-n"))u.from(d.querySelector("[data-n]"),{x:700,duration:.7,ease:"power3.out"},0);if(s.html.includes("data-st"))u.from(d.querySelector("[data-st]"),{y:-200,duration:.4,ease:"back.out(1.6)"},.15);
+ tl.set(d,{visibility:"visible"},T);tl.add(u,T);if(k<SCENES.length-1)tl.set(d,{visibility:"hidden"},T+D+.02);
+ if(k){["wipe2","wipe"].forEach((w,i)=>{tl.fromTo("#"+w,{left:"-160%"},{left:"130%",duration:.75,ease:"power1.inOut",immediateRender:false},T-.38+i*.07)})}
+ PLAN.push({id:s.id,name:s.name,start:T,dur:D,lines:s.lines});T+=D});
+tl.set({}, {}, T);const cs=document.querySelector("#cap span");
+window.seek=t=>{tl.seek(t,false);const c=caps.find(c=>c[0]<=t&&t<c[1]);cs.style.display=c?"inline-block":"none";if(c)cs.textContent=c[2];document.getElementById("bar").style.width=t/T*100+"%"};window.PLAN=PLAN;window.TOTAL=T;seek(0);
+</script>
