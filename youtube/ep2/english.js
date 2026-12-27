@@ -19,8 +19,6 @@ window.EN={
 "決める。台本を作る。ビデオにする": "Decide. Write the script. Make the video.",
 "そして、実習生に、やってもらう": "Then have the trainees try it.",
 "では、ChatGPTを開きます": "First, open ChatGPT.",
-"変えるところは、2つだけ": "You only change 2 things:",
-"「テーマ」と、「正しいやり方」です": "the \"topic\" and the \"correct steps.\"",
 "あとは、そのままで大丈夫です": "Leave the rest as it is.",
 "ポイントは、3つです": "There are 3 key points.",
 "1つ目。やさしい日本語で、書いてもらいます": "1. Ask for easy Japanese.",
@@ -130,7 +128,12 @@ window.EN={
 "ビデオができるまで、2分から5分くらい、かかることがあります": "It may take about 2 to 5 minutes to make the video.",
 "待たなくて、大丈夫です。ほかの仕事を、してください": "You don't have to wait. Do other work.",
 "できたら、スマホに通知が来ます": "When it's ready, you'll get a notification on your phone.",
-"Museを開いて、続けてください": "Open Muse and continue."
+"Museを開いて、続けてください": "Open Muse and continue.",
+"これは、「機械が止まったとき」の、プロンプトです": "This prompt is for \"when a machine stops.\"",
+"ほかのことを、教えたいときは、": "If you want to teach something else,",
+"「テーマ」と「正しいやり方」を、自分の会社のことに、変えます": "change the \"topic\" and \"correct steps\" to fit your company.",
+"例えば、テーマは、「そうじのやり方」": "For example, the topic: \"How to clean.\"",
+"正しいやり方は、「電源を切る・ふく・見せる」です": "The correct steps: \"Turn off the power, wipe, show.\""
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
