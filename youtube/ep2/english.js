@@ -81,7 +81,6 @@ window.EN={
 "次に、新しい人が来たときも、すぐ使えます": "You can use it again when new people come.",
 "気をつけることが、2つあります": "Please be careful about 2 things.",
 "会社の秘密、お客さまの図面、人の名前は、入れないでください": "Don't enter company secrets, customer drawings, or people's names.",
-"翻訳が心配なときは、分かる人に、見てもらってください": "If you're worried about the translation, ask someone who knows the language.",
 "台本を作るのは、ChatGPT": "ChatGPT writes the script.",
 "リアルなビデオを作るのは、Museです": "Muse makes the realistic video.",
 "プロンプトがほしい人は、LINEで、友だち追加してください": "Want the prompt? Add us as a friend on LINE.",
@@ -133,7 +132,13 @@ window.EN={
 "ほかのことを、教えたいときは、": "If you want to teach something else,",
 "「テーマ」と「正しいやり方」を、自分の会社のことに、変えます": "change the \"topic\" and \"correct steps\" to fit your company.",
 "例えば、テーマは、「そうじのやり方」": "For example, the topic: \"How to clean.\"",
-"正しいやり方は、「電源を切る・ふく・見せる」です": "The correct steps: \"Turn off the power, wipe, show.\""
+"正しいやり方は、「電源を切る・ふく・見せる」です": "The correct steps: \"Turn off the power, wipe, show.\"",
+"翻訳を、見てくれる人がいたら、見てもらってください": "If someone can check the translation, ask them.",
+"いなければ、実習生が、正しくできるまで、": "If not, until the trainees can do it correctly,",
+"プロンプトを直して、くり返してください": "fix the prompt and try again.",
+"プロンプトの、作り方や、直し方で、困っている人も、": "Need help writing or fixing a prompt?",
+"LINEに、登録してください": "Please add us on LINE, too.",
+"資料ができたら、LINEで、送ります": "When we have new materials, we'll send them on LINE."
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
