@@ -6,7 +6,7 @@ from multiprocessing import Pool
 W = sys.argv[1]; P = {s["id"]: s for s in json.load(open(W + "/plan.json"))}
 N = [("chatgpt", "チャットジーピーティー"), ("チャットgpt", "チャットジーピーティー"), ("muse", "ミューズ"), ("n5", "エヌファイブ"), ("appstore", "アップストア"), ("iphone", "アイフォーン"), ("アイフォン", "アイフォーン"), ("ai", "エーアイ"), ("usb", "ユーエスビー"), ("一", "1"), ("二", "2"), ("三", "3"), ("四", "4"), ("ひとつ", "1つ"), ("ふたつ", "2つ"), ("みっつ", "3つ"), ("よっつ", "4つ"), ("meta", "メタ"), ("from", "フロム"), ("line", "ライン"), ("facebook", "フェイスブック"), ("instagram", "インスタグラム"), ("gmail", "ジーメール")]
 def norm(s):
-    s = re.sub(r"[\s、。「」？！・,.?!]", "", s).lower()
+    s = re.sub(r"（.*?）|[\s／、。「」？！・,.?!]", "", s).lower()
     for a, b in N: s = s.replace(a, b)
     return s
 def hear(f):
@@ -16,7 +16,7 @@ def hear(f):
     for s in m.transcribe(y, language="ja", word_timestamps=True, condition_on_previous_text=False)[0]: o += [(w.word, w.start, w.end) for w in s.words]
     return o
 def job(a):
-    f, ids = a; lines = [(k, i, l) for k, _, w in (q.partition(":") for q in ids) for i, l in enumerate(P[k]["lines"]) if not (k == "end" and i > 2) and (not w or str(i) in w.split("+"))]   # "dl:1+2" = その番号の文だけ
+    f, ids = a; lines = [(k, i, l) for k, _, w in (q.partition(":") for q in ids) for i, l in enumerate(P[k]["lines"]) if not (k == "end" and i > 1) and (not w or str(i) in w.split("+"))]   # "dl:1+2" = その番号の文だけ
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", f + ".48.wav"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f + ".48.wav", "-ar", "16000", f + ".16.wav"], check=True)
     H = hear(f + ".16.wav"); c = []; t = []

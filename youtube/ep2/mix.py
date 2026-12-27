@@ -19,8 +19,8 @@ for s in P:
         if os.path.exists(f): put(rd(f), t, f"{s['id']}/{i}")
 put(part(rd(W + "/k2.wav"), .9, 5.5) * 1.2, S["sample"]["clips"]["s2"] + .5 + .9, "s2")  # 録画の音には人の声が入るので、同じ声のきれいなファイルを使う
 put(rd(W + "/f2.wav"), S["fix"]["clips"]["f2"], "f2")
-put(rd(W + "/k2.wav") * 1.2, S["result"]["clips"]["k2"], "k2")
-miss = {"a01", "a02", "s2", "f2", "k2"} - {u[2] for u in used}; assert not miss, f"音がない: {miss}"
+put(part(rd(W + "/k2.wav"), 10, 30) * 1.2, S["result"]["clips"]["k4"], "k4")  # 完成ビデオは場面2から見せる
+miss = {"a01", "a02", "s2", "f2", "k4"} - {u[2] for u in used}; assert not miss, f"音がない: {miss}"
 used.sort()
 for a, b in zip(used, used[1:]):
     if b[0] < a[1] - .02: print("重なり", a, b)

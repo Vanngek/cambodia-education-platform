@@ -100,7 +100,34 @@ window.EN={
 "チャンネル登録も、よろしくお願いします": "Please subscribe to the channel, too.",
 "インストールできたら、アプリを開いて、ログインします": "Once it's installed, open the app and log in.",
 "FacebookかInstagramを使っている人は、そのアカウントで、入れます": "If you use Facebook or Instagram, log in with that account.",
-"はじめての人は、Gmailなどのメールアドレスで、Metaアカウントを作ります": "New users: create a Meta account with an email address, such as Gmail."
+"はじめての人は、Gmailなどのメールアドレスで、Metaアカウントを作ります": "New users: create a Meta account with an email address, such as Gmail.",
+"例えば、「そうじのやり方」や、「部品をまちがえる」など、": "For example, how to clean, or using the wrong part.",
+"小さなことでも、大丈夫です": "Even a small problem is fine.",
+"その中から、ビデオで教えることを、1つだけ、選びます": "From these, choose just one thing to teach in the video.",
+"1本のビデオに、たくさん入れると、": "If you put too much in one video,",
+"実習生が、分かりにくいからです": "it's hard for trainees to understand.",
+"今日は、「機械が止まったとき」を選びます": "Today, we choose \"when a machine stops.\"",
+"例は、工場で、部品を作る機械です": "Our example is a machine that makes parts in a factory.",
+"機械が急に止まったら、機械の中に、手を入れません": "If it suddenly stops, don't put your hands inside the machine.",
+"急に動いて、手をはさむことが、あるからです": "It may start suddenly and catch your hand.",
+"あぶなくないように見える機械でも、同じです": "This is true even if the machine doesn't look dangerous.",
+"自分で直すと、もっとこわれたり、": "If you fix it yourself, you might damage it more",
+"けがをしたりするかもしれません": "or get hurt.",
+"だから、自分でさわらないで、リーダーを呼びます": "So don't touch it yourself. Call the leader.",
+"「入手」を押して、アプリを入れます（インストール）": "Tap \"Get\" to install the app.",
+"FacebookかInstagramのアカウントを、もう持っている人は、": "If you already have a Facebook or Instagram account,",
+"新しく登録しなくて、大丈夫です": "you don't need to create a new one.",
+"アプリを入れて、そのアカウントで、ログインするだけです": "Just install the app and log in with that account.",
+"持っていない人は、Gmailなどのメールアドレスで、": "If you don't have one, use an email address, such as Gmail,",
+"Metaアカウントを作ります": "to create a Meta account.",
+"AIが書いた、ベトナム語などが、正しいかどうか、": "Is the AI's Vietnamese or other translation correct?",
+"私たちには、分かりません": "We can't tell by ourselves.",
+"だから、実習生にビデオを見せて、": "So show the video to the trainees,",
+"手順のとおりに、やってもらいます": "and have them follow the steps.",
+"手順のとおり、正しくできたら、": "If they follow the steps correctly,",
+"AIの翻訳は、正しく伝わっています": "the AI translation is getting the message across.",
+"できなかったら、翻訳か、説明が、": "If they can't, the translation or explanation",
+"分かりにくいのかもしれません": "may be hard to understand."
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
@@ -117,21 +144,15 @@ window.EV=[
 "Don't fix it yourself. Call the teacher or leader right away."
 ],
 [
-"k2",
-0.8,
-5.6,
-"When the machine stops, press the button to stop it."
-],
-[
-"k2",
-10.9,
-16.4,
+"k4",
+0.9,
+6.399999999999999,
 "Don't fix it yourself. Call a leader or team leader now."
 ],
 [
-"k2",
-20.9,
-25.2,
+"k4",
+10.9,
+15.2,
 "Wait in a safe place until the leader comes."
 ]
 ];
