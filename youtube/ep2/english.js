@@ -16,7 +16,6 @@ window.EN={
 "今日の例は、これです": "Here is today's example.",
 "「機械が止まったら、手を入れない」": "\"If the machine stops, don't put your hands in.\"",
 "やることは、4つだけです": "There are only 4 steps.",
-"決める。台本を作る。ビデオにする": "Decide. Write the script. Make the video.",
 "そして、実習生に、やってもらう": "Then have the trainees try it.",
 "では、ChatGPTを開きます": "First, open ChatGPT.",
 "あとは、そのままで大丈夫です": "Leave the rest as it is.",
@@ -128,10 +127,7 @@ window.EN={
 "できたら、スマホに通知が来ます": "When it's ready, you'll get a notification on your phone.",
 "Museを開いて、続けてください": "Open Muse and continue.",
 "これは、「機械が止まったとき」の、プロンプトです": "This prompt is for \"when a machine stops.\"",
-"ほかのことを、教えたいときは、": "If you want to teach something else,",
 "「テーマ」と「正しいやり方」を、自分の会社のことに、変えます": "change the \"topic\" and \"correct steps\" to fit your company.",
-"例えば、テーマは、「そうじのやり方」": "For example, the topic: \"How to clean.\"",
-"正しいやり方は、「電源を切る・ふく・見せる」です": "The correct steps: \"Turn off the power, wipe, show.\"",
 "翻訳を、見てくれる人がいたら、見てもらってください": "If someone can check the translation, ask them.",
 "プロンプトの、作り方や、直し方で、困っている人も、": "Need help writing or fixing a prompt?",
 "LINEに、登録してください": "Please add us on LINE, too.",
@@ -141,7 +137,11 @@ window.EN={
 "でも、最後の確認は、必ず、してください": "But always do a final check.",
 "できなかったときだけ、直せば、大丈夫です": "You only need to fix it if they couldn't do it.",
 "いなくても、実習生が、正しくできれば、大丈夫です": "If not, it's fine as long as the trainees can do it correctly.",
-"AIなので、たまに、間違いがあります。必ず、チェックしてください": "It's AI, so mistakes happen now and then. Always check."
+"AIなので、たまに、間違いがあります。必ず、チェックしてください": "It's AI, so mistakes happen now and then. Always check.",
+"ビデオのテーマを、決める。台本を作る。ビデオにする": "Decide the video's topic. Write the script. Make the video.",
+"ほかのビデオを作って、実習生に、教えたいときは、": "To make another video and teach the trainees,",
+"例えば、テーマが、「機械のそうじ」なら、": "For example, if the topic is \"Cleaning the machine,\"",
+"正しいやり方は、「電源を切る・布でふく・報告する」です": "the correct steps are \"Turn off the power, wipe with a cloth, report.\""
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
