@@ -19,11 +19,9 @@ window.EN={
 "決める。台本を作る。ビデオにする": "Decide. Write the script. Make the video.",
 "そして、実習生に、やってもらう": "Then have the trainees try it.",
 "では、ChatGPTを開きます": "First, open ChatGPT.",
-"この文を、送ります": "Send this text.",
 "変えるところは、2つだけ": "You only change 2 things:",
 "「テーマ」と、「正しいやり方」です": "the \"topic\" and the \"correct steps.\"",
 "あとは、そのままで大丈夫です": "Leave the rest as it is.",
-"この文のことを、プロンプトといいます": "This text is called a \"prompt.\"",
 "ポイントは、3つです": "There are 3 key points.",
 "1つ目。やさしい日本語で、書いてもらいます": "1. Ask for easy Japanese.",
 "2つ目。コピーしやすい形に、してもらいます": "2. Ask for text that is easy to copy.",
@@ -39,7 +37,6 @@ window.EN={
 "もっと、やさしい日本語にしたいときは、声で、頼みます": "Want easier Japanese? Just ask by voice.",
 "「N5レベルの実習生でも、分かるように」": "\"So that even N5-level trainees can understand.\"",
 "コピーボタンを、1回押すだけです": "Just press the copy button once.",
-"ビデオを作るのは、Muse。短くて、本物のようなビデオが得意です": "Muse makes the video. It's good at short, realistic videos.",
 "10秒の場面を3つ。全部で、30秒にまとめます": "Three 10-second scenes, 30 seconds in total.",
 "Museは、Facebookの会社、Metaが作ったAIです": "Muse is an AI made by Meta, the company behind Facebook.",
 "入れ方は、前回のGeminiと、同じです": "You install it the same way as Gemini last time.",
@@ -127,7 +124,13 @@ window.EN={
 "手順のとおり、正しくできたら、": "If they follow the steps correctly,",
 "AIの翻訳は、正しく伝わっています": "the AI translation is getting the message across.",
 "できなかったら、翻訳か、説明が、": "If they can't, the translation or explanation",
-"分かりにくいのかもしれません": "may be hard to understand."
+"分かりにくいのかもしれません": "may be hard to understand.",
+"この指示文を、送ります": "Send these instructions.",
+"これを、プロンプトといいます": "This is called a \"prompt.\"",
+"ビデオができるまで、2分から5分くらい、かかることがあります": "It may take about 2 to 5 minutes to make the video.",
+"待たなくて、大丈夫です。ほかの仕事を、してください": "You don't have to wait. Do other work.",
+"できたら、スマホに通知が来ます": "When it's ready, you'll get a notification on your phone.",
+"Museを開いて、続けてください": "Open Muse and continue."
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
