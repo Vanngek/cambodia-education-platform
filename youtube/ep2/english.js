@@ -59,7 +59,6 @@ window.EN={
 "2つ目の場面を、見てください": "Look at scene 2.",
 "「先生」という言葉が、入っています": "It says \"sensei\" (teacher).",
 "会社では、いらない言葉です。AIが、入れてしまいました": "We don't need that word at a company. The AI added it.",
-"AIは、まちがえます。だから、必ず、人がチェックしてください": "AI makes mistakes, so a person must always check.",
 "直したいところを、声で、言うだけです": "Just say what you want to fix.",
 "「先生を消して、リーダーか、班長にしてください」": "\"Remove 'teacher' and change it to leader or team leader.\"",
 "すると、声も、4つの字幕も、直してくれます": "It fixes the voice and all 4 subtitles.",
@@ -134,11 +133,15 @@ window.EN={
 "例えば、テーマは、「そうじのやり方」": "For example, the topic: \"How to clean.\"",
 "正しいやり方は、「電源を切る・ふく・見せる」です": "The correct steps: \"Turn off the power, wipe, show.\"",
 "翻訳を、見てくれる人がいたら、見てもらってください": "If someone can check the translation, ask them.",
-"いなければ、実習生が、正しくできるまで、": "If not, until the trainees can do it correctly,",
-"プロンプトを直して、くり返してください": "fix the prompt and try again.",
 "プロンプトの、作り方や、直し方で、困っている人も、": "Need help writing or fixing a prompt?",
 "LINEに、登録してください": "Please add us on LINE, too.",
-"資料ができたら、LINEで、送ります": "When we have new materials, we'll send them on LINE."
+"資料ができたら、LINEで、送ります": "When we have new materials, we'll send them on LINE.",
+"私の経験では、短い文なら、無料のAIでも、": "In my experience, with short sentences,",
+"ほとんど問題ありませんでした": "even free AI had almost no problems.",
+"でも、最後の確認は、必ず、してください": "But always do a final check.",
+"できなかったときだけ、直せば、大丈夫です": "You only need to fix it if they couldn't do it.",
+"いなくても、実習生が、正しくできれば、大丈夫です": "If not, it's fine as long as the trainees can do it correctly.",
+"AIなので、たまに、間違いがあります。必ず、チェックしてください": "It's AI, so mistakes happen now and then. Always check."
 };
 // Museのビデオの声の英語：[ビデオ, はじまり秒, おわり秒, 英語]
 window.EV=[
