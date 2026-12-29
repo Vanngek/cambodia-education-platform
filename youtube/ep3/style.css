@@ -1,0 +1,18 @@
+/* 第3回の見た目：青・ミント・方眼ノート・丸い文字（回ごとに変える） */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#10264a;--w:#f4f8ff;--o:#2563eb;--y:#a5f3d6;--g:#087568}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--w);font-family:"M PLUS Rounded 1c","Noto Sans Thai","Noto Sans Myanmar","Noto Sans JP",sans-serif;font-weight:900;color:#fff}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--k)}
+.a{position:absolute}.c{text-align:center}.o{color:var(--o)}.y{color:var(--y)}.k{color:var(--k)}
+.bgw{background:linear-gradient(#cfe0f7 3px,transparent 3px) 0 0/60px 60px,linear-gradient(90deg,#cfe0f7 3px,transparent 3px) 0 0/60px 60px,var(--w);color:var(--k)}
+.bgo{background:radial-gradient(#ffffff1f 9px,transparent 10px) 0 0/64px 64px,var(--o);color:#fff}
+.bgy{background:radial-gradient(#ffffff80 9px,transparent 10px) 0 0/64px 64px,var(--y);color:var(--k)}
+.hz{background:radial-gradient(#ffffff40 16px,transparent 17px) 0 0/90px 90px,var(--o)}
+.ph{border:16px solid var(--k);border-radius:76px;overflow:hidden;box-shadow:14px 14px 0 #10264a40}
+.card{border-radius:44px;padding:44px 54px;border:7px solid var(--k);box-shadow:14px 14px 0 #10264a40}
+.st{font-size:46px;background:var(--k);color:var(--y);padding:8px 40px 12px;border-radius:50px}
+#cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:50}
+#cap span{display:inline-block;background:#fff;color:var(--k);font-size:50px;line-height:1.25;padding:8px 44px 12px;border-radius:44px;border:6px solid var(--k)}
+#cap b,#cap i{display:block;font-style:normal}#cap i{font-size:40px;line-height:1.25;font-weight:800;color:var(--o)}
+#wipe,#wipe2{position:absolute;top:-35%;height:170%;width:130%;left:-160%;border-radius:50%;z-index:40}#wipe{background:var(--o)}#wipe2{background:var(--y)}
+#bar{position:absolute;left:0;top:0;height:12px;background:#ff5c8a;z-index:60;width:0}
