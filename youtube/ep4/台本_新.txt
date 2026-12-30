@@ -31,7 +31,6 @@
 ★2つ目。Gmailの人には、Geminiがあります。グーグルは、個人のメールを、AIの学習には使わないと説明しています
 ★でも、会社のメールなら、会社用の、有料のGoogle Workspaceをおすすめします
 ★3つ目。無料のChatGPTです。これは、名前を消してから、自分でコピーして使います
-★ChatGPTにも、ビジネスや、エンタープライズという、会社向けの有料プランがあります。こちらは、はじめから、学習に使われません
 ★少し手間ですが、だれでも、今日から、無料でできます。今日は、この方法を、くわしく見せます
 ★Copilotの使い方で、分からないことがあれば、コメントで聞いてください
 
@@ -116,7 +115,25 @@
 ・でも、伝わったかどうかを見るのは、人の仕事です
 ・「部品は、何日に納品しますか」と、聞いてみてください
 
-■7　おわりに
+■7　もっと便利に　AIに、メールを直接読んでもらう機能（紹介）
+★ここまでは、自分でコピーする方法でした。実は、AIとメールを、つなぐ機能もあります
+［図：メール → つなぐ → AI。ChatGPT／Copilot／Gemini の3つ］
+★ChatGPTは、GmailやOutlookと、つなぐことができます。CopilotやGeminiにも、同じような機能があります
+★つなぐと、「今週の、大事なメールをまとめて」と書くだけで、AIが、メールを探して、読んでくれます
+★とても便利です。でも、請求書や、取引先のメールには、すぐにはおすすめしません
+★コピーする方法なら、渡すのは、自分で選んだ文だけです
+★つなぐ方法では、名前も、金額も、請求書の中身も、AIが、そのまま読めるようになります
+★もう1つ、気をつけてほしいのが、ブラウザに入れる「拡張機能」です
+★ChatGPTに似せた、にせものの拡張機能が、会話や、メールの中身を、盗んでいた事件がありました
+★「おすすめ」のマークがついていたものも、ありました。だれが作ったか分からないものは、入れないでください
+★それでも、仕事で便利に使いたい人は、会社向けの有料プランを、おすすめします
+★ChatGPTなら、「ビジネス」か、「エンタープライズ」です。ビジネスは、小さい会社でも、使いやすいプランです
+★つないだメールの中身も、はじめから、AIの学習に、使われない設定です。どの機能を使えるかも、会社で管理できます
+★Microsoft 365なら、会社のアカウントのCopilot。Gmailなら、会社用のGoogle Workspaceです
+★有料でも、AIがメールを読むことは、同じです。始める前に、会社のルールと、取引先との約束を、確認してください
+★まずは、コピーする方法で慣れる。必要になったら、会社向けのプランを考える。この順番が、安心です
+
+■8　おわりに
 ・全部を一度に始めなくて、大丈夫です
 ★まずは、練習用のメールで、1回だけ、やってみてください
 ・指示文と、練習用の資料は、概要欄に置いておきます
@@ -138,3 +155,10 @@
 ・GmailのGemini：個人のメールを、基盤モデルの学習に使わない。 https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/
 ・国税庁：メールなどで受け取った請求書は、データのまま保存。ファイル名の例「20230131_100000_㈱Ａ」。 https://www.nta.go.jp/publication/pamph/sonota/0023006-081_03.pdf
 ・まだ確認できていないこと：①無料の個人用Outlookで、Copilotのメール要約が使えるか　②WordやExcelの中のCopilotは、有料のようだ（ビデオでは話さない）　③画面のボタンの名前（録画を見て直す）
+・ChatGPTとメールをつなぐ機能：Gmail、OutlookはPlus / Pro / Business / Enterpriseで使える（無料プランで使えるかは、公式の答えが見つからない）。Business / Enterpriseは、つないだアプリのデータを、はじめから学習に使わない。
+  https://help.openai.com/en/articles/6825453-chatgpt-release-notes ／ https://openai.com/business/plugins/microsoft-outlook-email/ ／ https://openai.com/business/plugins/
+・ChatGPT Businessのねだん：1人 月25ドル（年ばらいなら月20ドル）。必要な人数は、公式ページの中で「1人から」と「2人から」があり、確認が必要。変わるので、ビデオではねだんと人数を言わない。
+  https://help.openai.com/en/articles/8792828-chatgpt-business-overview
+・個人用のCopilotのコネクタ：Outlook.com、Gmailなどとつながる（Microsoft 365の個人向けプランの説明ページ）。 https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services
+・会社用のGeminiとGmail：人に見られない、学習に使われない、と説明。 https://support.google.com/gemini/answer/14959807?hl=ja
+・にせものの拡張機能の事件：@IT 2026年1月、3月 https://atmarkit.itmedia.co.jp/ait/articles/2601/30/news067.html ／ https://atmarkit.itmedia.co.jp/ait/articles/2603/25/news057.html ／ Forbes JAPAN https://forbesjapan.com/articles/detail/91668
