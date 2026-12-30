@@ -11,18 +11,28 @@
 ★ChatGPTを、使ったことがない人でもできるように、1つずつ、ゆっくり見せます
 ★今日やることは、3つです。メールをまとめる。請求書を、Excelの表にする。そして、現場に伝える
 
-■2　AIに、自動でメールを読ませる方法（紹介だけ）
-★「AIに、自動でメールを読ませればいいのでは？」と思う人も、いると思います
-★その方法も、あります。Outlookには、Copilot。Gmailには、GeminiというAIがあります
-★メールを開いて、ボタンを押すと、まとめてくれます。使える機能は、プランによって違います
-★便利ですが、今日は、紹介だけにします
-★取引先の名前や金額が入ったメールも、そのまま、AIに読ませることになるからです
-★マイクロソフトも、グーグルも、メールの中身を、AIの学習には使わないと説明しています
-★それでも、取引先との約束や、会社のルールで、だめな場合があります
-★会社で本格的に使うなら、ChatGPTには、ビジネスや、エンタープライズという、会社向けの有料プランもあります
-★入力した内容は、はじめから、学習に使われない設定になっています
-★今日は、自分でコピーして、貼り付ける方法でやります
-★少し手間ですが、AIに何を渡すかを、自分で選べます
+■2　AIの選び方と、Copilotの使い方
+★その前に、どのAIを使うかを、決めましょう。3つに分けて、説明します
+［表：①会社用のMicrosoft 365 → Copilot　②Gmail → Gemini　③無料のChatGPT → 名前を消してコピー］
+★1つ目。会社で、Microsoft 365を使っている人です。昔の名前は、Office 365です
+★対象のプランなら、Copilotのチャットが、追加のお金なしで使えます。Outlookの中でも、使えます
+★会社のアカウントで入ると、「エンタープライズ データ保護」という、会社向けの守りがつきます
+★入力した内容と、AIの答えは、AIの学習に、使われません
+★画面に、緑の盾のマークがあるか、見てください。これが、守られている印です
+★使い方は、簡単です。Outlookで、メールを開きます［パソコンの録画］
+★Copilotのボタンを押します
+★そして、「このメールを短くまとめて。期限と、私がすることも教えて」と書いて、送ります
+★これだけです。コピーも、いりません
+★ただし、気をつけることが、3つあります
+★1つ目。個人用の無料のアカウントは、会社用とは、守り方が違います。会社のメールには、使わないでください
+★2つ目。会社のルールと、取引先との約束を、先に確認してください
+★3つ目。学習に使われなくても、記録は、会社に残ることがあります
+★ボタンが出ない人は、会社のパソコンの担当者に、聞いてみてください
+★2つ目。Gmailの人には、Geminiがあります。グーグルは、個人のメールを、AIの学習には使わないと説明しています
+★でも、会社のメールなら、会社用の、有料のGoogle Workspaceをおすすめします
+★3つ目。無料のChatGPTです。これは、名前を消してから、自分でコピーして使います
+★少し手間ですが、だれでも、今日から、無料でできます。今日は、この方法を、くわしく見せます
+★Copilotの使い方で、分からないことがあれば、コメントで聞いてください
 
 ■3　準備：ChatGPTの設定
 ★最初に、設定を1つだけ、変えます
@@ -118,7 +128,12 @@
 調べたこと（出典）
 ・ChatGPTの無料・個人向けは、設定でオフにするまで、学習に使われることがある。OpenAI ヘルプ https://help.openai.com/en/articles/8983130
 ・ChatGPT Business / Enterprise は、はじめから学習に使わない。 https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business ／ https://chatgpt.com/business/enterprise/
+・会社用のMicrosoft 365：Copilot Chatは、対象のプランなら追加料金なし。Outlookでも使える（受信トレイ、予定表について聞ける。有料版より範囲はせまい）。
+  https://support.microsoft.com/ja-jp/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps
+  https://support.microsoft.com/en-us/microsoft-365-copilot/how-copilot-chat-works-with-and-without-a-microsoft-365-copilot-license
+・エンタープライズ データ保護：入力と答えは学習に使わない。緑の盾の印。記録は残り、会社が確認できる。
+  https://learn.microsoft.com/ja-jp/copilot/plan/enterprise-data-protection
 ・Microsoft 365（個人・家族向け）のOutlookなどの中のCopilotは、学習に使わない。 https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot
 ・GmailのGemini：個人のメールを、基盤モデルの学習に使わない。 https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/
 ・国税庁：メールなどで受け取った請求書は、データのまま保存。ファイル名の例「20230131_100000_㈱Ａ」。 https://www.nta.go.jp/publication/pamph/sonota/0023006-081_03.pdf
-・まだ確認できていないこと：「無料のOutlookで、Copilotのメール要約が使えるか」。公式の答えが見つからないので、ビデオでは「プランによって違います」と言う
+・まだ確認できていないこと：①無料の個人用Outlookで、Copilotのメール要約が使えるか　②WordやExcelの中のCopilotは、有料のようだ（ビデオでは話さない）　③画面のボタンの名前（録画を見て直す）
