@@ -1,0 +1,21 @@
+/* 第4回の見た目：こい灰色・クリーム・オレンジ・黄色。帳簿の線（回ごとに変える） */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#3d4654;--w:#fff6df;--o:#c8420b;--y:#ffb800;--g:#22705a}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--w);font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:900;color:#fff}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--k)}
+.a{position:absolute}.c{text-align:center}.o{color:var(--o)}.y{color:var(--y)}.k{color:var(--k)}.n{white-space:nowrap}
+.bgw{background:linear-gradient(#e9d9b4 3px,transparent 3px) 0 40px/100% 90px,var(--w);color:var(--k)}
+.bgk{background:linear-gradient(#ffffff12 3px,transparent 3px) 0 40px/100% 90px,var(--k);color:#fff}
+.bgo{background:repeating-linear-gradient(-45deg,#ffffff12 0 40px,transparent 40px 80px),var(--o);color:#fff}
+.bgy{background:repeating-linear-gradient(-45deg,#ffffff30 0 40px,transparent 40px 80px),var(--y);color:var(--k)}
+.hz{background:linear-gradient(90deg,var(--k) 0 50%,var(--w) 50%)}
+.ph{border:16px solid #20262f;border-radius:76px;overflow:hidden;box-shadow:14px 14px 0 #00000030}
+.card{border-radius:30px;background:#fff;color:var(--k);border:8px solid var(--k);box-shadow:14px 14px 0 #00000026}
+.real{overflow:hidden;background:#fdfdfd}.real img{display:block;width:100%}
+.st{font-size:46px;background:var(--o);color:#fff;padding:8px 40px 12px;border-radius:16px}
+.mk{position:absolute;border:9px solid #e0201b;border-radius:18px}
+#cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:50}
+#cap span{display:inline-block;background:#20262f;color:#fff;font-size:50px;line-height:1.25;padding:8px 40px 12px;border-radius:18px;border-left:18px solid var(--y)}
+#cap b,#cap i{display:block;font-style:normal}#cap i{font-size:38px;line-height:1.25;font-weight:800;color:#ffd976}
+#wipe,#wipe2{position:absolute;top:0;height:100%;width:130%;left:-160%;transform:skewX(-14deg);z-index:40}#wipe{background:var(--o)}#wipe2{background:var(--y)}
+#bar{position:absolute;left:0;top:0;height:12px;background:var(--y);z-index:60;width:0}
