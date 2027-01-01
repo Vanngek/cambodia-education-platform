@@ -10,7 +10,7 @@ const css=`*{box-sizing:border-box;margin:0}body{font-family:"Noto Sans Khmer","
 .tl{position:absolute;left:170px;right:170px;bottom:70px;display:flex;justify-content:space-between;align-items:center}.tl:before{content:"";position:absolute;left:0;right:0;height:8px;background:#c4d3de}.tl i{position:relative;width:34px;height:34px;border-radius:50%;background:#c4d3de}.tl .on{background:#12855a}.tl .now{width:58px;height:58px;background:#e0393e}
 .me{position:absolute;right:70px;bottom:0;height:900px}`;
 const html=`<html lang="km"><meta charset="utf-8"><style>@page{size:1080px 1500px;margin:0}${css}
-.pg{width:1080px;height:1500px;page-break-after:always;background:#fff;overflow:hidden;display:flex;flex-direction:column}.box{width:1080px;height:608px;overflow:hidden;flex:none}.box .sl{transform:scale(.5625);transform-origin:0 0}
+.pg{width:1080px;height:1500px;page-break-after:always;background:#fff;overflow:hidden;display:flex;flex-direction:column}.box{width:1080px;height:608px;overflow:hidden;flex:none}.box .sl{zoom:.5625}
 .h{padding:56px 64px 0;font-size:46px;font-weight:700;color:#0b4ea2;font-family:"Noto Sans CJK JP"}.h b{color:#43525d;font-size:36px;font-weight:500;margin-right:28px}
 .tk{padding:56px 64px;font-family:"Noto Sans CJK JP";display:flex;flex-direction:column;gap:56px}.tk p{font-size:53px;word-break:auto-phrase;font-weight:700;line-height:1.45;color:#10181d}</style>
 ${P.map((p,i)=>`<div class="pg"><div class="box">${slide(p)}</div><div class="h"><b>${i+1} / ${P.length}</b>${p.t}</div><div class="tk">${p.talk.map(x=>`<p>${x}</p>`).join('')}</div></div>`).join('')}</html>`;
