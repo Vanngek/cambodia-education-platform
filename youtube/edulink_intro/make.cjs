@@ -11,10 +11,10 @@ const css=`*{box-sizing:border-box;margin:0}body{font-family:"Noto Sans Khmer","
 .me{position:absolute;right:70px;bottom:0;height:900px}`;
 const html=`<html lang="km"><meta charset="utf-8"><style>@page{size:1080px 1500px;margin:0}${css}
 .pg{width:1080px;height:1500px;page-break-after:always;background:#fff;overflow:hidden;display:flex;flex-direction:column}.box{width:1080px;height:608px;overflow:hidden;flex:none}.box .sl{zoom:.5625}
-.h{padding:56px 64px 0;font-size:46px;font-weight:700;color:#0b4ea2;font-family:"Noto Sans CJK JP"}.h b{color:#43525d;font-size:36px;font-weight:500;margin-right:28px}
-.tk{padding:56px 64px;font-family:"Noto Sans CJK JP";display:flex;flex-direction:column;gap:56px}.tk p{font-size:53px;word-break:auto-phrase;font-weight:700;line-height:1.45;color:#10181d}</style>
+.h{padding:56px 64px 0;font-size:46px;font-weight:700;color:#0b4ea2;font-family:"Noto Sans Khmer","Noto Sans CJK JP"}.h b{color:#43525d;font-size:36px;font-weight:500;margin-right:28px}
+.tk{padding:56px 64px;font-family:"Noto Sans Khmer","Noto Sans CJK JP";display:flex;flex-direction:column;gap:40px}.tk p{font-size:53px;word-break:auto-phrase;font-weight:700;line-height:1.7;color:#10181d}</style>
 ${P.map((p,i)=>`<div class="pg"><div class="box">${slide(p)}</div><div class="h"><b>${i+1} / ${P.length}</b>${p.t}</div><div class="tk">${p.talk.map(x=>`<p>${x}</p>`).join('')}</div></div>`).join('')}</html>`;
 (async()=>{fs.writeFileSync(S+'/p.html',html);const b=await chromium.launch(),g=await b.newPage({viewport:{width:1080,height:1920}});await g.goto('file://'+S+'/p.html');await g.evaluate(()=>document.fonts.ready);
 console.log(await g.evaluate(()=>[...document.querySelectorAll('.pg')].flatMap((p,i)=>[p.scrollHeight>1501&&i+1+' OVER',...[...p.querySelectorAll('.k,.s,.lb span')].map(e=>{const R=document.createRange();R.selectNodeContents(e);const w=R.getBoundingClientRect().width,h=R.getClientRects().length;return (w>e.getBoundingClientRect().width||e.offsetHeight>160)&&i+1+' WIDE '+e.textContent})]).filter(Boolean).join('\n')||'fit ok'));
-await g.pdf({path:S+'/EduLink_自己紹介_録画メモ.pdf',width:'1080px',height:'1500px',printBackground:true});
+await g.pdf({path:S+'/EduLink_自己紹介_録画メモ_クメール語.pdf',width:'1080px',height:'1500px',printBackground:true});
 const h=await b.newPage({viewport:{width:1920,height:1080}});await h.setContent(`<html lang="km"><style>${css}</style>${P.map(slide).join('')}</html>`);await h.evaluate(()=>document.fonts.ready);const e=await h.$$('.sl');for(let i=0;i<e.length;i++)await e[i].screenshot({path:S+`/s${String(i+1).padStart(2,0)}.png`});await b.close()})()
