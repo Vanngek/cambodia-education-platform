@@ -3,7 +3,7 @@
 import sys,json,os,glob,subprocess,cv2,numpy as np
 from multiprocessing import Pool
 from PIL import Image
-C,O,ST,MD,OUT=json.load(open(sys.argv[1])),*sys.argv[2:6];J=json.load(open(O+"/tl.json"));IDX=json.load(open(ST+"/s.pptx.json"));META=json.load(open(ST+"/st.json"));cv2.setNumThreads(1)
+C,O,ST,MD,OUT=json.load(open(sys.argv[1])),*sys.argv[2:6];O=os.path.abspath(O);J=json.load(open(O+"/tl.json"));IDX=json.load(open(ST+"/s.pptx.json"));META=json.load(open(ST+"/st.json"));cv2.setNumThreads(1)
 NP=len(str(len(IDX)));FP=25;PX,PY,PW,PH=1526,414,368,640      # 右の顔のわく
 def t2(p,t):
     L=[s for s in J["tl"] if s[0]==p]
