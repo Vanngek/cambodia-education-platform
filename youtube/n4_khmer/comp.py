@@ -82,6 +82,8 @@ def bgim():
 BG=bgim();HIDE=[]
 for n,a,b in C.get("think",[]):HIDE.append([tpad(n,a),tpad(n,a)+b])
 for n,a,x,b in C.get("hide",[]):HIDE.append([tpad(n,a)+x,tpad(n,a)+b])
+for n in C.get("noface",[]):                                 # 声だけを使うビデオ：顔の代わりに、ひよこ
+    q=[s for s in J["tl"] if s[0]==n];HIDE.append([q[0][3],q[-1][4]])
 JP=[q[3] for p,q in zip(J["tl"],J["tl"][1:]) if p[0]==q[0] and abs(q[1]-p[2])>.12]
 def getface(k):
     f=cv2.imread(f"{O}/face/{k:05d}.jpg");t=k/FP
@@ -113,7 +115,7 @@ if __name__=="__main__":
         L=[float(z) for z in v.split(",")] if v else [min(e[0]+.9,T-.1) for e in EV if e[0]>=0]
         for z in L:cv2.imwrite(f"{O}/shots/{int(z*100):06d}.jpg",cv2.resize(frame(int(z*25)),(960,540),interpolation=cv2.INTER_AREA))
         sys.exit()
-    N=min(int(J["total"]*25),len(glob.glob(O+"/face/*.jpg")))
+    N=int(J["total"]*25);N=N if C.get("noface") else min(N,len(glob.glob(O+"/face/*.jpg")))
     with Pool(4) as P:fs=P.map(part,[(i,range(N*i//4,N*(i+1)//4)) for i in range(4)],1)
     open(O+"/parts.txt","w").write("\n".join(f"file '{f}'" for f in fs));SR=48000;L=int(N/25*SR);x=np.zeros(L+SR,np.float32);t=np.arange(int(.16*SR))/SR
     pop=(np.sin(2*np.pi*(520*t+900*t*t))*np.exp(-t*34)*.05).astype(np.float32);tt=np.arange(int(.12*SR))/SR;tick=(np.sin(2*np.pi*1150*tt)*np.exp(-tt*45)*.09).astype(np.float32);dt=np.arange(int(.7*SR))/SR

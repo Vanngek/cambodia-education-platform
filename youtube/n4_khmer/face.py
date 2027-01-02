@@ -43,5 +43,5 @@ def reuse(old):                                              # 前の作業フ�
 if __name__=="__main__":
     if os.environ.get("OLD"):os.makedirs(O+"/face",exist_ok=True);reuse(os.environ["OLD"])
     os.makedirs(O+"/face",exist_ok=True);N=int(J["total"]*FPS);a,b=(int(float(v)*FPS) for v in sys.argv[5].split("-")) if len(sys.argv)>5 else (0,N);b=min(b,N);n=12
-    L=[k for k in range(a,b) if not os.path.exists(f"{O}/face/{k:05d}.jpg")];n=min(24,max(4,len(L)//60))
+    L=[k for k in range(a,b) if not os.path.exists(f"{O}/face/{k:05d}.jpg") and src(k/FPS)[0] not in C.get("noface",[])];n=min(24,max(4,len(L)//60))
     Pool(4).map(work,[L[len(L)*i//n:len(L)*(i+1)//n] for i in range(n)],1);print(N)
