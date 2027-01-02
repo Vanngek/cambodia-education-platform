@@ -13,9 +13,15 @@ def load(p):
         if sp[i] and j-i<12:sp[i:j]=False
         i=j
     return x,sp
+def wait(p,a,b,D):                          # だまっている a〜b を D 秒にする。長い時は a から使い、短い時は 絵を止めずに 行ったり来たり
+    global T
+    N=int(round((T+D)*SR))-int(round(T*SR));out.append(np.zeros(N,np.float32));u,d,left=a,1,D
+    while left>1e-6:
+        e=min(left,(b-a));v=u+d*e;tl.append([p,u,v,T,T+e]);T+=e;left-=e;u,d=v,-d
+HOLD=C.get("hold",[])                       # [ビデオ, だまっている所の中の秒, 長さ]：ここだけ、間を長くする
 for p,a,b,pad,*raw in C["clips"]:
-    if raw:                                 # 見る人が声に出す時間：本当の「だまっている所」を、そのまま使う
-        N=int(round((T+b-a)*SR))-int(round(T*SR));tl.append([p,a,b,T,T+b-a]);out.append(np.zeros(N,np.float32));T+=b-a
+    if raw:                                 # 見る人が声に出す時間：本当の「だまっている所」を、そのまま使う（raw の次の数＝長さ。たりない分は行ったり来たり）
+        wait(p,a,b,raw[1] if len(raw)>1 else b-a)
         if pad:N=int(round((T+pad)*SR))-int(round(T*SR));tl.append([p,b-.02,b,T,T+pad]);out.append(np.zeros(N,np.float32));T+=pad  # たりない分は、最後の絵で待つ
         continue
     if p not in X:X[p]=load(p)
@@ -35,7 +41,8 @@ for p,a,b,pad,*raw in C["clips"]:
             if q:s[0]+=.07;m[q-1][1]=s[0]
             if q<len(m)-1:s[1]-=.07;m[q+1][0]=s[1]
     for s in m:
-        L=s[1]-s[0]
+        L=s[1]-s[0];hd=[q[2] for q in HOLD if q[0]==p and not s[2] and s[0]<=q[1]<=s[1]]
+        if hd and hd[0]<L:k=hd[0]/2;wait(p,s[0],s[0]+k,k);wait(p,s[1]-k,s[1],k);continue
         if s[2]:
             y=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af",f"atempo={SP}","-f","f32le","-"],input=x[int(s[0]*SR):int(s[1]*SR)].tobytes(),capture_output=True).stdout,np.float32).copy();d=L/SP
             N=int(round((T+d)*SR))-int(round(T*SR));y=np.pad(y[:N],(0,max(0,N-len(y))));e=min(480,len(y)//4);w=np.linspace(0,1,e);y[:e]*=w;y[-e:]*=w[::-1]

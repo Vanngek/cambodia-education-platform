@@ -81,7 +81,29 @@ for h,dy in((g(q,"意味（日本語）"),274),(k,275)):gmove(h,0,dy)
 card(134,125,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","វេយ្យាករណ៍ដែលប្រើ 辞書形 មាន ៣៖ ように する・ように なる・ために","辞書")
 card(265,125,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","វេយ្យាករណ៍ដែលប្រើ 普通形 មាន ៤៖ そうだ・らしい・みたいだ・はずだ","普通")
 drop(q,"作り方")
-reg(q,38,[(0,0,"辞書"),(1,0,"普通"),(2,0,"意味（日本語）"),(2,300,"意味（クメール語）")])
+def tx(x,y,w,h,s_,pt,col,name,src=None,mid=False):           # 文字だけの箱
+    e=copy.deepcopy((src or c[2])._element);q.shapes._spTree.append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=q.shapes[-1];v.name=name;v.left,v.top,v.width,v.height=Pt(x),Pt(y),Pt(w),Pt(h);txt(v,(s_,col) if col else s_);size(v,pt)
+    if mid:v.text_frame.paragraphs[0].alignment=2
+    return v
+d1,d2=g(q,"辞書"),g(q,"普通");kn=list(d1.shapes)[3];bd=list(d1.shapes)[2]
+tx(450,97,275,24,"（じしょけいと ふつうけいの ちがい）",14,None,"題のかな",kn)
+for d,y,t in((d1,134,"じしょけい"),(d2,265,"ふつうけい")):
+    e=copy.deepcopy(kn._element);list(d.shapes)[0]._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(d.shapes)[-1];v.left,v.top,v.width,v.height=Pt(46),Pt(y+46),Pt(110),Pt(18);txt(v,t);size(v,13);v.text_frame.paragraphs[0].alignment=2
+W_=[]
+for z,(w_,k_,x) in enumerate((("食べる","たべる",172),("・寝る","　・ねる",244),("・歩く","　・あるく",316))):
+    a_=tx(x,142,90,30,w_,24,None,f"語{z}",bd);b_=tx(x+(1 if z==0 else 12),175,90,16,k_.replace("　・",""),12,None,f"かな{z}",kn);W_.append((f"語{z}",f"かな{z}"))
+for h in(bd,kn):h._element.getparent().remove(h._element)
+UL=json.loads(open(os.path.dirname(os.path.abspath(__file__))+"/lines_38.json").read()) if os.path.exists(os.path.dirname(os.path.abspath(__file__))+"/lines_38.json") else []
+from pptx.enum.shapes import MSO_SHAPE
+for z,(x,y,w) in enumerate(UL):                              # 話に合わせて引く赤い線
+    v=q.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,Pt(x),Pt(y),Pt(w),Pt(3));v.fill.solid();v.fill.fore_color.rgb=RGBColor.from_string("E11D2E");v.line.fill.background();v.shadow.inherit=False;v.name=f"線{z}";nid[0]+=1;v._element.nvSpPr.cNvPr.set("id",str(nid[0]))
+od=[(0,0,"辞書")]+[(1+z,0,n) for z in range(3) for n in W_[z]]+[(4+z,0,f"線{z}") for z in range(3)]+[(7,0,"普通")]+[(8+z,0,f"線{3+z}") for z in range(10)]+[(18,0,"意味（日本語）"),(18,300,"意味（クメール語）")]
+reg(q,38,[o for o in od if UL or not o[2].startswith("線")])
+# 32：「貯金」の字とふりがな（声で言うところ）
+q=S[31];k=put(q,g(q,"ことば"),448,338,None,None,"ことば2");b=list(k.shapes);b[1]._element.getparent().remove(b[1]._element)
+for h,(x,y,w,t) in zip((b[0],b[2],b[3]),((448,458,284,64),(464,462,254,32),(464,492,254,28))):h.left,h.top,h.width,h.height=Pt(x),Pt(y),Pt(w),Pt(t)
+r=b[2].text_frame.paragraphs[0].runs;r[0].text="貯金  ";r[1].text="ちょきん";[x._r.getparent().remove(x._r) for x in r[2:]];r[0].font.size=Pt(24);r[1].font.size=Pt(16);size(b[3],18);flat(k)
+if "32" in m:m["32"]["ev"]+=[[0,1200,"entr",k.shape_id,53],[2,0,"exit",k.shape_id,10]];m["32"]["sh"][str(k.shape_id)]=["ことば2",896.0,916.0,568.0,128.0]
 # 39：〜ようにする に「ない形」の行を足す。 40：可能形の例
 def row(q,src,y,ws,xs,texts,names,pt,h=46,kana=14):          # 語 ＋ 形 → 結果 の1行
     for o,x,w,t,nm in zip(src,xs,ws,texts,names):

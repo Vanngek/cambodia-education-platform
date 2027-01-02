@@ -91,6 +91,7 @@ def getface(k):
         if 0<=t-a<.16 and int(np.ceil(a*FP))>0:
             g=cv2.imread(f"{O}/face/{int(np.ceil(a*FP))-1:05d}.jpg");e=ease((t-a+.04)/.2);return f if g is None else cv2.addWeighted(f,e,g,1-e,0)
     return f
+def line(n,ids):return all(META[str(n)]["sh"].get(str(q),[""])[0].startswith("線") for q in ids)
 def frame(k):
     t=k/FP;face=getface(k);im,q,u,n,ids,new=slide(t,face)
     if u<1 and q:
@@ -100,7 +101,8 @@ def frame(k):
             if pn in WIDE:pv=wide(pv,face,pn,t)
             if n in WIDE:im=wide(im,face,n,t)
             return cv2.addWeighted(im,e,pv,1-e,0)
-        if ids:
+        if ids and line(n,ids):x0,y0,x1,y1=box(n,ids);o=pv.copy();w=int((x1-x0)*e);o[y0:y1,x0:x0+w]=im[y0:y1,x0:x0+w];im=o      # 線は、左から右へ引く
+        elif ids:
             x0,y0,x1,y1=box(n,ids);d=int(round((1-e)*22));o=pv.copy();h=y1-y0-d;s=im[y0:y0+h,x0:x1]
             o[y0+d:y1,x0:x1]=cv2.addWeighted(s,e,pv[y0+d:y1,x0:x1],1-e,0);im2=cv2.addWeighted(im,e,pv,1-e,0);im2[y0:y1,x0:x1]=o[y0:y1,x0:x1];im=im2
         else:im=cv2.addWeighted(im,e,pv,1-e,0)
@@ -121,7 +123,7 @@ if __name__=="__main__":
     pop=(np.sin(2*np.pi*(520*t+900*t*t))*np.exp(-t*34)*.05).astype(np.float32);tt=np.arange(int(.12*SR))/SR;tick=(np.sin(2*np.pi*1150*tt)*np.exp(-tt*45)*.09).astype(np.float32);dt=np.arange(int(.7*SR))/SR
     ding=((np.sin(2*np.pi*988*dt)*(dt<.14)+np.sin(2*np.pi*1319*dt)*(dt>=.14))*np.exp(-np.where(dt<.14,dt,dt-.14)*7)*.10).astype(np.float32)
     for T,i,ids,new in EV:
-        if T<0 or new or not ids:continue
+        if T<0 or new or not ids or line(IDX[i][0],ids):continue
         nm=[META[str(IDX[i][0])]["sh"][str(q)][0] for q in ids if str(q) in META[str(IDX[i][0])]["sh"]];s=ding if any(a.startswith("正解") for a in nm) else tick if any(a.startswith("カウント") or a=="時間です" for a in nm) else pop
         if nm and all(a.startswith("うすくする") or "問題" in a for a in nm):continue
         j=int(T*SR);x[j:j+len(s)]+=s[:max(0,len(x)-j)]
