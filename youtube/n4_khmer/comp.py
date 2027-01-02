@@ -46,7 +46,7 @@ def box(n,ids):
 CX=json.load(open(O+"/cx.json")) if os.path.exists(O+"/cx.json") else None
 def shift(t,fw,W):                                           # 顔の中心を、わくの54%の所に
     if not CX:return max(0,(fw-W)//2)
-    q=min(len(CX)-1,t*5);a=int(q);c=CX[a]+(CX[min(a+1,len(CX)-1)]-CX[a])*(q-a);return int(round(min(max(0,c*fw/504-.54*W),fw-W)))
+    q=min(len(CX)-1,t*5);a=int(q);c=CX[a]+(CX[min(a+1,len(CX)-1)]-CX[a])*(q-a);return int(round(min(max(0,c*fw/504-C.get("cx",.54)*W),fw-W)))
 ease=lambda u:(lambda v:v*v*(3-2*v))(min(1,max(0,u)))
 RM=np.zeros((PH*2,PW*2),np.uint8);r=52
 cv2.rectangle(RM,(r,0),(PW*2-r,PH*2),255,-1);cv2.rectangle(RM,(0,r),(PW*2,PH*2-r),255,-1)
