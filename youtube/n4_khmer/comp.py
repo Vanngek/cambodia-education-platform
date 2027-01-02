@@ -122,9 +122,11 @@ if __name__=="__main__":
     open(O+"/parts.txt","w").write("\n".join(f"file '{f}'" for f in fs));SR=48000;L=int(N/25*SR);x=np.zeros(L+SR,np.float32);t=np.arange(int(.16*SR))/SR
     pop=(np.sin(2*np.pi*(520*t+900*t*t))*np.exp(-t*34)*.05).astype(np.float32);tt=np.arange(int(.12*SR))/SR;tick=(np.sin(2*np.pi*1150*tt)*np.exp(-tt*45)*.09).astype(np.float32);dt=np.arange(int(.7*SR))/SR
     ding=((np.sin(2*np.pi*988*dt)*(dt<.14)+np.sin(2*np.pi*1319*dt)*(dt>=.14))*np.exp(-np.where(dt<.14,dt,dt-.14)*7)*.10).astype(np.float32)
+    f_=lambda a,b_,d,k:(lambda u:np.sin(2*np.pi*np.cumsum(a+(b_-a)*(1-np.exp(-u*40)))/SR)*np.exp(-u*k))(np.arange(int(d*SR))/SR)   # ポコーン
+    poko=np.zeros(int(.75*SR),np.float32);v=f_(330,520,.12,30);poko[:len(v)]+=.16*v;v=f_(560,880,.6,7);j=int(.11*SR);poko[j:j+len(v)]+=.15*v
     for T,i,ids,new in EV:
         if T<0 or new or not ids or line(IDX[i][0],ids):continue
-        nm=[META[str(IDX[i][0])]["sh"][str(q)][0] for q in ids if str(q) in META[str(IDX[i][0])]["sh"]];s=ding if any(a.startswith("正解") for a in nm) else tick if any(a.startswith("カウント") or a=="時間です" for a in nm) else pop
+        nm=[META[str(IDX[i][0])]["sh"][str(q)][0] for q in ids if str(q) in META[str(IDX[i][0])]["sh"]];s=poko if any(a.startswith("お知らせ") for a in nm) else ding if any(a.startswith("正解") for a in nm) else tick if any(a.startswith("カウント") or a=="時間です" for a in nm) else pop
         if nm and all(a.startswith("うすくする") or "問題" in a for a in nm):continue
         j=int(T*SR);x[j:j+len(s)]+=s[:max(0,len(x)-j)]
     x[:L].tofile(O+"/pop.f32")

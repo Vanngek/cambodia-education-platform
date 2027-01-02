@@ -104,6 +104,16 @@ q=S[31];k=put(q,g(q,"ことば"),448,338,None,None,"ことば2");b=list(k.shapes
 for h,(x,y,w,t) in zip((b[0],b[2],b[3]),((448,458,284,64),(464,462,254,32),(464,492,254,28))):h.left,h.top,h.width,h.height=Pt(x),Pt(y),Pt(w),Pt(t)
 r=b[2].text_frame.paragraphs[0].runs;r[0].text="貯金  ";r[1].text="ちょきん";[x._r.getparent().remove(x._r) for x in r[2:]];r[0].font.size=Pt(24);r[1].font.size=Pt(16);size(b[3],18);flat(k)
 if "32" in m:m["32"]["ev"]+=[[0,1200,"entr",k.shape_id,53],[2,0,"exit",k.shape_id,10]];m["32"]["sh"][str(k.shape_id)]=["ことば2",896.0,916.0,568.0,128.0]
+# 18：普通形が はじめて 出る所の お知らせ（大きい文字）
+q=S[17];k=put(q,g(S[31],"ことば"),448,338,None,None,"お知らせ");b=list(k.shapes);b[1]._element.getparent().remove(b[1]._element);tb,kb=b[2],b[3]
+kz=list(next(h for h in S[26].shapes if h.name=="意味（クメール語）").shapes)[2]._element;e=copy.deepcopy(kz);tb._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));kb._element.getparent().remove(kb._element);kb=list(k.shapes)[-1]
+T_=[tb]+[None]*3
+for z in(1,2,3):e=copy.deepcopy(tb._element);tb._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));T_[z]=list(k.shapes)[-1]
+K_="6B6690";N_="1F1750"
+for h,y,ht,pt,parts in((T_[0],318,40,32,[("普通形と 辞書形の 違いは、",N_)]),(T_[1],357,18,14,[("ふつうけいと じしょけいの ちがいは、",K_)]),(T_[2],379,40,32,[("最後に",R_),(" 説明します！",N_)]),(T_[3],418,18,14,[("さいごに せつめいします！",K_)]),(kb,447,44,19,[("ភាពខុសគ្នារវាង 普通形 និង 辞書形 ខ្ញុំនឹងពន្យល់នៅចុងវីដេអូ។","6A2FC3")])):
+    h.left,h.top,h.width,h.height=Pt(56),Pt(y),Pt(652),Pt(ht);txt(h,*parts);size(h,pt);h.text_frame.paragraphs[0].alignment=2
+b[0].left,b[0].top,b[0].width,b[0].height=Pt(46),Pt(312),Pt(672),Pt(188);flat(k)
+if "18" in m:m["18"]["ev"]+=[[7,0,"entr",k.shape_id,53],[8,0,"exit",k.shape_id,10]];m["18"]["sh"][str(k.shape_id)]=["お知らせ",92.0,624.0,1344.0,376.0]
 # 39：〜ようにする に「ない形」の行を足す。 40：可能形の例
 def row(q,src,y,ws,xs,texts,names,pt,h=46,kana=14):          # 語 ＋ 形 → 結果 の1行
     for o,x,w,t,nm in zip(src,xs,ws,texts,names):
