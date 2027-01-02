@@ -17,7 +17,8 @@ for p,a,b,pad,*raw in C["clips"]:
     if raw:                                 # 見る人が声に出す時間：本当の「だまっている所」を、そのまま使う
         N=int(round((T+b-a)*SR))-int(round(T*SR));tl.append([p,a,b,T,T+b-a]);out.append(np.zeros(N,np.float32));T+=b-a;continue
     if p not in X:X[p]=load(p)
-    x,sp=X[p];i0,i1=int(a*100),min(int(b*100),len(sp));segs=[];k=i0
+    x,sp=X[p];i0,i1=int(a*100),min(int(b*100),len(sp));on=np.where(sp[i0:i1])[0];i0,i1=max(i0,i0+on[0]-8),min(i1,i0+on[-1]+10);b=i1/100  # 話の前後の、手を伸ばす動きを入れない
+    segs=[];k=i0
     while k<i1:
         j=k
         while j<i1 and sp[j]==sp[k]:j+=1
@@ -37,7 +38,10 @@ for p,a,b,pad,*raw in C["clips"]:
             y=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af",f"atempo={SP}","-f","f32le","-"],input=x[int(s[0]*SR):int(s[1]*SR)].tobytes(),capture_output=True).stdout,np.float32).copy();d=L/SP
             N=int(round((T+d)*SR))-int(round(T*SR));y=np.pad(y[:N],(0,max(0,N-len(y))));e=min(480,len(y)//4);w=np.linspace(0,1,e);y[:e]*=w;y[-e:]*=w[::-1]
         else:d=min(GAP,L/SP);y=np.zeros(int(round((T+d)*SR))-int(round(T*SR)),np.float32)
-        tl.append([p,s[0],s[1],T,T+d]);out.append(y);T+=d
-    N=int(round((T+pad)*SR))-int(round(T*SR));tl.append([p,b,b+min(pad,.3),T,T+pad]);out.append(np.zeros(N,np.float32));T+=pad
+        if s[2] or L/SP<=d+.001:tl.append([p,s[0],s[1],T,T+d])
+        else:                                                # 顔を早送りにしない：だまっている所の まん中を切る
+            k=d*SP/2;tl.append([p,s[0],s[0]+k,T,T+d/2]);tl.append([p,s[1]-k,s[1],T+d/2,T+d])
+        out.append(y);T+=d
+    N=int(round((T+pad)*SR))-int(round(T*SR));tl.append([p,b-.02,b,T,T+pad]);out.append(np.zeros(N,np.float32));T+=pad
 z=np.concatenate(out);w=wave.open(O+"/voice.wav","wb");w.setparams((1,2,SR,0,"NONE",""));w.writeframes((np.clip(z,-1,1)*32767).astype(np.int16).tobytes())
 json.dump({"tl":tl,"total":T},open(O+"/tl.json","w"));print("合計",round(T,1))

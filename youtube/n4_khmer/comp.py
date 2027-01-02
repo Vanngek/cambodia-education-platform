@@ -10,6 +10,8 @@ def t2(p,t):
     for _,a,b,A,B in L:
         if t<=b:return A+max(0,t-a)*(B-A)/max(b-a,1e-6)
     return L[-1][4]
+def tpad(p,t):                                               # クイズの5秒の間の、はじまり
+    return min((s for s in J["tl"] if s[0]==p and s[4]-s[3]>3),key=lambda s:abs(s[2]-t))[3]
 EV=[]                                                        # [時間, 状態の番号, 新しい部品]
 for c in C["cues"]:
     p,t,n,ck=c[:4];T=t2(p,t);only=c[4] if len(c)>4 else None
@@ -17,7 +19,7 @@ for c in C["cues"]:
         if sn==n and k==ck and only in(None,d):EV.append([T+(0 if only is not None else d/1000),i,[x[0] for x in ch if x[1]=="entr"],ck<0])
 for p,t,n in C.get("count",[]):                                 # 5秒のカウント
     for i,(sn,k,d,ch) in enumerate(IDX):
-        if sn==n and k==1 and d>0:EV.append([t2(p,t)+(d-200)/1000,i,[x[0] for x in ch if x[1]=="entr"],False])
+        if sn==n and k==1 and d>0:EV.append([tpad(p,t)+(d-200)/1000,i,[x[0] for x in ch if x[1]=="entr"],False])
 EV.sort(key=lambda e:e[0]);EV[0][0]=-1
 IM={}
 def page(i):
@@ -69,9 +71,16 @@ def wide(im,face,n,t):                                       # スライド1・2
 def bgim():
     a=page(0);c=cv2.resize(a[:,:20].mean(1,keepdims=True).astype(np.uint8),(1920,1080));return c
 BG=bgim();HIDE=[]
-for n,a,b in C.get("think",[]):HIDE.append([t2(n,a),t2(n,a)+b])
+for n,a,b in C.get("think",[]):HIDE.append([tpad(n,a),tpad(n,a)+b])
+JP=[q[3] for p,q in zip(J["tl"],J["tl"][1:]) if p[0]==q[0] and abs(q[1]-p[2])>.12]
+def getface(k):
+    f=cv2.imread(f"{O}/face/{k:05d}.jpg");t=k/FP
+    for a in JP:
+        if 0<=t-a<.16 and int(np.ceil(a*FP))>0:
+            g=cv2.imread(f"{O}/face/{int(np.ceil(a*FP))-1:05d}.jpg");e=ease((t-a+.04)/.2);return f if g is None else cv2.addWeighted(f,e,g,1-e,0)
+    return f
 def frame(k):
-    t=k/FP;face=cv2.imread(f"{O}/face/{k:05d}.jpg");im,q,u,n,ids,new=slide(t,face)
+    t=k/FP;face=getface(k);im,q,u,n,ids,new=slide(t,face)
     if u<1 and q:
         e=ease(u);pv=None if new else slide(EV[q][0]-.001,face)[0]
         if new:

@@ -27,6 +27,21 @@ def work(c):
         sm=cv2.resize(im,(W//8,H//8),interpolation=cv2.INTER_AREA);q=np.clip(1-cv2.resize(m,(W//8,H//8))*1.3,.002,1)[...,None]
         bg=cv2.GaussianBlur(sm*q,(0,0),3.5)/cv2.GaussianBlur(q,(0,0),3.5)[...,None];bg=cv2.resize(bg.astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC)
         cv2.imwrite(f"{O}/face/{k:05d}.jpg",np.clip(im*A+bg*(1-A),0,255).astype(np.uint8),[1,94])
+def reuse(old):                                              # 前の作業フォルダの、同じ時間の顔を使う
+    K=json.load(open(old+"/tl.json"))["tl"];D={};n=0
+    for p,a,b,A,B in K:
+        for k in range(int(np.ceil(A*FPS)),int(np.ceil(B*FPS-1e-9))):D.setdefault(p,[]).append((a+(k/FPS-A)*(b-a)/max(B-A,1e-6),k))
+    D={p:sorted(v) for p,v in D.items()};import bisect,shutil
+    for k in range(int(J["total"]*FPS)):
+        p,t=src(k/FPS)
+        if p not in D:continue
+        i=bisect.bisect(D[p],(t,0));c=min((D[p][j] for j in(i-1,i) if 0<=j<len(D[p])),key=lambda q:abs(q[0]-t));f=f"{old}/face/{c[1]:05d}.jpg"
+        if abs(c[0]-t)<=.014 and os.path.exists(f):
+            if not os.path.exists(f"{O}/face/{k:05d}.jpg"):os.link(f,f"{O}/face/{k:05d}.jpg")
+            n+=1
+    print("前の顔を使う",n,"/",int(J["total"]*FPS),flush=True)
 if __name__=="__main__":
+    if os.environ.get("OLD"):os.makedirs(O+"/face",exist_ok=True);reuse(os.environ["OLD"])
     os.makedirs(O+"/face",exist_ok=True);N=int(J["total"]*FPS);a,b=(int(float(v)*FPS) for v in sys.argv[5].split("-")) if len(sys.argv)>5 else (0,N);b=min(b,N);n=12
-    Pool(4).map(work,[range(a+(b-a)*i//n,a+(b-a)*(i+1)//n) for i in range(n)],1);print(N)
+    L=[k for k in range(a,b) if not os.path.exists(f"{O}/face/{k:05d}.jpg")];n=min(24,max(4,len(L)//60))
+    Pool(4).map(work,[L[len(L)*i//n:len(L)*(i+1)//n] for i in range(n)],1);print(N)

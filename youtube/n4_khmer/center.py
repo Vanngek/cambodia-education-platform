@@ -10,8 +10,7 @@ if __name__=="__main__":
     n=len(glob.glob(O+"/face/*.jpg"))
     with Pool(4) as P:v=np.array(P.map(c,range(0,n,5),40))
     i=np.arange(len(v));g=~np.isnan(v);v=np.interp(i,i[g],v[g]);v=np.array([np.median(v[max(0,j-6):j+7]) for j in i])
-    for j,t in enumerate(v):pass
     cut=json.load(open(O+"/tl.json"))["tl"];b=[0]+[int(q[3]*5) for p,q in zip(cut,cut[1:]) if p[0]!=q[0]]+[len(v)]
     for a,e in zip(b,b[1:]):                                 # ビデオごとに、なめらかにする
-        w=np.exp(-np.linspace(-2.5,2.5,31)**2/2);w/=w.sum();v[a:e]=np.convolve(np.pad(v[a:e],15,"edge"),w,"valid")
+        w=np.exp(-np.linspace(-2.5,2.5,101)**2/2);w/=w.sum();v[a:e]=np.convolve(np.pad(v[a:e],50,"reflect" if e-a>60 else "edge"),w,"valid")
     json.dump([round(float(x),1) for x in v],open(O+"/cx.json","w"));print(len(v),v.min().round(),v.max().round())
