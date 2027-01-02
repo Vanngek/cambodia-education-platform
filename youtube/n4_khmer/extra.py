@@ -1,9 +1,9 @@
-# extra.py <元のpptx> <出力pptx> <stage フォルダ> : 足すページ36〜38（同じデザイン）と、その動き（st.json に足す）
-import sys,json,copy
+# extra.py <元のpptx> <出力pptx> <stage フォルダ> : 足すページ36〜42（同じデザイン）と、その動き（st.json に足す）
+import os,sys,json,copy
 from pptx import Presentation
 from pptx.util import Pt
 from pptx.dml.color import RGBColor
-F,O,ST=sys.argv[1:4];p=Presentation(F);S=list(p.slides);m=json.load(open(ST+"/st.json"));nid=[500]
+F,O,ST=sys.argv[1:4];p=Presentation(F);S=list(p.slides);m=json.load(open(ST+"/st.json")) if os.path.exists(ST+"/st.json") else {};nid=[500]
 def dup(n):
     s=S[n-1];q=p.slides.add_slide(s.slide_layout)
     for h in list(q.shapes):h._element.getparent().remove(h._element)
@@ -77,8 +77,39 @@ def card(y,h,ja,kana,body,bodyk,km,use,name):
     for z,(s,yy,col) in enumerate(((km,y+62,"6A2FC3"),(use,y+92,"1F1750"))):
         e=copy.deepcopy(c[2]._element);b[0]._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(k.shapes)[-1];v.left,v.top,v.width,v.height=Pt(172),Pt(yy),Pt(548),Pt(30);txt(v,(s,col));size(v,18)
     flat(k)
-card(250,127,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","使い方：辞書形 ＋ ために","辞書")
-card(387,127,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","使い方：普通形 ＋ はずだ","普通")
+for h,dy in((g(q,"意味（日本語）"),276),(k,272)):gmove(h,0,dy)
+card(134,125,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","使い方：辞書形 ＋ ために","辞書")
+card(265,125,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","使い方：普通形 ＋ はずだ","普通")
 drop(q,"作り方")
 reg(q,38,[(0,0,"辞書"),(1,0,"普通"),(2,0,"意味（日本語）"),(2,300,"意味（クメール語）")])
+# 39：〜ようにする に「ない形」の行を足す。 40：可能形の例
+def row(q,src,y,ws,xs,texts,names,pt,h=46,kana=14):          # 語 ＋ 形 → 結果 の1行
+    for o,x,w,t,nm in zip(src,xs,ws,texts,names):
+        k=put(q,o,x,y,None,None,nm);c=list(k.shapes);setbox(k,(x,y,w,h),(x-14,y+h+2,w+28,18));txt(c[0],t[0]);size(c[0],pt)
+        if len(c)>1:txt(c[1],t[1]);size(c[1],kana)
+q=dup(9);old=list(q.shapes)[-5:]
+for y,sf,w1,k1,tag in((312,"","書く","かく","辞書形"),(414,"2","書かない","かかない","ない形")):
+    row(q,old,y,(138,34,170,34,278),(54,196,234,408,446),((w1,f"{k1}（{tag}）"),("＋",),("ように する",),("→",),(w1+" ように する",k1+" ように する")),[n+sf for n in("語","＋","形","→","結果")],26,52)
+for h in old:h._element.getparent().remove(h._element)
+reg(q,39,[(0,0,"意味（日本語）"),(1,0,"意味（クメール語）"),(2,0,"作り方"),(3,0,"語"),(3,700,"＋"),(3,1300,"形"),(4,0,"→"),(4,300,"結果"),(5,0,"語2"),(6,0,"＋2"),(6,500,"形2"),(7,0,"→2"),(7,300,"結果2")])
+q=dup(12);old=list(q.shapes)[-5:];a=g(q,"意味（日本語）");c=list(a.shapes);txt(c[-1],"可能形（かのうけい）の 例");txt(list(g(q,"意味（クメール語）").shapes)[2],"ទម្រង់ «អាច ~ បាន»")
+c=list(g(q,"作り方").shapes);txt(c[2],"可能形 ＋ ように なる");txt(c[3],"かのうけい ＋ ように なる")
+ord_=[(0,0,"意味（日本語）"),(0,300,"意味（クメール語）"),(1,0,"作り方")];kmt=list(next(h for h in S[26].shapes if h.name=="意味（クメール語）").shapes)[2]
+for i,(d,dk,f_,fk,km) in enumerate((("話す","はなす","話せる","はなせる","អាចនិយាយបាន"),("書く","かく","書ける","かける","អាចសរសេរបាន"),("食べる","たべる","食べられる","たべられる","អាចញ៉ាំបាន"),("する","する","できる","できる","អាចធ្វើបាន"))):
+    y=311+i*50;n0=len(list(q.shapes))
+    row(q,[old[0],old[3],old[2],old[3],old[4]],y,(84,26,126,26,232),(50,138,168,298,328),((d,dk),("→",),(f_,),("→",),(f_+" ように なる",fk+" ように なる")),[f"{n}{i}" for n in("語","→","可能形","→→","結果")],20,31,11)
+    e=copy.deepcopy(kmt._element);q.shapes._spTree.append(e);v=q.shapes[-1];nid[0]+=1;v._element.nvSpPr.cNvPr.set("id",str(nid[0]));v.name=f"訳{i}";v.left,v.top,v.width,v.height=Pt(566),Pt(y-1),Pt(164),Pt(32);txt(v,km);size(v,16)
+    ord_+=[(2+i,0,h.name) for h in list(q.shapes)[n0:]]
+for h in old:h._element.getparent().remove(h._element)
+reg(q,40,ord_)
+# 41・42：名詞 ＋ の の例を足す（声なし）
+def more(src,no,L):
+    q=dup(src);drop(q,"作り方",*[h.name for h in list(q.shapes)[-5:]]);a=list(g(q,"意味（日本語）").shapes);txt(a[1],"名詞の とき：もっと 例を 見ましょう");txt(a[2],"めいしの とき：もっと れいを みましょう")
+    b=list(g(q,"意味（クメール語）").shapes);txt(b[1],"例");txt(b[2],"ឧទាហរណ៍បន្ថែម (ប្រើជាមួយនាម)");e=next(h for h in S[27].shapes if h.name=="例文");od=[(0,0,"意味（日本語）"),(0,200,"意味（クメール語）")]
+    for i,(sent,kana,km) in enumerate(L):
+        y=250+i*88;k=put(q,e,32,y,None,None,f"例{i}");c=list(k.shapes);setbox(k,(32,y,700,82),(50,y+2,670,34),(51,y+35,670,16));txt(c[1],*[(t,R_ if j==red else "1F1750") for j,t in enumerate(sent) for red in [next(z for z,u in enumerate(sent) if "の " in u and ("はず" in u or "ために" in u))]]);size(c[1],24);txt(c[2],kana);size(c[2],12)
+        t=copy.deepcopy(kmt._element);c[0]._element.getparent().append(t);nid[0]+=1;t.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(k.shapes)[-1];v.left,v.top,v.width,v.height=Pt(50),Pt(y+50),Pt(670),Pt(29);txt(v,km);size(v,17);flat(k);od.append((1+i,0,f"例{i}"))
+    reg(q,no,od)
+more(27,41,[(["あの 人は ","先生の はずです","。"],"あの ひとは せんせいの はずです。","អ្នកនោះ ប្រាកដជាគ្រូ។"),(["試験は ","明日の はずです","。"],"しけんは あしたの はずです。","ការប្រឡង ប្រាកដជាថ្ងៃស្អែក។"),(["電車は ","9時の はずです","。"],"でんしゃは くじの はずです。","រថភ្លើង ប្រាកដជាម៉ោង ៩។")])
+more(30,42,[(["健康の ために","、毎朝 歩いて います。"],"けんこうの ために、まいあさ あるいて います。","ខ្ញុំដើររាល់ព្រឹក ដើម្បីសុខភាព។"),(["家族の ために","、日本で 働いて います。"],"かぞくの ために、にほんで はたらいて います。","ខ្ញុំធ្វើការនៅជប៉ុន ដើម្បីគ្រួសារ។"),(["仕事の ために","、日本語を 勉強して います。"],"しごとの ために、にほんごを べんきょうして います。","ខ្ញុំរៀនភាសាជប៉ុន ដើម្បីការងារ។")])
 p.save(O);json.dump(m,open(ST+"/st.json","w"),ensure_ascii=False);print("ページ",len(p.slides))
