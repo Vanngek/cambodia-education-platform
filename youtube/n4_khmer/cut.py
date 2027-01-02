@@ -3,8 +3,16 @@
 import sys,json,subprocess,wave,numpy as np
 R,C,O=sys.argv[1],json.load(open(sys.argv[2])),sys.argv[3];SP=C["speed"];GAP=C["gap"];SR=48000;tl=[];out=[];T=0;X={}
 def load(p):
-    x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"{R}/p{p}.wav","-af","highpass=f=75,afftdn=nr=14:nf=-42","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32)
-    h=SR//100;r=np.array([np.sqrt((x[k:k+h]**2).mean()) for k in range(0,len(x)-h,h)]);r=20*np.log10(np.convolve(r,np.ones(5)/5,"same")+1e-6);return x,r>np.percentile(r,60)-16
+    # dn/ = DeepFilterNet（deep-filter -D）で外の車・バイクの音を消した声。きれいな声なので、だまっている所が正しく分かる
+    x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"{R}/../dn/v{p}.wav","-af","highpass=f=75","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32)
+    h=SR//100;r=np.array([np.sqrt((x[k:k+h]**2).mean()) for k in range(0,len(x)-h,h)]);r=20*np.log10(np.convolve(r,np.ones(5)/5,"same")+1e-6);v=r[r>-50];sp=r>np.percentile(v,80)-27
+    i=0
+    while i<len(sp):                                         # 0.12秒より短い小さな音は、声ではない
+        j=i
+        while j<len(sp) and sp[j]==sp[i]:j+=1
+        if sp[i] and j-i<12:sp[i:j]=False
+        i=j
+    return x,sp
 for p,a,b,pad,*raw in C["clips"]:
     if raw:                                 # 見る人が声に出す時間：本当の「だまっている所」を、そのまま使う
         N=int(round((T+b-a)*SR))-int(round(T*SR));tl.append([p,a,b,T,T+b-a]);out.append(np.zeros(N,np.float32));T+=b-a;continue
@@ -16,13 +24,13 @@ for p,a,b,pad,*raw in C["clips"]:
         segs.append([k/100,j/100,bool(sp[k])]);k=j
     m=[]
     for s in segs:
-        if not s[2] and s[1]-s[0]<.3:s[2]=True
+        if not s[2] and s[1]-s[0]<.24:s[2]=True
         if m and m[-1][2]==s[2]:m[-1][1]=s[1]
         else:m.append(s)
     for q,s in enumerate(m):
         if not s[2]:
-            if q:s[0]+=.08;m[q-1][1]=s[0]
-            if q<len(m)-1:s[1]-=.08;m[q+1][0]=s[1]
+            if q:s[0]+=.07;m[q-1][1]=s[0]
+            if q<len(m)-1:s[1]-=.07;m[q+1][0]=s[1]
     for s in m:
         L=s[1]-s[0]
         if s[2]:
