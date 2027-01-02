@@ -31,9 +31,11 @@ def page(i):
         IM[i]=cv2.resize(cv2.imread(f"{ST}/q-{i+1:0{NP}d}.png"),(1920,1080))
     return IM[i]
 GF={}
-def gif(n):
+WIDE={1,2,33,34,35}                                          # 右のわくがないページ：スライドを小さくして、右に大きい顔
+def gif(n,nm):
+    q=C["gif"][str(n)];n=q if isinstance(q,str) else q[nm]
     if n not in GF:
-        g=Image.open(f"{MD}/{C['gif'][str(n)]}");fs=[];du=[]
+        g=Image.open(f"{MD}/{n}");fs=[];du=[]
         for k in range(g.n_frames):g.seek(k);fs.append(cv2.cvtColor(np.array(g.convert("RGBA")),cv2.COLOR_RGBA2BGRA));du.append(g.info.get("duration",80)/1000)
         GF[n]=(fs,np.cumsum(du))
     return GF[n]
@@ -52,19 +54,23 @@ for a,b in((r,r),(PW*2-r,r),(r,PH*2-r),(PW*2-r,PH*2-r)):cv2.circle(RM,(a,b),r,25
 RM=cv2.resize(RM,(PW,PH),interpolation=cv2.INTER_AREA)[...,None].astype(np.float32)/255
 def slide(t,face):
     k=max(i for i,e in enumerate(EV) if e[0]<=t);T,i,ids,new=EV[k];im=page(i).copy();n=IDX[i][0];u=(t-T)/.4
-    sh=META[str(n)]["sh"];vis=[e for e in EV[:k+1] if IDX[e[1]][0]==n and any(sh.get(str(q),[""])[0]=="動く絵" for q in e[2])]
-    if vis and not new:
-        fs,cu=gif(n);tt=(t-vis[-1][0])%cu[-1];g=fs[min(len(fs)-1,int(np.searchsorted(cu,tt,"right")))];b=sh[next(q for q in sh if sh[q][0]=="動く絵")]
-        x,y,w,h=(int(round(v)) for v in b[1:5]);g=cv2.resize(g,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32);a=(g[...,3:]/255);im[y:y+h,x:x+w]=(im[y:y+h,x:x+w]*(1-a)+g[...,:3]*a).astype(np.uint8)
+    sh=META[str(n)]["sh"]
+    for q in sh:                                             # 動く絵（1ページに2つでもよい）
+        if not sh[q][0].startswith("動く絵"):continue
+        vis=[e for e in EV[:k+1] if IDX[e[1]][0]==n and int(q) in e[2]]
+        if not vis or new:continue
+        fs,cu=gif(n,sh[q][0]);tt=(t-vis[-1][0])%cu[-1];g=fs[min(len(fs)-1,int(np.searchsorted(cu,tt,"right")))]
+        x,y,w,h=(int(round(v)) for v in sh[q][1:5]);g=cv2.resize(g,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32);a=(g[...,3:]/255);im[y:y+h,x:x+w]=(im[y:y+h,x:x+w]*(1-a)+g[...,:3]*a).astype(np.uint8)
     # 顔：考える5秒は、ひよこにする
-    if face is not None and n>2:
+    if face is not None and n not in WIDE:
         q=max([1-ease((min(abs(t-a),abs(t-b)) if not a<=t<=b else 0)/.25) for a,b in HIDE] or [0])
         if q<1:
             f=cv2.resize(face,(PW,int(round(face.shape[0]*PW/face.shape[1]))),interpolation=cv2.INTER_AREA) if face.shape[1]*PH<face.shape[0]*PW else cv2.resize(face,(int(round(face.shape[1]*PH/face.shape[0])),PH),interpolation=cv2.INTER_AREA)
             x=shift(t,f.shape[1],PW);y=0;m=RM*(1-q);R_=im[PY:PY+PH,PX:PX+PW];im[PY:PY+PH,PX:PX+PW]=(R_*(1-m)+f[y:y+PH,x:x+PW]*m).astype(np.uint8)
     return im,k,u,n,ids,new
 def wide(im,face,n,t):                                       # スライド1・2：スライドを小さくして、右に大きい顔
-    o=BG.copy();s=.79;x0,y0,x1,y1=(24,84,1896,1060) if n==2 else (44,44,1876,1036);hd=68 if n==2 else 0
+    o=cv2.resize(im[:,:20].mean(1,keepdims=True).astype(np.uint8),(1920,1080)) if n==35 else BG.copy();s=.79;  # 最後のページは、上の帯がない
+    x0,y0,x1,y1=(24,84,1896,1060) if n in(2,33,34) else (44,44,1876,1036);hd=68 if n in(2,33,34) else 0
     if hd:o[:hd]=im[:hd]                                     # 上の紫の帯は、そのままの大きさ
     g=im[y0:y1,x0:x1];w=int(g.shape[1]*s);h=int(g.shape[0]*s);g=cv2.resize(g,(w,h),interpolation=cv2.INTER_AREA);y=hd+(1080-hd-h)//2;r=30
     k=np.zeros((h,w),np.float32);cv2.rectangle(k,(r,3),(w-r,h-4),1,-1);cv2.rectangle(k,(3,r),(w-4,h-r),1,-1);[cv2.circle(k,c,r-3,1,-1,cv2.LINE_AA) for c in((r,r),(w-1-r,r),(r,h-1-r),(w-1-r,h-1-r))];k=k[...,None];q=o[y:y+h,18:18+w];q[:]=(q*(1-k)+g*k).astype(np.uint8);w+=18
@@ -89,14 +95,14 @@ def frame(k):
         e=ease(u);pv=None if new else slide(EV[q][0]-.001,face)[0]
         if new:
             pv,_,_,pn,_,_=slide(EV[q][0]-.001,face)
-            if pn<3:pv=wide(pv,face,pn,t)
-            if n<3:im=wide(im,face,n,t)
+            if pn in WIDE:pv=wide(pv,face,pn,t)
+            if n in WIDE:im=wide(im,face,n,t)
             return cv2.addWeighted(im,e,pv,1-e,0)
         if ids:
             x0,y0,x1,y1=box(n,ids);d=int(round((1-e)*22));o=pv.copy();h=y1-y0-d;s=im[y0:y0+h,x0:x1]
             o[y0+d:y1,x0:x1]=cv2.addWeighted(s,e,pv[y0+d:y1,x0:x1],1-e,0);im2=cv2.addWeighted(im,e,pv,1-e,0);im2[y0:y1,x0:x1]=o[y0:y1,x0:x1];im=im2
         else:im=cv2.addWeighted(im,e,pv,1-e,0)
-    return wide(im,face,n,t) if n<3 else im
+    return wide(im,face,n,t) if n in WIDE else im
 def part(a):
     i,ks=a;f=f"{O}/part{i}.mp4";q=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s","1920x1080","-r","25","-i","-","-vf","scale=out_color_matrix=bt709:out_range=tv","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-threads","1",f],stdin=subprocess.PIPE)
     for k in ks:q.stdin.write(frame(k).tobytes())
