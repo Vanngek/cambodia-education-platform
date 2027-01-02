@@ -47,7 +47,7 @@ for p,a,b,pad,*raw in C["clips"]:
     N=int(round((T+pad)*SR))-int(round(T*SR));tl.append([p,b-.02,b,T,T+pad]);out.append(np.zeros(N,np.float32));T+=pad
 z=np.concatenate(out)
 for p,b,at,f,c,d in C.get("say",[]):                         # 足したページの声：まっている間に入れる [ビデオ, 間の前の秒, 間の中の秒, 声のファイル, 始まり, 終わり]
-    t0=min((s for s in tl if s[0]==p and s[4]-s[3]>3),key=lambda s:abs(s[2]-b))[3]+at
+    t0=min((s for s in tl if s[0]==p and s[2]-s[1]<.03 and s[4]-s[3]>3),key=lambda s:abs(s[2]-b))[3]+at
     y=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-ss",str(c),"-t",str(d-c),"-i",f"{R}/../{f}","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32).copy()
     lv=lambda v:(lambda r:np.sqrt((r[r>r.max()*.1]**2).mean()))(np.array([np.sqrt((v[i:i+960]**2).mean()) for i in range(0,len(v)-960,960)]))
     y*=lv(z)/lv(y);e=480;y[:e]*=np.linspace(0,1,e);y[-e:]*=np.linspace(1,0,e);i=int(t0*SR);z[i:i+len(y)]+=y;print("声",p,round(t0,1),round(t0+len(y)/SR,1))

@@ -11,7 +11,7 @@ def t2(p,t):
         if t<=b:return A+max(0,t-a)*(B-A)/max(b-a,1e-6)
     return L[-1][4]
 def tpad(p,t):                                               # クイズの5秒の間の、はじまり
-    return min((s for s in J["tl"] if s[0]==p and s[4]-s[3]>3),key=lambda s:abs(s[2]-t))[3]
+    return min((s for s in J["tl"] if s[0]==p and s[2]-s[1]<.03 and s[4]-s[3]>3),key=lambda s:abs(s[2]-t))[3]
 EV=[]                                                        # [時間, 状態の番号, 新しい部品]
 for c in C["cues"]:
     p,t,n,ck=c[:4];T=t2(p,t);only=c[4] if len(c)>4 else None
