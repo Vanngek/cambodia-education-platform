@@ -36,6 +36,10 @@ def box(n,ids):
     s=[META[str(n)]["sh"][str(k)] for k in ids if str(k) in META[str(n)]["sh"]]
     x0=min(a[1] for a in s)-14;y0=min(a[2] for a in s)-14;x1=max(a[1]+a[3] for a in s)+14;y1=max(a[2]+a[4] for a in s)+14
     return max(0,int(x0)),max(0,int(y0)),min(1920,int(x1)),min(1080,int(y1))
+CX=json.load(open(O+"/cx.json")) if os.path.exists(O+"/cx.json") else None
+def shift(t,fw,W):                                           # 顔の中心を、わくの54%の所に
+    if not CX:return max(0,(fw-W)//2)
+    q=min(len(CX)-1,t*5);a=int(q);c=CX[a]+(CX[min(a+1,len(CX)-1)]-CX[a])*(q-a);return int(round(min(max(0,c*fw/504-.54*W),fw-W)))
 ease=lambda u:(lambda v:v*v*(3-2*v))(min(1,max(0,u)))
 RM=np.zeros((PH*2,PW*2),np.uint8);r=52
 cv2.rectangle(RM,(r,0),(PW*2-r,PH*2),255,-1);cv2.rectangle(RM,(0,r),(PW*2,PH*2-r),255,-1)
@@ -52,14 +56,14 @@ def slide(t,face):
         q=max([1-ease((min(abs(t-a),abs(t-b)) if not a<=t<=b else 0)/.25) for a,b in HIDE] or [0])
         if q<1:
             f=cv2.resize(face,(PW,int(round(face.shape[0]*PW/face.shape[1]))),interpolation=cv2.INTER_AREA) if face.shape[1]*PH<face.shape[0]*PW else cv2.resize(face,(int(round(face.shape[1]*PH/face.shape[0])),PH),interpolation=cv2.INTER_AREA)
-            x=(f.shape[1]-PW)//2;y=0;m=RM*(1-q);R_=im[PY:PY+PH,PX:PX+PW];im[PY:PY+PH,PX:PX+PW]=(R_*(1-m)+f[y:y+PH,x:x+PW]*m).astype(np.uint8)
+            x=shift(t,f.shape[1],PW);y=0;m=RM*(1-q);R_=im[PY:PY+PH,PX:PX+PW];im[PY:PY+PH,PX:PX+PW]=(R_*(1-m)+f[y:y+PH,x:x+PW]*m).astype(np.uint8)
     return im,k,u,n,ids,new
 def wide(im,face,n,t):                                       # スライド1・2：スライドを小さくして、右に大きい顔
     o=BG.copy();s=.79;x0,y0,x1,y1=(24,84,1896,1060) if n==2 else (44,44,1876,1036);hd=68 if n==2 else 0
     if hd:o[:hd]=im[:hd]                                     # 上の紫の帯は、そのままの大きさ
     g=im[y0:y1,x0:x1];w=int(g.shape[1]*s);h=int(g.shape[0]*s);g=cv2.resize(g,(w,h),interpolation=cv2.INTER_AREA);y=hd+(1080-hd-h)//2;r=30
     k=np.zeros((h,w),np.float32);cv2.rectangle(k,(r,3),(w-r,h-4),1,-1);cv2.rectangle(k,(3,r),(w-4,h-r),1,-1);[cv2.circle(k,c,r-3,1,-1,cv2.LINE_AA) for c in((r,r),(w-1-r,r),(r,h-1-r),(w-1-r,h-1-r))];k=k[...,None];q=o[y:y+h,18:18+w];q[:]=(q*(1-k)+g*k).astype(np.uint8);w+=18
-    X,Y,W,H=w+16,y+9,1920-w-40,h-18;fh=H;fw=int(round(face.shape[1]*fh/face.shape[0]));f=cv2.resize(face,(fw,fh),interpolation=cv2.INTER_CUBIC);x=max(0,(fw-W)//2)
+    X,Y,W,H=w+16,y+9,1920-w-40,h-18;fh=H;fw=int(round(face.shape[1]*fh/face.shape[0]));f=cv2.resize(face,(fw,fh),interpolation=cv2.INTER_CUBIC);x=shift(t,fw,W)
     m=cv2.resize(RM[...,0],(W,H));z=np.zeros((H,W),np.float32);cv2.rectangle(z,(26,0),(W-26,H),1,-1);cv2.rectangle(z,(0,26),(W,H-26),1,-1);[cv2.circle(z,c,26,1,-1,cv2.LINE_AA) for c in((26,26),(W-27,26),(26,H-27),(W-27,H-27))]
     b=6;ZZ=cv2.resize(z,(W+2*b,H+2*b))[...,None];q=o[Y-b:Y+H+b,X-b:X+W+b];q[:]=(q*(1-ZZ)+np.float32([178,45,98])*ZZ).astype(np.uint8);z=z[...,None];q=o[Y:Y+H,X:X+W];q[:]=(q*(1-z)+f[:,x:x+W]*z).astype(np.uint8);return o
 def bgim():
