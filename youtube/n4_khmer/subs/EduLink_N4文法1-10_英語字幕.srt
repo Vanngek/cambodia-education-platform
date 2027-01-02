@@ -1,0 +1,1813 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello to all my fellow Cambodians,
+
+2
+00:00:02,900 --> 00:00:08,700
+to the technical trainees and skilled workers
+studying and working in Japan.
+
+3
+00:00:09,000 --> 00:00:13,800
+Happy New Year! I wish all of you success,
+
+4
+00:00:13,900 --> 00:00:18,500
+good fortune, and good health always.
+
+5
+00:00:18,900 --> 00:00:24,700
+This is a channel I have just created,
+called EduLink Japan.
+
+6
+00:00:25,000 --> 00:00:29,900
+Its goal is to share knowledge
+
+7
+00:00:30,000 --> 00:00:35,900
+about the Japanese language and how to work,
+especially in manufacturing,
+
+8
+00:00:36,100 --> 00:00:41,800
+where I have more than 20 years
+of experience in Japan.
+
+9
+00:00:42,100 --> 00:00:48,200
+This channel is made especially for technical trainees,
+skilled workers, and Ikusei Shuro workers,
+
+10
+00:00:48,300 --> 00:00:51,100
+a new program that starts this April.
+
+11
+00:00:51,300 --> 00:00:57,600
+Others are welcome too: if you want
+to learn Japanese,
+
+12
+00:00:57,700 --> 00:01:04,600
+or learn about working in Japan,
+you can learn here as well.
+
+13
+00:01:05,000 --> 00:01:08,200
+I will teach three programs on this channel.
+
+14
+00:01:08,300 --> 00:01:11,900
+First, Japanese at the N5 and N4 levels.
+
+15
+00:01:12,000 --> 00:01:16,900
+Second, summaries in Khmer
+of books I have read.
+
+16
+00:01:17,000 --> 00:01:23,600
+Third, my experience of working in Japan
+for more than 20 years.
+
+17
+00:01:23,900 --> 00:01:29,800
+The main goal of this channel is to share
+
+18
+00:01:29,900 --> 00:01:36,200
+my experience with production lines
+and managing small manufacturing businesses,
+
+19
+00:01:36,300 --> 00:01:40,800
+which I gained here in Japan.
+
+20
+00:01:41,100 --> 00:01:47,700
+I will also include lessons about
+the Toyota Production System,
+
+21
+00:01:47,900 --> 00:01:52,900
+known as TPS, Kaizen,
+and other important points.
+
+22
+00:01:53,400 --> 00:01:56,700
+Before we start, let me introduce myself a little.
+
+23
+00:01:56,900 --> 00:02:03,500
+I came to Japan about 25 years ago.
+
+24
+00:02:03,740 --> 00:02:09,040
+First, I studied Japanese in Shizuoka
+for about a year and a half.
+
+25
+00:02:09,240 --> 00:02:13,840
+After finishing the Japanese language school
+in Shizuoka,
+
+26
+00:02:13,940 --> 00:02:19,140
+I continued my studies at Chubu University
+in Aichi Prefecture,
+
+27
+00:02:19,240 --> 00:02:21,240
+majoring in international relations.
+
+28
+00:02:21,440 --> 00:02:24,240
+After graduating from Chubu University,
+
+29
+00:02:24,340 --> 00:02:29,240
+I worked at the Honorary Consulate
+of Cambodia in Nagoya.
+
+30
+00:02:29,340 --> 00:02:35,740
+The work was connected with
+the Embassy of Cambodia in Tokyo.
+
+31
+00:02:36,100 --> 00:02:40,300
+After about five years at the consulate in Nagoya,
+
+32
+00:02:40,400 --> 00:02:48,700
+I went on to a master's degree at Hiroshima University,
+in Higashi-Hiroshima.
+
+33
+00:02:49,000 --> 00:02:54,900
+In 2012, after finishing at Hiroshima University,
+
+34
+00:02:55,000 --> 00:03:00,500
+I joined a company that makes car parts for Mazda.
+
+35
+00:03:00,700 --> 00:03:06,800
+My job was managing foreign staff
+and quality control on the production line.
+
+36
+00:03:07,100 --> 00:03:11,800
+In 2019, I went back to live in Cambodia
+for almost a year.
+
+37
+00:03:11,900 --> 00:03:15,000
+Then I returned to Japan to work
+
+38
+00:03:15,100 --> 00:03:22,000
+at a "Kumiai", an association that supervises
+technical trainees and skilled workers,
+
+39
+00:03:22,100 --> 00:03:26,300
+in Aichi Prefecture, where I still work today.
+
+40
+00:03:26,620 --> 00:03:32,920
+So let's all learn together: the Japanese language
+and Japanese manufacturing,
+
+41
+00:03:33,020 --> 00:03:38,620
+combined with AI,
+a powerful tool of our time.
+
+42
+00:03:38,920 --> 00:03:45,320
+Finally, a message to companies
+and small businesses in Cambodia.
+
+43
+00:03:45,520 --> 00:03:50,120
+If you have any problems or questions,
+
+44
+00:03:50,220 --> 00:03:56,020
+please leave a comment on our channel.
+
+45
+00:03:56,220 --> 00:04:02,520
+Your comments can give me ideas
+and references for my research,
+
+46
+00:04:02,620 --> 00:04:06,620
+and help me create content in the future.
+
+47
+00:04:07,120 --> 00:04:09,120
+This is getting a little long, so...
+
+48
+00:04:09,220 --> 00:04:13,320
+let's start learning Japanese together!
+
+49
+00:04:13,718 --> 00:04:18,800
+We are going to learn Japanese grammar
+
+50
+00:04:18,873 --> 00:04:22,583
+that often appears in the JLPT N4 exam:
+30 points in total.
+
+51
+00:04:22,623 --> 00:04:25,400
+I can't promise they will appear in your exam,
+
+52
+00:04:25,455 --> 00:04:32,800
+but they have come up very often in the past,
+so I decided to make this video for you.
+
+53
+00:04:32,864 --> 00:04:34,183
+In this video,
+
+54
+00:04:34,223 --> 00:04:37,336
+I will explain each point with examples,
+
+55
+00:04:37,382 --> 00:04:39,810
+then give you a quiz and the answer.
+
+56
+00:04:39,850 --> 00:04:41,292
+Here are the 10 points
+
+57
+00:04:41,332 --> 00:04:48,036
+out of the 30 that I will teach in this video.
+No. 1: te shimau,
+
+58
+00:04:48,109 --> 00:04:50,437
+to do something and regret it afterwards.
+
+59
+00:04:50,477 --> 00:04:55,282
+No. 2: te oku,
+to do or prepare something in advance.
+
+60
+00:04:55,323 --> 00:04:56,905
+No. 3: you ni suru,
+
+61
+00:04:56,945 --> 00:05:00,965
+to make an effort to do something regularly,
+until it becomes a habit.
+
+62
+00:05:01,005 --> 00:05:05,674
+No. 4: you ni naru, you couldn't do it before,
+but now you can.
+
+63
+00:05:05,714 --> 00:05:09,436
+No. 5: sou da, "it looks like..."
+
+64
+00:05:09,477 --> 00:05:15,169
+Here, we see it with our own eyes
+and say what it looks like.
+
+65
+00:05:15,209 --> 00:05:19,482
+No. 6 is also sou da,
+but this time we heard it from someone.
+
+66
+00:05:19,523 --> 00:05:24,487
+We didn't see it ourselves. We only heard about it,
+so the two are a little different.
+
+67
+00:05:24,527 --> 00:05:26,624
+No. 7: rashii.
+
+68
+00:05:26,664 --> 00:05:32,469
+It is similar to sou da,
+but it is used a little differently.
+
+69
+00:05:32,509 --> 00:05:36,705
+No. 8: mitai da, "like" or "similar to".
+
+70
+00:05:36,745 --> 00:05:41,360
+No. 9: hazu da, "surely",
+because there is a reason.
+
+71
+00:05:41,400 --> 00:05:45,918
+No. 10: tame ni, "in order to",
+for a purpose.
+
+72
+00:05:46,464 --> 00:05:50,800
+Let's start with No. 1: te shimau.
+
+73
+00:05:51,491 --> 00:05:54,692
+First, let's look at this phrase.
+
+74
+00:05:54,732 --> 00:05:58,837
+In Japanese: "a feeling of regret"
+or "to finish everything".
+
+75
+00:05:58,877 --> 00:06:03,015
+It means doing something and regretting it later,
+or finishing all of it.
+
+76
+00:06:03,055 --> 00:06:09,183
+"Finishing all of it" here does not simply mean
+that you achieved what you wanted.
+
+77
+00:06:09,223 --> 00:06:11,628
+There is a slight feeling of regret.
+
+78
+00:06:11,668 --> 00:06:14,374
+Now, how do we make it?
+
+79
+00:06:14,414 --> 00:06:17,501
+We take the te-form and add shimau.
+
+80
+00:06:17,541 --> 00:06:20,437
+Shimau is the dictionary form.
+
+81
+00:06:20,477 --> 00:06:26,100
+In the masu-form, we say te shimaimasu.
+
+82
+00:06:26,145 --> 00:06:31,541
+Here is the pattern. For example,
+we change wasureru into wasurete.
+
+83
+00:06:31,582 --> 00:06:37,869
+Then we add shimau,
+and it becomes wasurete shimau,
+
+84
+00:06:37,909 --> 00:06:40,660
+or wasurete shimaimashita.
+
+85
+00:06:40,700 --> 00:06:42,301
+Now let's look at an example.
+
+86
+00:06:42,341 --> 00:06:45,687
+"I left my umbrella on the train."
+
+87
+00:06:45,727 --> 00:06:50,374
+You can understand from this picture:
+this child
+
+88
+00:06:50,414 --> 00:06:56,128
+forgot an umbrella on the train.
+Kasa is "umbrella", wasureru is "to forget",
+
+89
+00:06:56,168 --> 00:06:58,055
+and zannen means "regrettable".
+
+90
+00:06:58,095 --> 00:07:02,669
+We can see that the child feels regret:
+
+91
+00:07:02,709 --> 00:07:04,928
+"Shimatta... Oh no!"
+
+92
+00:07:04,968 --> 00:07:08,137
+"Oh no, I forgot my umbrella!"
+
+93
+00:07:08,177 --> 00:07:11,069
+"I left my umbrella on the train."
+
+94
+00:07:11,109 --> 00:07:16,246
+Now let's say this sentence together, everyone.
+
+95
+00:07:16,286 --> 00:07:19,691
+"I left my umbrella on the train."
+
+96
+00:07:23,445 --> 00:07:26,874
+Good. Next, here is a quiz question.
+
+97
+00:07:26,914 --> 00:07:32,727
+It is only to help you understand better.
+It is not a difficult question.
+
+98
+00:07:34,091 --> 00:07:37,060
+"Shukudai o ie ni wasurete (   )."
+
+99
+00:07:37,100 --> 00:07:39,255
+This means...
+
+100
+00:07:39,295 --> 00:07:42,792
+Shukudai is "homework", ie is "house",
+
+101
+00:07:42,832 --> 00:07:44,919
+and wasurete is "to forget".
+
+102
+00:07:44,959 --> 00:07:50,596
+We have three choices.
+1: okimashita. 2: shimaimashita.
+
+103
+00:07:50,636 --> 00:07:55,210
+3: mimashita. Which one should we choose
+
+104
+00:07:55,250 --> 00:07:57,427
+to fill in the blank?
+
+105
+00:07:57,500 --> 00:07:59,669
+Think about the answer, everyone.
+
+106
+00:07:59,709 --> 00:08:01,600
+You have 5 seconds.
+
+107
+00:08:07,300 --> 00:08:10,101
+The answer is: shimaimashita.
+
+108
+00:08:10,141 --> 00:08:13,400
+"I left my homework at home."
+
+109
+00:08:13,999 --> 00:08:18,078
+Let's move on to grammar No. 2: te oku.
+
+110
+00:08:18,118 --> 00:08:20,350
+In Japanese: "to prepare in advance".
+
+111
+00:08:20,391 --> 00:08:25,337
+It means doing or preparing something
+ahead of time.
+
+112
+00:08:25,377 --> 00:08:31,164
+Like te shimau, we take the te-form
+and add oku.
+
+113
+00:08:31,227 --> 00:08:33,583
+For example: kopii shite oku.
+
+114
+00:08:33,623 --> 00:08:38,028
+We take kopii shite,
+which is the te-form of kopii shimasu,
+
+115
+00:08:38,068 --> 00:08:40,801
+add oku, and it becomes kopii shite oku.
+
+116
+00:08:40,841 --> 00:08:43,069
+Let's look at this example sentence.
+
+117
+00:08:43,109 --> 00:08:46,619
+"I will copy the documents before the meeting."
+
+118
+00:08:46,659 --> 00:08:48,710
+Kaigi is "meeting".
+
+119
+00:08:48,750 --> 00:08:52,724
+Shiryou is "documents".
+Junbi is "preparation".
+
+120
+00:08:52,764 --> 00:08:55,778
+From this picture, you can understand it.
+
+121
+00:08:55,818 --> 00:09:00,528
+The meeting is at 10 o'clock.
+Before 10 o'clock,
+
+122
+00:09:00,568 --> 00:09:04,626
+we must prepare the documents in advance.
+
+123
+00:09:04,666 --> 00:09:07,574
+Now let's read the sentence together.
+
+124
+00:09:07,614 --> 00:09:09,896
+Please read after me.
+
+125
+00:09:09,936 --> 00:09:13,833
+"I will copy the documents before the meeting."
+
+126
+00:09:13,873 --> 00:09:15,073
+Now, your turn.
+
+127
+00:09:18,409 --> 00:09:20,105
+Now, a quiz question.
+
+128
+00:09:20,145 --> 00:09:23,236
+"Ryokou no mae ni hoteru o yoyaku shite (   )."
+
+129
+00:09:23,282 --> 00:09:25,324
+What goes in the blank?
+
+130
+00:09:25,364 --> 00:09:30,346
+There are three choices:
+shimaimasu, mimasu and okimasu.
+
+131
+00:09:30,386 --> 00:09:34,942
+Ryokou is "trip".
+Yoyaku suru is "to book in advance".
+
+132
+00:09:34,982 --> 00:09:40,327
+Think for 5 seconds, everyone.
+What should we put in the blank?
+
+133
+00:09:46,027 --> 00:09:48,696
+The answer is: okimasu.
+
+134
+00:09:48,736 --> 00:09:52,273
+"I will book a hotel before the trip."
+
+135
+00:09:52,869 --> 00:09:59,097
+Let's move on to grammar No. 3: you ni suru.
+
+136
+00:09:59,137 --> 00:10:02,983
+It means making an effort
+to do something regularly,
+
+137
+00:10:03,024 --> 00:10:06,661
+until it becomes a habit.
+Here is how to make it.
+
+138
+00:10:06,701 --> 00:10:14,225
+We take the dictionary form, the verb as it appears
+in a dictionary, or the nai-form, and add you ni suru.
+
+139
+00:10:14,265 --> 00:10:17,434
+For example: kaku you ni suru,
+"to make sure to write".
+
+140
+00:10:17,474 --> 00:10:24,184
+With the nai-form, we say kakanai you ni suru,
+"to make sure not to write".
+
+141
+00:10:24,224 --> 00:10:28,193
+So we can connect it with both
+the dictionary form and the nai-form.
+
+142
+00:10:28,233 --> 00:10:31,070
+Now let's look at an example sentence.
+
+143
+00:10:31,110 --> 00:10:35,619
+"I make sure to write a diary
+in Japanese every day."
+
+144
+00:10:35,660 --> 00:10:40,134
+Nikki is "diary".
+Tsuzukeru is "to continue".
+
+145
+00:10:40,174 --> 00:10:42,475
+You can understand from this picture.
+
+146
+00:10:42,515 --> 00:10:45,525
+Every day, this boy
+
+147
+00:10:45,565 --> 00:10:49,529
+writes his diary in Japanese.
+
+148
+00:10:49,569 --> 00:10:52,966
+He does it every day, without stopping.
+
+149
+00:10:53,016 --> 00:10:55,202
+Please read after me, everyone.
+
+150
+00:10:55,242 --> 00:10:59,878
+"I make sure to write a diary
+in Japanese every day."
+
+151
+00:11:03,196 --> 00:11:05,438
+Now, a quiz question.
+
+152
+00:11:05,478 --> 00:11:10,405
+"Kenkou no tame ni,
+maiasa aruku (   ) shite imasu."
+
+153
+00:11:10,446 --> 00:11:14,970
+We have three choices:
+you ni, tame ni and sou ni.
+
+154
+00:11:15,010 --> 00:11:19,725
+These words will help you:
+kenkou is "health", shuukan is "habit",
+
+155
+00:11:19,765 --> 00:11:24,329
+and doryoku is "effort".
+
+156
+00:11:24,369 --> 00:11:31,860
+Think about it: is the answer 1, 2 or 3?
+You have 5 seconds.
+
+157
+00:11:38,115 --> 00:11:42,234
+Let's see the answer. It is No. 1: you ni.
+
+158
+00:11:42,274 --> 00:11:46,443
+"I make sure to walk every morning
+for my health."
+
+159
+00:11:46,483 --> 00:11:49,633
+So, it is something you do as a habit,
+
+160
+00:11:49,678 --> 00:11:54,111
+or doryoku, making an effort
+to do it all the time.
+
+161
+00:11:54,151 --> 00:11:58,515
+You try never to miss a day.
+That is when we use you ni suru.
+
+162
+00:11:59,151 --> 00:12:02,833
+Now, grammar No. 4: you ni naru.
+
+163
+00:12:03,142 --> 00:12:06,261
+In Japanese:
+"being able to do what you couldn't do".
+
+164
+00:12:06,301 --> 00:12:09,815
+Before, you couldn't do it,
+but now you can.
+
+165
+00:12:09,896 --> 00:12:14,715
+For example: before, I couldn't ride a bicycle,
+but now I can.
+
+166
+00:12:14,755 --> 00:12:20,215
+How to make it: we take the dictionary form
+or the potential form,
+
+167
+00:12:20,255 --> 00:12:21,815
+and add you ni naru.
+
+168
+00:12:21,855 --> 00:12:31,933
+If you don't know the potential form yet,
+you can study it in Minna no Nihongo Book 2,
+
+169
+00:12:31,987 --> 00:12:33,920
+or search for it on the internet.
+
+170
+00:12:33,960 --> 00:12:39,411
+Here we have wakaru plus you ni naru:
+wakaru you ni naru.
+
+171
+00:12:39,451 --> 00:12:42,765
+It means: before, I didn't understand,
+but now I do.
+
+172
+00:12:42,805 --> 00:12:44,288
+Now let's look at an example.
+
+173
+00:12:44,328 --> 00:12:47,302
+"I can now understand the news in Japanese."
+
+174
+00:12:47,342 --> 00:12:50,002
+You can understand from the picture. Before,
+
+175
+00:12:50,042 --> 00:12:55,060
+he couldn't follow it easily
+
+176
+00:12:55,101 --> 00:12:58,497
+because it was in Japanese.
+But now,
+
+177
+00:12:58,537 --> 00:13:01,920
+he can listen and understand it.
+
+178
+00:13:01,980 --> 00:13:06,815
+Please read after me: "I can now understand
+the news in Japanese."
+
+179
+00:13:10,024 --> 00:13:11,387
+Let's look at the quiz.
+
+180
+00:13:12,424 --> 00:13:17,288
+"Renshuu shite, hashi ga
+tsukaeru (   ) narimashita."
+
+181
+00:13:17,328 --> 00:13:21,425
+There are three choices:
+sou ni, tame ni and you ni.
+
+182
+00:13:21,465 --> 00:13:27,243
+Key words: hashi is "chopsticks"
+and henka is "change".
+
+183
+00:13:27,283 --> 00:13:30,124
+Think for 5 seconds, everyone.
+
+184
+00:13:35,824 --> 00:13:38,674
+How was it? I think you already know.
+
+185
+00:13:38,715 --> 00:13:40,665
+The answer is No. 3: you ni.
+
+186
+00:13:40,705 --> 00:13:44,142
+"I practiced, and now I can use chopsticks."
+
+187
+00:13:44,487 --> 00:13:46,070
+For change: you ni naru.
+
+188
+00:13:46,110 --> 00:13:50,442
+Before, you couldn't do it,
+but now you can.
+
+189
+00:13:51,167 --> 00:13:53,105
+Grammar No. 5: sou da.
+
+190
+00:13:53,145 --> 00:13:57,659
+Here, sou da is used
+when we look at something
+
+191
+00:13:57,699 --> 00:13:59,541
+and say what it looks like.
+
+192
+00:13:59,581 --> 00:14:02,386
+Let's look at this grammar together.
+
+193
+00:14:02,426 --> 00:14:05,091
+It means "it looks like...".
+
+194
+00:14:05,131 --> 00:14:08,564
+How to make it: we take the masu-form,
+
+195
+00:14:08,604 --> 00:14:11,908
+remove masu, and add sou da.
+
+196
+00:14:12,504 --> 00:14:16,732
+For example, with furimasu,
+we remove masu: furisou, "it looks like rain".
+
+197
+00:14:16,772 --> 00:14:19,718
+We can also use it with i-adjectives.
+
+198
+00:14:19,758 --> 00:14:24,377
+With oishii, we remove the last i
+and add sou: oishisou.
+
+199
+00:14:24,417 --> 00:14:30,073
+Be careful here: compare how verbs
+and i-adjectives change.
+
+200
+00:14:30,113 --> 00:14:31,882
+Now let's look at an example.
+
+201
+00:14:31,922 --> 00:14:34,427
+"This cake looks delicious!"
+
+202
+00:14:34,467 --> 00:14:37,373
+Yousu is "how something looks".
+
+203
+00:14:37,413 --> 00:14:43,304
+Keeki is "cake". The cake looks delicious,
+
+204
+00:14:43,345 --> 00:14:45,655
+just by looking at it.
+
+205
+00:14:45,695 --> 00:14:47,736
+Now let's read it together.
+
+206
+00:14:47,776 --> 00:14:50,231
+"This cake looks delicious!"
+
+207
+00:14:52,467 --> 00:14:53,877
+Let's look at the quiz.
+
+208
+00:14:53,917 --> 00:14:56,722
+"Sora ga kurai desu ne. Ame ga (   ) desu."
+
+209
+00:14:56,795 --> 00:15:00,899
+We have three choices:
+furu sou, furisou and futta sou.
+
+210
+00:15:00,940 --> 00:15:05,968
+Key words: sora is "sky",
+kurai is "dark".
+
+211
+00:15:06,008 --> 00:15:09,095
+Think about it, everyone.
+You have 5 seconds.
+
+212
+00:15:14,813 --> 00:15:17,995
+The answer is No. 2: furisou desu.
+
+213
+00:15:18,035 --> 00:15:27,518
+"The sky is dark. It looks like rain."
+We look up at the sky, and it looks like rain.
+
+214
+00:15:27,558 --> 00:15:31,295
+In this case, we must say furisou desu,
+
+215
+00:15:31,335 --> 00:15:33,395
+not furu sou desu.
+
+216
+00:15:33,995 --> 00:15:39,268
+No. 6 is sou da again,
+but this one is not the same.
+
+217
+00:15:39,308 --> 00:15:41,986
+It is a little different from the last sou da.
+
+218
+00:15:42,026 --> 00:15:45,527
+In Japanese: "something heard from someone".
+
+219
+00:15:45,567 --> 00:15:48,655
+It means we hear it from another person.
+
+220
+00:15:48,695 --> 00:15:53,540
+How to make it: we take the plain form.
+
+221
+00:15:54,140 --> 00:15:59,500
+(On screen) I will explain the difference between
+the plain form and dictionary form at the end!
+
+222
+00:15:59,540 --> 00:16:02,304
+So, from furimasu, we use furu,
+
+223
+00:16:02,385 --> 00:16:05,195
+and add sou desu: furu sou desu.
+
+224
+00:16:05,235 --> 00:16:10,173
+We use furu sou desu
+when we hear it from someone.
+
+225
+00:16:10,213 --> 00:16:12,223
+Now let's look at this example.
+
+226
+00:16:12,263 --> 00:16:16,768
+"According to the weather forecast,
+it will rain tomorrow."
+
+227
+00:16:16,808 --> 00:16:20,695
+Tenki yohou is "weather forecast".
+
+228
+00:16:20,776 --> 00:16:28,776
+Denbun is something you hear from others.
+Here, we heard it from the weather forecast.
+
+229
+00:16:28,840 --> 00:16:30,905
+We did not see it ourselves.
+
+230
+00:16:30,945 --> 00:16:34,995
+So we use furu sou desu,
+not furisou desu.
+
+231
+00:16:35,035 --> 00:16:38,295
+If you don't understand something, please ask.
+
+232
+00:16:39,840 --> 00:16:43,123
+Now let's read it together, after me.
+
+233
+00:16:43,163 --> 00:16:46,795
+"According to the weather forecast,
+it will rain tomorrow."
+
+234
+00:16:49,831 --> 00:16:51,622
+Now, a quiz question.
+
+235
+00:16:51,695 --> 00:16:56,086
+"Nyuusu ni yoru to,
+ashita taifuu ga (   ) sou desu."
+
+236
+00:16:56,126 --> 00:17:00,359
+We have three choices.
+Taifuu is "typhoon".
+
+237
+00:17:00,399 --> 00:17:05,741
+1: kuru. 2: ki. 3: kite.
+
+238
+00:17:05,781 --> 00:17:08,195
+Think for 5 seconds, everyone.
+
+239
+00:17:13,931 --> 00:17:16,405
+The answer is: kuru sou desu.
+
+240
+00:17:16,445 --> 00:17:19,918
+"According to the news,
+a typhoon is coming tomorrow."
+
+241
+00:17:19,958 --> 00:17:26,623
+Here we use kuru sou desu.
+Denbun means the same as ni yoru to:
+
+242
+00:17:26,663 --> 00:17:34,755
+we can also say, "I heard on the news that
+a typhoon is coming tomorrow."
+
+243
+00:17:34,795 --> 00:17:38,632
+Let me confirm this point once more.
+
+244
+00:17:38,672 --> 00:17:46,814
+We take the plain form and add sou da
+or sou desu. It means we heard it from someone.
+
+245
+00:17:46,854 --> 00:17:48,913
+We did not see it ourselves.
+
+246
+00:17:49,522 --> 00:17:51,999
+Grammar No. 7: rashii.
+
+247
+00:17:52,676 --> 00:17:57,041
+In Japanese:
+"to think so from what you heard".
+
+248
+00:17:57,081 --> 00:18:01,277
+It means you hear something,
+and then think so yourself.
+
+249
+00:18:01,317 --> 00:18:06,568
+How to make it:
+we take the plain form or a noun,
+
+250
+00:18:06,608 --> 00:18:12,441
+and add rashii.
+
+251
+00:18:12,481 --> 00:18:17,314
+For example, yasumi is a noun:
+yasumi rashii.
+
+252
+00:18:17,354 --> 00:18:18,686
+Let's look at an example.
+
+253
+00:18:18,726 --> 00:18:22,286
+"I hear our leader is going back
+to their home country next month."
+
+254
+00:18:22,326 --> 00:18:25,776
+Here, kaeru is the plain form,
+or dictionary form.
+
+255
+00:18:25,822 --> 00:18:30,313
+In the earlier example, yasumi,
+we used a noun.
+
+256
+00:18:30,358 --> 00:18:37,590
+This time, we use a verb
+in the dictionary form or plain form.
+
+257
+00:18:37,631 --> 00:18:40,827
+Let's look at the words.
+Riidaa is "leader".
+
+258
+00:18:40,867 --> 00:18:44,468
+Raigetsu is "next month".
+Kuni is "home country".
+
+259
+00:18:44,508 --> 00:18:48,958
+So: "The leader seems to be going back
+to their home country next month."
+
+260
+00:18:49,022 --> 00:18:51,749
+You can understand from this picture.
+
+261
+00:18:51,804 --> 00:18:56,905
+I heard from someone
+that the leader
+
+262
+00:18:56,945 --> 00:18:59,062
+is going back to their home country.
+
+263
+00:18:59,667 --> 00:19:05,395
+Let's say it together: "Our leader seems to be
+going back home next month."
+
+264
+00:19:08,495 --> 00:19:10,923
+Now let's look at the quiz together.
+
+265
+00:19:10,963 --> 00:19:15,999
+"Tanaka-san wa kyou yasumi (   ).
+Dare mo mite imasen."
+
+266
+00:19:16,040 --> 00:19:18,564
+We have three choices:
+
+267
+00:19:18,604 --> 00:19:22,258
+sou desu, you ni shimasu and rashii desu.
+
+268
+00:19:22,313 --> 00:19:24,949
+Think about it together for 5 seconds.
+
+269
+00:19:30,649 --> 00:19:33,486
+The answer is: rashii desu.
+
+270
+00:19:33,526 --> 00:19:38,459
+"Tanaka-san seems to be off today.
+No one has seen him."
+
+271
+00:19:38,499 --> 00:19:41,122
+Here, Tanaka-san
+
+272
+00:19:41,185 --> 00:19:47,367
+is off today. We heard it from someone,
+but we haven't seen it, so we think so.
+
+273
+00:19:47,431 --> 00:19:52,214
+That is when we use rashii.
+For this grammar,
+
+274
+00:19:52,254 --> 00:19:56,423
+rashii and sou da
+can be a little confusing.
+
+275
+00:19:56,463 --> 00:20:08,323
+Be careful in the exam. In conversation, Japanese
+people will understand a small mistake, but not in a test.
+
+276
+00:20:08,363 --> 00:20:14,685
+So: noun plus rashii,
+or plain form plus rashii.
+
+277
+00:20:15,380 --> 00:20:17,708
+Grammar No. 8: mitai da.
+
+278
+00:20:17,748 --> 00:20:24,826
+In Japanese, it is close to no you da:
+"like" or "similar to".
+
+279
+00:20:24,866 --> 00:20:29,922
+How to make it: we take the plain form,
+
+280
+00:20:29,962 --> 00:20:32,689
+or a noun, and add mitai da.
+
+281
+00:20:32,771 --> 00:20:35,772
+Let's look here: kashu mitai.
+
+282
+00:20:35,812 --> 00:20:39,999
+Kashu is a noun.
+Add mitai, and we get kashu mitai,
+
+283
+00:20:40,039 --> 00:20:42,431
+"like a singer".
+
+284
+00:20:42,471 --> 00:20:48,026
+When someone sings beautifully,
+like a singer, we can use this:
+
+285
+00:20:48,066 --> 00:20:51,495
+"You sing well, just like a singer."
+
+286
+00:20:51,535 --> 00:20:53,335
+Now let's look at an example.
+
+287
+00:20:53,375 --> 00:20:56,204
+"That person looks like a Japanese person."
+
+288
+00:20:56,244 --> 00:21:01,062
+Look at this word: nite iru.
+It means "to be similar".
+
+289
+00:21:01,107 --> 00:21:06,322
+Look at this picture,
+and you will understand.
+
+290
+00:21:06,362 --> 00:21:10,472
+Now let's read it together, after me.
+
+291
+00:21:10,512 --> 00:21:13,171
+"That person looks like a Japanese person."
+
+292
+00:21:15,389 --> 00:21:16,726
+Let's look at the quiz.
+
+293
+00:21:16,766 --> 00:21:22,072
+"Yamada-san wa uta ga jouzu de,
+kashu (   ) desu."
+
+294
+00:21:22,112 --> 00:21:27,195
+We have three choices:
+mitai, sou and rashiku.
+
+295
+00:21:27,235 --> 00:21:30,172
+Kashu is "singer".
+Jouzu is "good at".
+
+296
+00:21:30,212 --> 00:21:32,635
+Think for 5 seconds, everyone.
+
+297
+00:21:38,825 --> 00:21:45,531
+The answer is mitai: "Yamada-san sings well,
+just like a singer."
+
+298
+00:21:45,571 --> 00:21:51,517
+Yamada-san sings beautifully,
+like a real singer.
+
+299
+00:21:51,557 --> 00:21:58,157
+Jouzu means "skillful", but here
+we translate it as "beautifully".
+
+300
+00:21:58,875 --> 00:22:02,317
+So we use mitai
+to say "like" or "similar to".
+
+301
+00:22:02,357 --> 00:22:06,254
+We take the plain form,
+
+302
+00:22:06,294 --> 00:22:10,380
+or a noun, and add mitai da.
+
+303
+00:22:11,089 --> 00:22:13,853
+Grammar No. 9: hazu da.
+
+304
+00:22:13,898 --> 00:22:15,898
+In Japanese: "I am sure it is so".
+
+305
+00:22:15,953 --> 00:22:20,235
+It means "surely",
+because there is a reason.
+
+306
+00:22:20,275 --> 00:22:23,507
+How to make it: we take the plain form
+
+307
+00:22:23,562 --> 00:22:28,144
+and add hazu da.
+
+308
+00:22:28,189 --> 00:22:33,963
+With a noun,
+we need to put no before hazu.
+
+309
+00:22:34,003 --> 00:22:36,304
+Let's look at this example.
+
+310
+00:22:36,344 --> 00:22:38,162
+"Tsuite iru hazu."
+
+311
+00:22:38,203 --> 00:22:41,416
+It means "surely has arrived",
+
+312
+00:22:41,457 --> 00:22:43,381
+because there is some reason.
+
+313
+00:22:43,421 --> 00:22:48,935
+Someone told us, or we can work it out:
+for this distance,
+
+314
+00:22:48,975 --> 00:22:53,108
+it takes about this much time,
+so by now they must have arrived.
+
+315
+00:22:53,148 --> 00:22:55,012
+That is "tsuite iru hazu".
+
+316
+00:22:55,053 --> 00:22:56,849
+Now let's look at an example.
+
+317
+00:22:56,889 --> 00:23:00,372
+"The card should be in the bag."
+
+318
+00:23:00,412 --> 00:23:03,904
+Kaban is "bag". Kitto is "surely".
+
+319
+00:23:03,944 --> 00:23:11,571
+This person is sure of it:
+"I put it in there myself this morning,
+
+320
+00:23:11,612 --> 00:23:14,249
+so it is surely there."
+The chance is quite high.
+
+321
+00:23:14,289 --> 00:23:18,863
+Now let's read it together, after me.
+
+322
+00:23:18,903 --> 00:23:21,716
+"The card should be in the bag."
+
+323
+00:23:23,925 --> 00:23:25,371
+Let's look at the quiz.
+
+324
+00:23:25,444 --> 00:23:29,999
+"Ku-ji ni deta kara,
+mou tsuite iru (   ) desu."
+
+325
+00:23:30,039 --> 00:23:35,699
+There are three choices:
+tsumori, hazu and tame.
+
+326
+00:23:35,739 --> 00:23:41,963
+Key words: tsuku is "to arrive",
+riyuu is "reason", tashika is "certain".
+
+327
+00:23:42,003 --> 00:23:48,671
+Here it means: they left at 9 o'clock.
+Thinking about the distance,
+
+328
+00:23:48,712 --> 00:23:51,049
+it is certain.
+
+329
+00:23:51,089 --> 00:23:58,563
+There is a reason: we checked the distance, and if
+they left at 9, they must have arrived by now.
+
+330
+00:23:58,603 --> 00:24:00,626
+You may already know the answer,
+
+331
+00:24:00,666 --> 00:24:03,707
+but let's think for 5 seconds first.
+
+332
+00:24:09,416 --> 00:24:11,848
+The answer is: hazu desu.
+
+333
+00:24:11,889 --> 00:24:15,481
+"They left at 9,
+so they should have arrived already."
+
+334
+00:24:15,521 --> 00:24:19,358
+Now, what if we want to use it with a noun?
+
+335
+00:24:19,398 --> 00:24:21,540
+Let's look at one more example.
+
+336
+00:24:21,580 --> 00:24:27,216
+We use it with a noun: noun + no + hazu.
+Look at the sentence below.
+
+337
+00:24:27,980 --> 00:24:31,180
+"Tanaka-san should be off today."
+
+338
+00:24:33,280 --> 00:24:35,680
+"That person must be a teacher."
+
+339
+00:24:35,880 --> 00:24:38,380
+"The exam should be tomorrow."
+
+340
+00:24:38,480 --> 00:24:41,480
+"The train should be at 9 o'clock."
+
+341
+00:24:41,662 --> 00:24:43,308
+No. 10: tame ni.
+
+342
+00:24:43,348 --> 00:24:50,135
+Here we talk about a mokuteki, a purpose.
+It means "in order to".
+
+343
+00:24:50,175 --> 00:24:52,781
+We take the dictionary form and add tame ni,
+
+344
+00:24:52,821 --> 00:24:56,422
+or a noun, plus no, plus tame ni.
+
+345
+00:24:56,462 --> 00:25:01,653
+Here, kaimasu becomes kau,
+so we get kau tame ni, "in order to buy".
+
+346
+00:25:02,880 --> 00:25:05,880
+With a noun: shiken no tame ni,
+"for the exam".
+
+347
+00:25:06,080 --> 00:25:09,380
+"I study every day for the exam."
+
+348
+00:25:10,680 --> 00:25:13,180
+"I walk every morning for my health."
+
+349
+00:25:13,280 --> 00:25:15,780
+"I work in Japan for my family."
+
+350
+00:25:15,880 --> 00:25:18,880
+"I study Japanese for my job."
+
+351
+00:25:19,089 --> 00:25:20,326
+Let's look at an example.
+
+352
+00:25:20,366 --> 00:25:24,272
+"I am studying Japanese
+in order to work in Japan."
+
+353
+00:25:24,312 --> 00:25:26,413
+Hataraku is "to work".
+
+354
+00:25:26,453 --> 00:25:29,840
+Mokuteki is "purpose", as I said before.
+
+355
+00:25:29,880 --> 00:25:33,698
+"Nihon de hataraku tame ni..."
+
+356
+00:25:33,739 --> 00:25:38,117
+In order to work in Japan,
+or with the goal of working in Japan,
+
+357
+00:25:38,157 --> 00:25:42,504
+I am studying Japanese hard.
+
+358
+00:25:42,564 --> 00:25:44,454
+Now let's read it together.
+
+359
+00:25:44,494 --> 00:25:49,030
+"I am studying Japanese
+in order to work in Japan."
+
+360
+00:25:53,444 --> 00:25:55,489
+Let's look at the quiz.
+
+361
+00:25:55,535 --> 00:26:00,395
+"Ie o kau (   ), okane o tamete imasu."
+
+362
+00:26:00,435 --> 00:26:04,245
+We have three choices:
+nagara, sugite and tame ni.
+
+363
+00:26:04,285 --> 00:26:07,990
+Before we choose the answer,
+
+364
+00:26:08,030 --> 00:26:11,380
+let's look at this word: okane o tameru.
+
+365
+00:26:11,425 --> 00:26:15,926
+It means "to save money".
+We can also say chokin.
+
+366
+00:26:15,966 --> 00:26:17,835
+Let's think for 5 seconds.
+
+367
+00:26:23,535 --> 00:26:25,976
+The answer is: tame ni.
+
+368
+00:26:26,016 --> 00:26:29,516
+"I am saving money to buy a house."
+
+369
+00:26:30,025 --> 00:26:38,067
+At the end of this video, let me explain
+the dictionary form and the plain form more clearly.
+
+370
+00:26:38,107 --> 00:26:42,835
+Jishokei is the form you find in a dictionary.
+
+371
+00:26:42,907 --> 00:26:45,235
+For example: taberu, neru, aruku.
+
+372
+00:26:45,275 --> 00:26:50,995
+The grammar that uses the dictionary form is:
+you ni suru, you ni naru and tame ni.
+
+373
+00:26:51,035 --> 00:26:53,699
+Futsuukei is the plain form.
+
+374
+00:26:53,739 --> 00:26:56,213
+It does not use masu or desu.
+
+375
+00:26:56,253 --> 00:27:00,771
+For example: taberu, tabenai,
+tabeta, tabenakatta.
+
+376
+00:27:00,816 --> 00:27:03,835
+Here, neru and aruku
+are also plain forms.
+
+377
+00:27:03,875 --> 00:27:08,689
+So we can call them futsuukei too.
+
+378
+00:27:08,744 --> 00:27:15,571
+In this video, four grammar points use the plain
+form: sou da, rashii, mitai da and hazu da.
+
+379
+00:27:15,653 --> 00:27:20,153
+In short, the dictionary form
+is one part of the plain form.
+
+380
+00:27:20,207 --> 00:27:24,016
+I hope this is clear to everyone.
+
+381
+00:27:25,580 --> 00:27:28,808
+Finally, let's compare the two sou da.
+
+382
+00:27:28,848 --> 00:27:32,163
+As we learned, sou da has two meanings.
+
+383
+00:27:32,203 --> 00:27:35,299
+This one is furisou desu:
+
+384
+00:27:35,339 --> 00:27:38,562
+we look at the sky and think so.
+
+385
+00:27:38,603 --> 00:27:43,962
+It looks like rain. We look up at the sky
+and see only clouds,
+
+386
+00:27:44,044 --> 00:27:47,031
+so we can guess that it will rain soon.
+
+387
+00:27:47,071 --> 00:27:50,454
+But the second sou da
+
+388
+00:27:50,494 --> 00:27:53,704
+is furu sou desu. We use the plain form.
+
+389
+00:27:53,744 --> 00:28:00,380
+Here, we heard it from someone else.
+We did not see it ourselves.
+
+390
+00:28:00,435 --> 00:28:02,054
+Furu sou desu.
+
+391
+00:28:02,094 --> 00:28:07,363
+We heard on the news that it will rain.
+We heard it from someone.
+
+392
+00:28:07,403 --> 00:28:09,198
+Please don't mix them up.
+
+393
+00:28:09,507 --> 00:28:13,772
+Another similar pair:
+you ni suru and you ni naru.
+
+394
+00:28:13,812 --> 00:28:17,567
+You can see it in the picture:
+aruku you ni suru.
+
+395
+00:28:17,607 --> 00:28:20,930
+We make an effort ourselves, like this person:
+
+396
+00:28:20,971 --> 00:28:23,417
+"I make sure to walk every morning."
+
+397
+00:28:23,457 --> 00:28:25,634
+But arukeru you ni naru is different.
+
+398
+00:28:25,680 --> 00:28:28,640
+Before, we couldn't walk.
+
+399
+00:28:28,680 --> 00:28:33,976
+For example, we had hurt our leg,
+but now it has healed and we can walk.
+
+400
+00:28:34,016 --> 00:28:39,054
+Then we use arukeru you ni naru.
+
+401
+00:28:39,094 --> 00:28:43,708
+Before, we couldn't walk,
+but now we can. Please remember this.
+
+402
+00:28:43,748 --> 00:28:46,967
+That is the end of today's lesson.
+
+403
+00:28:47,007 --> 00:28:56,572
+I'm sorry if my explanation wasn't easy to follow.
+If anything is unclear, please leave a comment.
+
+404
+00:28:56,612 --> 00:29:04,540
+I will reply when I have time. Thank you!
+Next time, we will learn No. 11 to No. 20.
+
+405
+00:29:04,580 --> 00:29:09,940
+Please subscribe, like and share this channel,
+
+406
+00:29:09,980 --> 00:29:19,117
+so that it can reach trainees and other Khmer people
+who want to learn N4 Japanese together.
+
+407
+00:29:19,157 --> 00:29:22,713
+I will also share summaries of books,
+
+408
+00:29:22,753 --> 00:29:28,126
+and my experience of working in Japan,
+
+409
+00:29:28,166 --> 00:29:31,971
+with everyone who is interested. Thank you!
+
+410
+00:29:34,800 --> 00:29:40,960
+Source: Khmer Dictionary 2022,
+Royal Academy of Cambodia (rac.gov.kh)

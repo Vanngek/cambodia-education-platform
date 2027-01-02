@@ -1,0 +1,368 @@
+# 部 | clip 始め 終わり | 英語（/ = 改行）   clip "@" は、その動画の 時間（無音の ページ）
+#0
+0 6.7 12.4|We are going to learn Japanese grammar
+0 12.9 17.2|that often appears in the JLPT N4 exam: / 30 points in total.
+0 18.3 21.4|I can't promise they will appear in your exam,
+0 22.1 30.3|but they have come up very often in the past, / so I decided to make this video for you.
+0 33.2 34.7|In this video,
+0 36.0 40.2|I will explain each point with examples,
+0 40.5 43.3|then give you a quiz and the answer.
+0 49.4 51.1|Here are the 10 points
+0 51.6 59.0|out of the 30 that I will teach in this video. / No. 1: te shimau,
+0 59.4 62.0|to do something and regret it afterwards.
+0 62.5 68.2|No. 2: te oku, / to do or prepare something in advance.
+0 68.6 70.4|No. 3: you ni suru,
+0 70.8 75.3|to make an effort to do something regularly, / until it becomes a habit.
+0 76.1 81.3|No. 4: you ni naru, you couldn't do it before, / but now you can.
+0 81.6 86.5|No. 5: sou da, "it looks like..."
+0 87.6 94.0|Here, we see it with our own eyes / and say what it looks like.
+0 94.6 99.3|No. 6 is also sou da, / but this time we heard it from someone.
+0 99.6 105.1|We didn't see it ourselves. We only heard about it, / so the two are a little different.
+0 106.1 108.5|No. 7: rashii.
+0 109.0 116.0|It is similar to sou da, / but it is used a little differently.
+0 117.7 122.7|No. 8: mitai da, "like" or "similar to".
+0 123.3 129.5|No. 9: hazu da, "surely", / because there is a reason.
+0 130.2 135.5|No. 10: tame ni, "in order to", / for a purpose.
+1 1.1 6.0|Let's start with No. 1: te shimau.
+1 11.2 14.8|First, let's look at this phrase.
+1 15.8 20.4|In Japanese: "a feeling of regret" / or "to finish everything".
+1 21.2 26.0|It means doing something and regretting it later, / or finishing all of it.
+1 26.4 33.2|"Finishing all of it" here does not simply mean / that you achieved what you wanted.
+1 33.3 36.0|There is a slight feeling of regret.
+1 36.4 39.5|Now, how do we make it?
+1 39.6 43.3|We take the te-form and add shimau.
+1 43.8 47.1|Shimau is the dictionary form.
+1 47.5 53.7|In the masu-form, we say te shimaimasu.
+1 54.5 60.7|Here is the pattern. For example, / we change wasureru into wasurete.
+1 61.5 68.5|Then we add shimau, / and it becomes wasurete shimau,
+1 68.7 72.2|or wasurete shimaimashita.
+1 77.5 79.3|Now let's look at an example.
+1 84.8 88.5|"I left my umbrella on the train."
+1 90.2 95.4|You can understand from this picture: / this child
+1 95.8 102.2|forgot an umbrella on the train. / Kasa is "umbrella", wasureru is "to forget",
+1 103.3 105.5|and zannen means "regrettable".
+1 105.8 110.9|We can see that the child feels regret:
+1 111.2 114.1|"Shimatta... Oh no!"
+1 114.5 119.0|"Oh no, I forgot my umbrella!"
+1 119.5 122.7|"I left my umbrella on the train."
+1 127.9 133.6|Now let's say this sentence together, everyone.
+1 134.1 137.9|"I left my umbrella on the train."
+1 143.8 149.2|Good. Next, here is a quiz question.
+1 149.8 156.2|It is only to help you understand better. / It is not a difficult question.
+1 159.0 162.3|"Shukudai o ie ni wasurete (   )."
+1 163.3 166.5|This means...
+1 170.8 175.3|Shukudai is "homework", ie is "house",
+1 176.1 178.5|and wasurete is "to forget".
+1 178.9 185.8|We have three choices. / 1: okimashita. 2: shimaimashita.
+1 186.1 191.9|3: mimashita. Which one should we choose
+1 192.1 194.5|to fill in the blank?
+1 195.2 197.6|Think about the answer, everyone.
+1 200.4 202.5|You have 5 seconds.
+1 207.6 211.1|The answer is: shimaimashita.
+1 212.3 215.9|"I left my homework at home."
+2 6.1 11.2|Let's move on to grammar No. 2: te oku.
+2 12.3 14.8|In Japanese: "to prepare in advance".
+2 15.3 21.0|It means doing or preparing something / ahead of time.
+2 21.1 27.6|Like te shimau, we take the te-form / and add oku.
+2 28.3 31.1|For example: kopii shite oku.
+2 32.5 37.4|We take kopii shite, / which is the te-form of kopii shimasu,
+2 37.6 40.7|add oku, and it becomes kopii shite oku.
+2 45.0 47.5|Let's look at this example sentence.
+2 48.5 52.4|"I will copy the documents before the meeting."
+2 52.8 55.1|Kaigi is "meeting".
+2 55.5 60.1|Shiryou is "documents". / Junbi is "preparation".
+2 60.6 64.0|From this picture, you can understand it.
+2 64.5 70.0|The meeting is at 10 o'clock. / Before 10 o'clock,
+2 70.3 74.8|we must prepare the documents in advance.
+2 77.7 80.9|Now let's read the sentence together.
+2 81.6 84.2|Please read after me.
+2 85.4 89.8|"I will copy the documents before the meeting."
+2 91.4 92.6|Now, your turn.
+2 96.9 98.8|Now, a quiz question.
+2 101.0 104.4|"Ryokou no mae ni hoteru o yoyaku shite (   )."
+2 105.6 107.9|What goes in the blank?
+2 109.3 115.4|There are three choices: / shimaimasu, mimasu and okimasu.
+2 115.9 121.0|Ryokou is "trip". / Yoyaku suru is "to book in advance".
+2 122.2 128.1|Think for 5 seconds, everyone. / What should we put in the blank?
+2 131.0 134.5|The answer is: okimasu.
+2 135.4 139.3|"I will book a hotel before the trip."
+#1
+4 6.9 14.7|Let's move on to grammar No. 3: you ni suru.
+4 15.0 19.3|It means making an effort / to do something regularly,
+4 19.7 24.1|until it becomes a habit. / Here is how to make it.
+4 25.7 34.1|We take the dictionary form, the verb as it appears / in a dictionary, or the nai-form, and add you ni suru.
+4 34.5 39.0|For example: kaku you ni suru, / "to make sure to write".
+4 39.9 47.3|With the nai-form, we say kakanai you ni suru, / "to make sure not to write".
+4 47.8 52.4|So we can connect it with both / the dictionary form and the nai-form.
+4 54.5 57.7|Now let's look at an example sentence.
+4 60.0 65.0|"I make sure to write a diary / in Japanese every day."
+4 66.0 71.1|Nikki is "diary". / Tsuzukeru is "to continue".
+4 71.2 73.8|You can understand from this picture.
+4 74.1 77.5|Every day, this boy
+4 77.7 82.1|writes his diary in Japanese.
+4 82.8 86.5|He does it every day, without stopping.
+4 87.8 90.2|Please read after me, everyone.
+4 90.8 95.9|"I make sure to write a diary / in Japanese every day."
+4 99.8 102.3|Now, a quiz question.
+4 103.5 109.9|"Kenkou no tame ni, / maiasa aruku (   ) shite imasu."
+4 111.9 117.1|We have three choices: / you ni, tame ni and sou ni.
+4 118.0 123.2|These words will help you: / kenkou is "health", shuukan is "habit",
+4 123.5 128.6|and doryoku is "effort".
+4 130.1 138.5|Think about it: is the answer 1, 2 or 3? / You have 5 seconds.
+4 144.0 148.9|Let's see the answer. It is No. 1: you ni.
+4 150.0 154.9|"I make sure to walk every morning / for my health."
+4 160.3 163.8|So, it is something you do as a habit,
+4 164.1 169.0|or doryoku, making an effort / to do it all the time.
+4 169.3 174.1|You try never to miss a day. / That is when we use you ni suru.
+5 0.6 4.7|Now, grammar No. 4: you ni naru.
+5 12.2 15.7|In Japanese: / "being able to do what you couldn't do".
+5 16.6 20.5|Before, you couldn't do it, / but now you can.
+5 21.3 26.6|For example: before, I couldn't ride a bicycle, / but now I can.
+5 27.1 33.3|How to make it: we take the dictionary form / or the potential form,
+5 33.6 35.4|and add you ni naru.
+5 36.8 47.9|If you don't know the potential form yet, / you can study it in Minna no Nihongo Book 2,
+5 48.2 50.3|or search for it on the internet.
+5 51.1 58.4|Here we have wakaru plus you ni naru: / wakaru you ni naru.
+5 58.8 62.6|It means: before, I didn't understand, / but now I do.
+5 65.0 66.7|Now let's look at an example.
+5 70.1 73.4|"I can now understand the news in Japanese."
+5 75.2 78.2|You can understand from the picture. Before,
+5 78.4 84.0|he couldn't follow it easily
+5 84.3 88.1|because it was in Japanese. / But now,
+5 88.2 91.9|he can listen and understand it.
+5 93.9 99.2|Please read after me: "I can now understand / the news in Japanese."
+5 104.5 106.0|Let's look at the quiz.
+5 108.6 114.0|"Renshuu shite, hashi ga / tsukaeru (   ) narimashita."
+5 116.4 121.1|There are three choices: / sou ni, tame ni and you ni.
+5 121.8 128.5|Key words: hashi is "chopsticks" / and henka is "change".
+5 130.6 133.8|Think for 5 seconds, everyone.
+5 137.7 140.9|How was it? I think you already know.
+5 141.7 143.9|The answer is No. 3: you ni.
+5 144.6 148.4|"I practiced, and now I can use chopsticks."
+3 17.4 20.0|For change: you ni naru.
+3 21.0 25.8|Before, you couldn't do it, / but now you can.
+#2
+6 1.3 3.5|Grammar No. 5: sou da.
+6 3.8 9.6|Here, sou da is used / when we look at something
+6 9.9 12.0|and say what it looks like.
+6 14.2 17.3|Let's look at this grammar together.
+6 21.2 24.2|It means "it looks like...".
+6 57.4 61.3|How to make it: we take the masu-form,
+6 61.7 66.0|remove masu, and add sou da.
+6 68.4 73.4|For example, with furimasu, / we remove masu: furisou, "it looks like rain".
+6 74.9 78.2|We can also use it with i-adjectives.
+6 78.6 83.7|With oishii, we remove the last i / and add sou: oishisou.
+6 84.8 91.1|Be careful here: compare how verbs / and i-adjectives change.
+6 94.7 96.7|Now let's look at an example.
+6 99.2 102.0|"This cake looks delicious!"
+6 103.9 107.1|Yousu is "how something looks".
+6 107.6 114.4|Keeki is "cake". The cake looks delicious,
+6 115.2 117.8|just by looking at it.
+6 120.5 122.8|Now let's read it together.
+6 126.8 129.5|"This cake looks delicious!"
+6 135.0 136.6|Let's look at the quiz.
+6 139.3 142.4|"Sora ga kurai desu ne. Ame ga (   ) desu."
+6 142.9 147.7|We have three choices: / furu sou, furisou and futta sou.
+6 147.9 154.4|Key words: sora is "sky", / kurai is "dark".
+6 155.3 160.2|Think about it, everyone. / You have 5 seconds.
+6 164.8 169.4|The answer is No. 2: furisou desu.
+6 169.7 180.2|"The sky is dark. It looks like rain." / We look up at the sky, and it looks like rain.
+6 180.7 184.9|In this case, we must say furisou desu,
+6 185.3 187.6|not furu sou desu.
+7 0.8 6.7|No. 6 is sou da again, / but this one is not the same.
+7 7.5 10.5|It is a little different from the last sou da.
+7 12.6 16.5|In Japanese: "something heard from someone".
+7 17.2 20.6|It means we hear it from another person.
+7 22.5 28.7|How to make it: we take the plain form.
+7 29.6 33.3|So, from furimasu, we use furu,
+7 33.6 36.7|and add sou desu: furu sou desu.
+7 38.1 43.6|We use furu sou desu / when we hear it from someone.
+7 43.7 46.0|Now let's look at this example.
+7 53.0 58.0|"According to the weather forecast, / it will rain tomorrow."
+7 59.0 63.3|Tenki yohou is "weather forecast".
+7 66.0 74.8|Denbun is something you hear from others. / Here, we heard it from the weather forecast.
+7 75.6 77.9|We did not see it ourselves.
+7 78.2 82.7|So we use furu sou desu, / not furisou desu.
+7 85.6 89.2|If you don't understand something, please ask.
+7 110.2 113.9|Now let's read it together, after me.
+7 114.3 118.3|"According to the weather forecast, / it will rain tomorrow."
+7 121.7 123.7|Now, a quiz question.
+7 124.9 129.8|"Nyuusu ni yoru to, / ashita taifuu ga (   ) sou desu."
+7 132.3 137.1|We have three choices. / Taifuu is "typhoon".
+7 138.6 145.5|1: kuru. 2: ki. 3: kite.
+7 146.4 149.1|Think for 5 seconds, everyone.
+7 155.7 158.5|The answer is: kuru sou desu.
+7 160.0 163.9|"According to the news, / a typhoon is coming tomorrow."
+7 164.5 172.1|Here we use kuru sou desu. / Denbun means the same as ni yoru to:
+7 172.3 181.5|we can also say, "I heard on the news that / a typhoon is coming tomorrow."
+7 185.6 189.9|Let me confirm this point once more.
+7 191.1 200.3|We take the plain form and add sou da / or sou desu. It means we heard it from someone.
+7 200.6 202.9|We did not see it ourselves.
+8 0.8 4.1|Grammar No. 7: rashii.
+8 9.6 14.5|In Japanese: / "to think so from what you heard".
+8 15.7 20.4|It means you hear something, / and then think so yourself.
+8 21.7 27.6|How to make it: / we take the plain form or a noun,
+8 27.7 34.9|and add rashii.
+8 35.6 41.4|For example, yasumi is a noun: / yasumi rashii.
+8 47.1 48.6|Let's look at an example.
+8 50.4 54.4|"I hear our leader is going back / to their home country next month."
+8 54.9 58.7|Here, kaeru is the plain form, / or dictionary form.
+8 60.1 65.5|In the earlier example, yasumi, / we used a noun.
+8 65.7 74.4|This time, we use a verb / in the dictionary form or plain form.
+8 75.6 80.6|Let's look at the words. / Riidaa is "leader".
+8 90.3 94.4|Raigetsu is "next month". / Kuni is "home country".
+8 95.0 99.9|So: "The leader seems to be going back / to their home country next month."
+8 101.4 104.4|You can understand from this picture.
+8 105.2 112.6|I heard from someone / that the leader
+8 116.7 118.5|is going back to their home country.
+8 154.8 160.7|Let's say it together: "Our leader seems to be / going back home next month."
+8 183.8 187.3|Now let's look at the quiz together.
+8 188.6 195.1|"Tanaka-san wa kyou yasumi (   ). / Dare mo mite imasen."
+8 196.3 199.1|We have three choices:
+8 199.9 204.0|sou desu, you ni shimasu and rashii desu.
+8 204.8 209.3|Think about it together for 5 seconds.
+8 216.2 219.4|The answer is: rashii desu.
+8 220.0 225.5|"Tanaka-san seems to be off today. / No one has seen him."
+8 226.2 230.6|Here, Tanaka-san
+8 231.4 238.2|is off today. We heard it from someone, / but we haven't seen it, so we think so.
+8 238.5 245.4|That is when we use rashii. / For this grammar,
+8 246.4 251.5|rashii and sou da / can be a little confusing.
+8 252.4 265.7|Be careful in the exam. In conversation, Japanese / people will understand a small mistake, but not in a test.
+8 269.1 276.7|So: noun plus rashii, / or plain form plus rashii.
+@2 123.0 128.4|(On screen) I will explain the difference between / the plain form and dictionary form at the end!
+#3
+9 1.1 3.9|Grammar No. 8: mitai da.
+9 12.0 21.7|In Japanese, it is close to no you da: / "like" or "similar to".
+9 22.2 28.1|How to make it: we take the plain form,
+9 28.7 31.7|or a noun, and add mitai da.
+9 33.8 37.3|Let's look here: kashu mitai.
+9 38.4 43.1|Kashu is a noun. / Add mitai, and we get kashu mitai,
+9 43.3 46.0|"like a singer".
+9 46.6 52.8|When someone sings beautifully, / like a singer, we can use this:
+9 54.9 59.3|"You sing well, just like a singer."
+9 63.8 65.8|Now let's look at an example.
+9 69.9 73.1|"That person looks like a Japanese person."
+9 75.8 81.1|Look at this word: nite iru. / It means "to be similar".
+9 82.6 88.7|Look at this picture, / and you will understand.
+9 99.9 104.5|Now let's read it together, after me.
+9 104.8 107.8|"That person looks like a Japanese person."
+9 112.9 114.4|Let's look at the quiz.
+9 117.1 123.4|"Yamada-san wa uta ga jouzu de, / kashu (   ) desu."
+9 124.2 130.1|We have three choices: / mitai, sou and rashiku.
+9 130.8 134.1|Kashu is "singer". / Jouzu is "good at".
+9 136.5 139.2|Think for 5 seconds, everyone.
+9 149.3 156.9|The answer is mitai: "Yamada-san sings well, / just like a singer."
+9 157.3 164.3|Yamada-san sings beautifully, / like a real singer.
+9 165.5 172.8|Jouzu means "skillful", but here / we translate it as "beautifully".
+9 178.6 182.5|So we use mitai / to say "like" or "similar to".
+9 183.0 187.8|We take the plain form,
+9 188.5 193.6|or a noun, and add mitai da.
+10 7.2 10.9|Grammar No. 9: hazu da.
+10 11.9 14.1|In Japanese: "I am sure it is so".
+10 15.2 20.0|It means "surely", / because there is a reason.
+10 21.0 24.6|How to make it: we take the plain form
+10 24.9 30.2|and add hazu da.
+10 32.2 38.8|With a noun, / we need to put no before hazu.
+10 40.9 43.5|Let's look at this example.
+10 44.6 46.6|"Tsuite iru hazu."
+10 49.4 53.4|It means "surely has arrived",
+10 53.6 55.8|because there is some reason.
+10 56.4 62.6|Someone told us, or we can work it out: / for this distance,
+10 62.7 67.3|it takes about this much time, / so by now they must have arrived.
+10 67.6 69.7|That is "tsuite iru hazu".
+10 80.5 82.5|Now let's look at an example.
+10 83.1 87.0|"The card should be in the bag."
+10 87.8 91.7|Kaban is "bag". Kitto is "surely".
+10 94.4 102.8|This person is sure of it: / "I put it in there myself this morning,
+10 105.6 108.5|so it is surely there." / The chance is quite high.
+10 110.2 115.2|Now let's read it together, after me.
+10 116.0 119.1|"The card should be in the bag."
+10 129.9 131.5|Let's look at the quiz.
+10 134.2 139.3|"Ku-ji ni deta kara, / mou tsuite iru (   ) desu."
+10 143.2 149.7|There are three choices: / tsumori, hazu and tame.
+10 150.6 158.6|Key words: tsuku is "to arrive", / riyuu is "reason", tashika is "certain".
+10 159.3 166.7|Here it means: they left at 9 o'clock. / Thinking about the distance,
+10 166.9 169.5|it is certain.
+10 170.2 178.5|There is a reason: we checked the distance, and if / they left at 9, they must have arrived by now.
+10 178.8 181.1|You may already know the answer,
+10 182.4 185.8|but let's think for 5 seconds first.
+10 188.7 191.4|The answer is: hazu desu.
+10 191.6 195.6|"They left at 9, / so they should have arrived already."
+10 199.3 203.6|Now, what if we want to use it with a noun?
+10 235.6 238.0|Let's look at one more example.
+10 239.1 245.3|We use it with a noun: noun + no + hazu. / Look at the sentence below.
+@3 252.6 255.8|"Tanaka-san should be off today."
+@3 257.9 260.3|"That person must be a teacher."
+@3 260.5 263.0|"The exam should be tomorrow."
+@3 263.1 266.1|"The train should be at 9 o'clock."
+11 1.6 3.5|No. 10: tame ni.
+11 11.3 18.8|Here we talk about a mokuteki, a purpose. / It means "in order to".
+11 19.2 24.7|We take the dictionary form and add tame ni,
+11 27.7 31.7|or a noun, plus no, plus tame ni.
+11 33.5 39.3|Here, kaimasu becomes kau, / so we get kau tame ni, "in order to buy".
+@3 287.5 290.5|With a noun: shiken no tame ni, / "for the exam".
+@3 290.7 294.0|"I study every day for the exam."
+@3 295.3 297.8|"I walk every morning for my health."
+@3 297.9 300.4|"I work in Japan for my family."
+@3 300.5 303.5|"I study Japanese for my job."
+11 60.6 62.0|Let's look at an example.
+11 65.1 69.5|"I am studying Japanese / in order to work in Japan."
+11 71.3 73.7|Hataraku is "to work".
+11 74.3 78.1|Mokuteki is "purpose", as I said before.
+11 90.5 94.7|"Nihon de hataraku tame ni..."
+11 95.5 100.4|In order to work in Japan, / or with the goal of working in Japan,
+11 100.5 105.7|I am studying Japanese hard.
+11 107.6 109.7|Now let's read it together.
+11 111.3 116.3|"I am studying Japanese / in order to work in Japan."
+11 121.8 124.1|Let's look at the quiz.
+11 124.9 130.9|"Ie o kau (   ), okane o tamete imasu."
+11 132.9 137.2|We have three choices: / nagara, sugite and tame ni.
+11 137.2 141.7|Before we choose the answer,
+11 141.8 145.5|let's look at this word: okane o tameru.
+11 147.1 152.1|It means "to save money". / We can also say chokin.
+11 153.9 156.0|Let's think for 5 seconds.
+11 160.0 163.0|The answer is: tame ni.
+11 170.4 174.3|"I am saving money to buy a house."
+13 1.2 10.1|At the end of this video, let me explain / the dictionary form and the plain form more clearly.
+13 10.6 16.0|Jishokei is the form you find in a dictionary.
+13 16.4 19.5|For example: taberu, neru, aruku.
+13 22.0 28.5|The grammar that uses the dictionary form is: / you ni suru, you ni naru and tame ni.
+13 29.7 32.7|Futsuukei is the plain form.
+13 33.5 36.3|It does not use masu or desu.
+13 36.5 41.7|For example: taberu, tabenai, / tabeta, tabenakatta.
+13 42.3 46.1|Here, neru and aruku / are also plain forms.
+13 46.3 52.0|So we can call them futsuukei too.
+13 52.9 60.6|In this video, four grammar points use the plain / form: sou da, rashii, mitai da and hazu da.
+13 61.7 68.0|In short, the dictionary form / is one part of the plain form.
+13 68.6 72.8|I hope this is clear to everyone.
+#4
+12 1.6 5.2|Finally, let's compare the two sou da.
+12 6.1 9.8|As we learned, sou da has two meanings.
+12 10.4 13.9|This one is furisou desu:
+12 14.6 18.2|we look at the sky and think so.
+12 19.0 24.9|It looks like rain. We look up at the sky / and see only clouds,
+12 25.5 28.8|so we can guess that it will rain soon.
+12 30.5 34.9|But the second sou da
+12 35.7 39.3|is furu sou desu. We use the plain form.
+12 40.9 48.2|Here, we heard it from someone else. / We did not see it ourselves.
+12 49.6 51.4|Furu sou desu.
+12 52.7 59.4|We heard on the news that it will rain. / We heard it from someone.
+12 59.5 61.5|Please don't mix them up.
+12 69.3 74.1|Another similar pair: / you ni suru and you ni naru.
+12 75.3 79.8|You can see it in the picture: / aruku you ni suru.
+12 81.0 84.7|We make an effort ourselves, like this person:
+12 86.6 89.4|"I make sure to walk every morning."
+12 90.4 92.8|But arukeru you ni naru is different.
+12 93.1 96.4|Before, we couldn't walk.
+12 96.5 102.5|For example, we had hurt our leg, / but now it has healed and we can walk.
+12 102.7 109.6|Then we use arukeru you ni naru.
+12 110.5 115.7|Before, we couldn't walk, / but now we can. Please remember this.
+12 118.5 122.1|That is the end of today's lesson.
+12 122.4 133.0|I'm sorry if my explanation wasn't easy to follow. / If anything is unclear, please leave a comment.
+12 133.1 141.9|I will reply when I have time. Thank you! / Next time, we will learn No. 11 to No. 20.
+12 146.4 152.3|Please subscribe, like and share this channel,
+12 153.1 163.3|so that it can reach trainees and other Khmer people / who want to learn N4 Japanese together.
+12 163.6 167.6|I will also share summaries of books,
+12 167.8 174.2|and my experience of working in Japan,
+12 174.2 178.4|with everyone who is interested. Thank you!
+@S 0.3 6.8|Source: Khmer Dictionary 2022, / Royal Academy of Cambodia (rac.gov.kh)
