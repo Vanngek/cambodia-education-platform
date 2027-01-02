@@ -15,7 +15,9 @@ def load(p):
     return x,sp
 for p,a,b,pad,*raw in C["clips"]:
     if raw:                                 # 見る人が声に出す時間：本当の「だまっている所」を、そのまま使う
-        N=int(round((T+b-a)*SR))-int(round(T*SR));tl.append([p,a,b,T,T+b-a]);out.append(np.zeros(N,np.float32));T+=b-a;continue
+        N=int(round((T+b-a)*SR))-int(round(T*SR));tl.append([p,a,b,T,T+b-a]);out.append(np.zeros(N,np.float32));T+=b-a
+        if pad:N=int(round((T+pad)*SR))-int(round(T*SR));tl.append([p,b-.02,b,T,T+pad]);out.append(np.zeros(N,np.float32));T+=pad  # たりない分は、最後の絵で待つ
+        continue
     if p not in X:X[p]=load(p)
     x,sp=X[p];i0,i1=int(a*100),min(int(b*100),len(sp));on=np.where(sp[i0:i1])[0];i0,i1=max(i0,i0+on[0]-8),min(i1,i0+on[-1]+10);b=i1/100  # 話の前後の、手を伸ばす動きを入れない
     segs=[];k=i0
