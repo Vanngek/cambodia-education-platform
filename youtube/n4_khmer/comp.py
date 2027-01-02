@@ -20,6 +20,9 @@ for c in C["cues"]:
 for p,t,n in C.get("count",[]):                                 # 5秒のカウント
     for i,(sn,k,d,ch) in enumerate(IDX):
         if sn==n and k==1 and d>0:EV.append([tpad(p,t)+(d-200)/1000,i,[x[0] for x in ch if x[1]=="entr"],False])
+for p,t,at,n,ck in C.get("at",[]):                              # まっている間に出すページ・部品 [ビデオ, 間の前の秒, 間の中の秒, スライド, クリック]
+    for i,(sn,k,d,ch) in enumerate(IDX):
+        if sn==n and k==ck:EV.append([tpad(p,t)+at+d/1000,i,[x[0] for x in ch if x[1]=="entr"],ck<0])
 EV.sort(key=lambda e:e[0]);EV[0][0]=-1
 IM={}
 def page(i):
@@ -72,6 +75,7 @@ def bgim():
     a=page(0);c=cv2.resize(a[:,:20].mean(1,keepdims=True).astype(np.uint8),(1920,1080));return c
 BG=bgim();HIDE=[]
 for n,a,b in C.get("think",[]):HIDE.append([tpad(n,a),tpad(n,a)+b])
+for n,a,x,b in C.get("hide",[]):HIDE.append([tpad(n,a)+x,tpad(n,a)+b])
 JP=[q[3] for p,q in zip(J["tl"],J["tl"][1:]) if p[0]==q[0] and abs(q[1]-p[2])>.12]
 def getface(k):
     f=cv2.imread(f"{O}/face/{k:05d}.jpg");t=k/FP

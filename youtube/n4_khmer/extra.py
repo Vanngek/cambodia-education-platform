@@ -1,0 +1,84 @@
+# extra.py <元のpptx> <出力pptx> <stage フォルダ> : 足すページ36〜38（同じデザイン）と、その動き（st.json に足す）
+import sys,json,copy
+from pptx import Presentation
+from pptx.util import Pt
+from pptx.dml.color import RGBColor
+F,O,ST=sys.argv[1:4];p=Presentation(F);S=list(p.slides);m=json.load(open(ST+"/st.json"));nid=[500]
+def dup(n):
+    s=S[n-1];q=p.slides.add_slide(s.slide_layout)
+    for h in list(q.shapes):h._element.getparent().remove(h._element)
+    for h in s.shapes:q.shapes._spTree.append(copy.deepcopy(h._element))
+    return q
+def g(q,name):return next(h for h in q.shapes if h.name==name)
+def txt(h,*parts):                                           # 文字を入れ替える（1つ目の書式を使う）。(文字, 色)
+    P=h.text_frame.paragraphs[0];r=P.runs;base=r[0]
+    for x in r[1:]:x._r.getparent().remove(x._r)
+    for i,t in enumerate(parts):
+        c=None
+        if isinstance(t,tuple):t,c=t
+        if i==0:k=base
+        else:e=copy.deepcopy(base._r);P._p.append(e);k=P.runs[-1]
+        k.text=t
+        if c:k.font.color.rgb=RGBColor.from_string(c)
+def size(h,pt):
+    for r in h.text_frame.paragraphs[0].runs:r.font.size=Pt(pt)
+def put(q,src,x,y,w=None,h=None,name=None):                  # 部品を写して置く
+    e=copy.deepcopy(src._element);q.shapes._spTree.append(e);k=q.shapes[-1]
+    for c in e.iter():
+        if c.tag.endswith("}cNvPr"):nid[0]+=1;c.set("id",str(nid[0]))
+    k.left,k.top=Pt(x),Pt(y)
+    if w:k.width=Pt(w)
+    if h:k.height=Pt(h)
+    if name:k.name=name
+    return k
+def gmove(h,dx,dy):h.left+=Pt(dx);h.top+=Pt(dy)
+def reg(q,n,order):                                          # 動きの順番
+    ids={h.name:h.shape_id for h in q.shapes};ev=[[c,d,"entr",ids[k],10] for c,d,k in order]
+    m[str(n)]={"ev":ev,"sh":{str(h.shape_id):[h.name,h.left/6350,h.top/6350,h.width/6350,h.height/6350] for h in q.shapes}}
+def drop(q,*names):
+    for h in list(q.shapes):
+        if h.name in names:h._element.getparent().remove(h._element)
+def fit(h):h.text_frame.word_wrap=False
+def setbox(k,*rects):                                        # グループの中を、ページの座標で置き直す
+    for c,(x,y,w,h) in zip(k.shapes,rects):c.left,c.top,c.width,c.height=Pt(x),Pt(y),Pt(w),Pt(h)
+    flat(k)
+def flat(k):                                                 # グループの拡大・縮小をなくす
+    c=list(k.shapes);x=min(a.left for a in c);y=min(a.top for a in c);w=max(a.left+a.width for a in c)-x;h=max(a.top+a.height for a in c)-y
+    f=k._element.grpSpPr.find("{http://schemas.openxmlformats.org/drawingml/2006/main}xfrm")
+    for e in f:
+        t=e.tag.split("}")[1]
+        for a,v in zip(("x","y") if t in("off","chOff") else ("cx","cy"),(x,y) if t in("off","chOff") else (w,h)):e.set(a,str(int(v)))
+def noun(src,no,base,form,formk,noun_,nk,join,res,resk,sent,sentk,km):
+    q=dup(src);a=list(g(q,"意味（日本語）").shapes);txt(a[1],"名詞の とき");txt(a[2],"めいしの とき")
+    txt(list(g(q,"意味（クメール語）").shapes)[2],"ពេលប្រើជាមួយនាម")
+    b=list(g(q,"作り方").shapes);txt(b[2],form);txt(b[3],formk)
+    o=[h for h in q.shapes][-5:];dy=-62                       # 元の5つの部品：語 ＋ 形 → 結果
+    X=((54,192),(255,39),(301,90),(399,39),(446,264)) if src==27 else ((50,150),(207,39),(252,136),(394,39),(440,272))
+    for h,(x,wd) in zip(o,X):
+        setbox(h,(x,312,wd,56),(x,371,wd,18));[size(c,32) for c in list(h.shapes)[:1]]
+    w=list(o[0].shapes);txt(w[0],noun_);txt(w[1],nk);r=list(o[4].shapes);txt(r[0],res);txt(r[1],resk);o[0].name="語";o[2].name="形";o[4].name="結果"
+    e=next(h for h in S[27].shapes if h.name=="例文");k=put(q,e,46,398,672,72,"文");c=list(k.shapes);txt(c[1],*sent);txt(c[2],sentk)
+    t=put(q,list(g(S[26],"意味（クメール語）").shapes)[2],60,470,650,40,"訳") if False else None
+    t=copy.deepcopy(list(next(h for h in S[26].shapes if h.name=="意味（クメール語）").shapes)[2]._element);q.shapes._spTree.append(t);t=q.shapes[-1];nid[0]+=1;t._element.nvSpPr.cNvPr.set("id",str(nid[0]));t.name="訳";t.left,t.top,t.width,t.height=Pt(60),Pt(471),Pt(650),Pt(40);txt(t,km)
+    reg(q,no,[(0,0,"意味（日本語）"),(0,200,"意味（クメール語）"),(1,0,"作り方"),(2,0,"語"),(2,300,"記号 ＋"),(2,600,"形"),(2,1000,"記号 →"),(2,1300,"結果"),(3,0,"文"),(3,500,"訳")]);return q
+R_="E11D2E"
+noun(27,36,"はず","名詞 ＋ の ＋ はず","めいし ＋ の ＋ はず","休み の","やすみ の",None,"休みの はず","やすみの はず",["田中さんは 今日 ",("休みの はずです",R_),("。","1F1750")],"たなかさんは きょう やすみの はずです。","តាណាកា ប្រាកដជាឈប់សម្រាកថ្ងៃនេះ។")
+noun(30,37,"ために","名詞 ＋ の ＋ ために","めいし ＋ の ＋ ために","試験 の","しけん の",None,"試験の ために","しけんの ために",[("試験の ために",R_),("、毎日 勉強して います。","1F1750")],"しけんの ために、まいにち べんきょうして います。","ខ្ញុំរៀនរាល់ថ្ងៃ ដើម្បីប្រឡង។")
+# 38：辞書形と普通形の違い
+q=dup(30);t=g(q,"Title 1");txt(t,"辞書形と 普通形の 違い");size(t,32)
+a=list(g(q,"意味（日本語）").shapes);txt(a[1],"辞書形は 普通形の 1つです。");txt(a[2],"じしょけいは ふつうけいの ひとつです。")
+k=g(q,"意味（クメール語）");c=list(k.shapes);txt(c[2],"辞書形 គឺជាផ្នែកមួយនៃ 普通形។")
+box=g(q,"作り方")
+drop(q,*[h.name for h in list(q.shapes)[-5:]])
+def card(y,h,ja,kana,body,bodyk,km,use,name):
+    k=put(q,box,32,y,None,None,name);b=list(k.shapes);txt(b[1],ja);size(b[1],17);b[1].left,b[1].top,b[1].width,b[1].height=Pt(46),Pt(y+12),Pt(110),Pt(32)
+    b[0].top,b[0].height=Pt(y),Pt(h)
+    txt(b[2],body);size(b[2],24);b[2].top=Pt(y+8);b[2].left=Pt(172);b[2].width=Pt(548);txt(b[3],bodyk);b[3].top=Pt(y+41);b[3].left=Pt(173);b[3].width=Pt(540)
+    for z,(s,yy,col) in enumerate(((km,y+62,"6A2FC3"),(use,y+92,"1F1750"))):
+        e=copy.deepcopy(c[2]._element);b[0]._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(k.shapes)[-1];v.left,v.top,v.width,v.height=Pt(172),Pt(yy),Pt(548),Pt(30);txt(v,(s,col));size(v,18)
+    flat(k)
+card(250,127,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","使い方：辞書形 ＋ ために","辞書")
+card(387,127,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","使い方：普通形 ＋ はずだ","普通")
+drop(q,"作り方")
+reg(q,38,[(0,0,"辞書"),(1,0,"普通"),(2,0,"意味（日本語）"),(2,300,"意味（クメール語）")])
+p.save(O);json.dump(m,open(ST+"/st.json","w"),ensure_ascii=False);print("ページ",len(p.slides))
