@@ -30,7 +30,7 @@ const bell=p('M0-70q56 6 56 70v42l20 24H-76l20-24V0q0-64 56-70z',Y)+c(0,78,16,'#
 const svg=i=>`<svg viewBox="0 0 1060 620" font-family="Noto Sans Khmer,Noto Sans CJK JP">${i}</svg>`;
 const check=(x,y)=>c(x,y,26,G)+ln(`M${x-12} ${y}l9 10 16-19`,W,7);
 const big=(x,y,z,i)=>`<g transform="translate(530 310) scale(${z}) translate(${-x} ${-y})">${i}</g>`;
-module.exports={P:{at,c,p,r,ln,t,man,helmet,straw,gear,khFlag,jpFlag,plane,book,fuji,torii,factory,car,N,B,G,Y,R,W,L},svg,scenes:{
+module.exports={P:{at,c,p,r,ln,t,man,helmet,straw,gear,khFlag,jpFlag,plane,book,fuji,torii,factory,car,chip,bubble,bell,N,B,G,Y,R,W,L},svg,scenes:{
 hello:at(30,300,1.15,khFlag)+at(754,300,1.15,jpFlag)+ln('M200 260Q530-20 860 260',B,7,{'stroke-dasharray':'4 24'})+at(440,118,1.05,plane),
 who:[[180,Y&&'#1d6fc4',helmet],[530,G,straw],[880,'#d9587a','']].map(([x,s,h],i)=>at(x,330,1.35,man(s,h,i==2?'#3b2a22':N,i==2?ln('M-34 60l34 40 34-40',W,9)+p('M0 138c-36-24-26-50-10-50 7 0 10 7 10 7s3-7 10-7c16 0 26 26-10 50z',W):''))).join(''),
 three:at(30,210,1,r(0,0,250,280,B,18)+r(0,0,34,280,N,10)+t(142,188,140,W,'あ',{'font-family':'Noto Sans CJK JP'}))+at(385,260,1.03,book(G,'#3aa67c'))+at(770,250,.66,fuji)+at(900,478,.62,torii),
