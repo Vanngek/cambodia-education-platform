@@ -75,11 +75,11 @@ def card(y,h,ja,kana,body,bodyk,km,use,name):
     b[0].top,b[0].height=Pt(y),Pt(h)
     txt(b[2],body);size(b[2],24);b[2].top=Pt(y+8);b[2].left=Pt(172);b[2].width=Pt(548);txt(b[3],bodyk);b[3].top=Pt(y+41);b[3].left=Pt(173);b[3].width=Pt(540)
     for z,(s,yy,col) in enumerate(((km,y+62,"6A2FC3"),(use,y+92,"1F1750"))):
-        e=copy.deepcopy(c[2]._element);b[0]._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(k.shapes)[-1];v.left,v.top,v.width,v.height=Pt(172),Pt(yy),Pt(548),Pt(30);txt(v,(s,col));size(v,18)
+        e=copy.deepcopy(c[2]._element);b[0]._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(k.shapes)[-1];v.left,v.top,v.width,v.height=Pt(172),Pt(yy),Pt(548),Pt(30);txt(v,(s,col));size(v,18 if z==0 else 16)
     flat(k)
 for h,dy in((g(q,"意味（日本語）"),274),(k,275)):gmove(h,0,dy)
-card(134,125,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","使い方：辞書形 ＋ ように する・ように なる・ために","辞書")
-card(265,125,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","使い方：普通形 ＋ そうだ・らしい・みたいだ・はずだ","普通")
+card(134,125,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","វេយ្យាករណ៍ដែលប្រើ 辞書形 មាន ៣៖ ように する・ように なる・ために","辞書")
+card(265,125,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","វេយ្យាករណ៍ដែលប្រើ 普通形 មាន ៤៖ そうだ・らしい・みたいだ・はずだ","普通")
 drop(q,"作り方")
 reg(q,38,[(0,0,"辞書"),(1,0,"普通"),(2,0,"意味（日本語）"),(2,300,"意味（クメール語）")])
 # 39：〜ようにする に「ない形」の行を足す。 40：可能形の例
