@@ -77,7 +77,7 @@ def card(y,h,ja,kana,body,bodyk,km,use,name):
     for z,(s,yy,col) in enumerate(((km,y+62,"6A2FC3"),(use,y+92,"1F1750"))):
         e=copy.deepcopy(c[2]._element);b[0]._element.getparent().append(e);nid[0]+=1;e.nvSpPr.cNvPr.set("id",str(nid[0]));v=list(k.shapes)[-1];v.left,v.top,v.width,v.height=Pt(172),Pt(yy),Pt(548),Pt(30);txt(v,(s,col));size(v,18)
     flat(k)
-for h,dy in((g(q,"意味（日本語）"),276),(k,272)):gmove(h,0,dy)
+for h,dy in((g(q,"意味（日本語）"),274),(k,275)):gmove(h,0,dy)
 card(134,125,"辞書形","",["食べる"][0],"たべる","ទម្រង់ដែលមានក្នុងវចនានុក្រម","使い方：辞書形 ＋ ために","辞書")
 card(265,125,"普通形","","食べる・食べない・食べた・食べなかった","たべる・たべない・たべた・たべなかった","ទម្រង់ធម្មតា (មិនប្រើ ます / です)","使い方：普通形 ＋ はずだ","普通")
 drop(q,"作り方")
